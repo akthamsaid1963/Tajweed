@@ -1,27 +1,17 @@
-# Quran AI Academy
+# Quran Tajweed Learning Academy
 
-A bilingual (Arabic / English) Quran learning platform prototype for children and adults.
+A bilingual English/Arabic Quran learning experience built with Next.js 15, React 19 and TypeScript.
 
-## Current prototype features
+## Learning features
 
-- Responsive landing page with an Islamic-inspired visual identity.
-- English / Arabic interface toggle.
-- Separate children's and adults' learning paths.
-- Reference reciter selector (Al-Hussary, Al-Minshawi, Abdul Basit and Mishary Alafasy).
-- Browser microphone recording with local playback.
-- Introductory Tajweed learning section.
+- English / Arabic interface toggle and responsive layouts.
+- Separate learning paths for children and adults.
+- Interactive Tajweed lesson tabs covering Ghunnah, Madd Ṭabīʿī and Iẓhār Ḥalqī.
+- Worked Arabic examples, practice tips and a multiple-choice knowledge check with instant feedback.
+- Microphone recording with local playback, subject to browser permission.
+- Reciter selector prepared for a future licensed audio integration.
 
-## Important: prototype limitations
-
-This repository currently contains a frontend prototype. It does **not** yet include:
-- Licensed reciter audio playback.
-- Speech-to-text or phoneme-level Arabic recitation analysis.
-- Automated Tajweed grading or correction.
-- User authentication, cloud audio storage, parent/teacher dashboards, or subscriptions.
-
-The interface intentionally does not claim to grade a student's recitation. Tajweed assessment must be developed and validated with qualified Quran teachers and reliable, appropriately licensed reference recordings. The first target recitation should be Hafs 'an Asim.
-
-## Getting started
+## Run locally
 
 Requirements: Node.js 20.9 or later.
 
@@ -32,26 +22,17 @@ npm run dev
 
 Open http://localhost:3000.
 
-Microphone recording works in a secure browser context (HTTPS or localhost) and requires user permission.
+Microphone recording requires HTTPS or localhost and user permission.
 
-## Tech stack
+## Important learning and prototype notes
 
-- Next.js 15
-- React 19
+This is a frontend learning aid, not an automated Tajweed examiner. It does not currently include licensed reciter audio, AI pronunciation grading, user accounts, cloud recording storage or teacher dashboards. The reciter selector is a placeholder until licensed audio is connected.
+
+Tajweed examples are introductory and should be practised with a qualified Quran teacher. Recitation details can vary by riwāyah; the app should not present uncertain automated feedback as a definitive correction or religious ruling.
+
+## Technology
+
+- Next.js 15 / React 19
 - TypeScript
-- CSS
+- CSS and Lucide icons
 - Browser MediaRecorder API
-- Lucide icons
-
-## Suggested next milestones
-
-1. Add verified Quran text and verse navigation.
-2. Integrate licensed reciter audio with verse-level playback.
-3. Build backend APIs and secure user accounts.
-4. Add Arabic ASR and phonetic alignment.
-5. Develop Tajweed assessment with expert-reviewed labels and confidence thresholds.
-6. Add bilingual spoken feedback and age-appropriate learning plans.
-
-## Responsible learning
-
-AI feedback should be treated as learning assistance, not a religious ruling or replacement for a qualified teacher. The system must distinguish valid Qira'at and Riwayat and avoid presenting uncertain assessments as definitive errors.
