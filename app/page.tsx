@@ -113,7 +113,7 @@ export default function Home() {
       <header className="site-header container">
         <a className="brand" href="#" aria-label="Quran AI Academy home">
           <span className="brand-mark"><BookOpen size={23}/></span>
-          <span><strong>Quran AI</strong><small>ACADEMY</small></span>
+          <span><strong>معلم التجويد</strong><small>QURAN AI ACADEMY</small></span>
         </a>
         <nav className="desktop-nav">
           <a href="#practice">{t.navLearn}</a><a href="#tajweed">{t.navTajweed}</a><a href="#about">{t.navAbout}</a>
