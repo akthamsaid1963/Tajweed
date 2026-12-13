@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Quran AI Academy | Learn, Recite, Improve",
+  title: "معلم التجويد | Quran AI Academy",
   description: "A bilingual Quran learning experience for children and adults, with guided recitation practice and Tajweed learning."
 };
 
