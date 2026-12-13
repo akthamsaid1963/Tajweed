@@ -1,7 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap');
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 :root{--ink:#18372f;--muted:#6d7f77;--green:#176b52;--green-dark:#10523f;--mint:#eaf3ed;--cream:#fbfaf6;--gold:#bd9653;--line:#e4e9e3}
 *{box-sizing:border-box}
