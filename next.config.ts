@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
+const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
+
 const nextConfig: NextConfig = {
-  experimental: {}
+  output: "export",
+  trailingSlash: true,
+  basePath: isGitHubPages ? "/Tajweed" : "",
+  images: { unoptimized: true }
 };
 
 export default nextConfig;
