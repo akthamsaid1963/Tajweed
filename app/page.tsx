@@ -73,6 +73,18 @@ export default function Home() {
   const [error, setError] = useState("");
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+
+  const [activeLesson, setActiveLesson] = useState(0);
+  const [quizChoice, setQuizChoice] = useState("");
+  const [quizChecked, setQuizChecked] = useState(false);
+  const lessons = [
+    { title: "Ghunnah", arabic: "الغُنَّة", tag: "Nasal resonance", body: "A nasal sound held for two counts in its well-known places, including نّ and مّ (noon and meem with shaddah).", example: "إِنَّ", tip: "Let the sound resonate gently through the nose without exaggerating it." },
+    { title: "Madd Ṭabīʿī", arabic: "المَدّ الطبيعي", tag: "Natural elongation", body: "The natural madd is held for two counts when a madd letter is not followed by a hamzah or sukoon.", example: "قَالَ", tip: "Keep the length even and steady; count two beats." },
+    { title: "Iẓhār Ḥalqī", arabic: "الإظهار الحلقي", tag: "Clear pronunciation", body: "When نْ or tanween is followed by one of the six throat letters ء ه ع ح غ خ, pronounce the noon sound clearly.", example: "مِنْ هَادٍ", tip: "Make the noon clear without merging it into the following letter." }
+  ];
+  const quizQuestion = "In مِنْ يَعْمَلْ, what happens to the noon sākinah?";
+  const quizOptions = ["Iẓhār (clear pronunciation)", "Idghām with ghunnah (merge with nasal sound)", "Iqlāb (change to a meem sound)", "Ikhfā’ (concealment)"];
+
   const t = copy[language];
   const isArabic = language === "ar";
 
@@ -195,6 +207,24 @@ export default function Home() {
             <div className="rule-card"><span className="rule-arabic">مَخَارِج</span><h3>{t.makharij}</h3><p>{t.makharijText}</p></div>
             <div className="rule-card"><span className="rule-arabic">مَــــدّ</span><h3>{t.madd}</h3><p>{t.maddText}</p></div>
             <div className="rule-card"><span className="rule-arabic">غُنَّة</span><h3>{t.ghunnah}</h3><p>{t.ghunnahText}</p></div>
+          </div>
+          <div className="learning-lab">
+            <div className="lab-heading"><div><span className="lab-kicker">INTERACTIVE TAJWEED LAB</span><h3>Explore a rule</h3><p>Select a lesson to see its meaning, example and practice tip.</p></div><span className="lab-symbol">۞</span></div>
+            <div className="lesson-tabs" role="tablist" aria-label="Tajweed lessons">
+              {lessons.map((lesson, index) => <button key={lesson.title} role="tab" aria-selected={activeLesson === index} className={activeLesson === index ? "lesson-tab active" : "lesson-tab"} onClick={() => setActiveLesson(index)}>{lesson.title}</button>)}
+            </div>
+            <article className="lesson-detail">
+              <div><span className="lesson-tag">{lessons[activeLesson].tag}</span><h4>{lessons[activeLesson].arabic}</h4><p>{lessons[activeLesson].body}</p><div className="practice-tip"><strong>Practice tip</strong><span>{lessons[activeLesson].tip}</span></div></div>
+              <div className="lesson-example"><small>READ THE EXAMPLE</small><span lang="ar" dir="rtl">{lessons[activeLesson].example}</span><small>Practise slowly with a qualified teacher.</small></div>
+            </article>
+            <div className="quiz-panel">
+              <div className="quiz-top"><span className="lab-kicker">QUICK KNOWLEDGE CHECK</span><span className="quiz-count">1 QUESTION</span></div>
+              <h4>{quizQuestion}</h4>
+              <div className="quiz-options">{quizOptions.map(option => <button key={option} className={quizChoice === option ? "quiz-option chosen" : "quiz-option"} onClick={() => { setQuizChoice(option); setQuizChecked(false); }}><span className="option-dot"/>{option}</button>)}</div>
+              <div className="quiz-actions"><button className="quiz-check" disabled={!quizChoice} onClick={() => setQuizChecked(true)}>Check answer</button><button className="quiz-reset" onClick={() => { setQuizChoice(""); setQuizChecked(false); }}>Try again</button></div>
+              {quizChecked && <p className={quizChoice === quizOptions[1] ? "quiz-feedback correct" : "quiz-feedback incorrect"} role="status">{quizChoice === quizOptions[1] ? "Correct! Noon sākinah before ي is merged with ghunnah (idghām bi-ghunnah)." : "Not quite. The letter ي is one of the idghām letters paired with ghunnah. Try again and review the rule."}</p>}
+            </div>
+            <p className="lab-note">Learning aid: examples are for study and should be practised with a qualified Quran teacher. Recitation details can vary by riwāyah.</p>
           </div>
         </div>
       </section>
