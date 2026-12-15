@@ -492,3 +492,9 @@ body{background:#fcfbf7;color:#19392f}
 .taj-learning-materials a b{font-size:13px}
 .taj-learning-materials a small{font-size:11px;color:#718174}
 @media(max-width:640px){.taj-learning-materials a{padding:12px}.taj-learning-materials a b{font-size:12px}}
+
+/* Always-visible language selector in the top announcement bar */
+.taj-topline{position:relative;padding-inline:120px}
+.taj-topline-lang{position:absolute;inset-inline-end:18px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:7px;border:1px solid rgba(232,223,201,.55);border-radius:5px;padding:5px 10px;background:rgba(255,255,255,.08);color:#fff7e5;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.taj-topline-lang:hover{background:rgba(255,255,255,.18)}
+@media(max-width:620px){.taj-topline{padding-inline:90px;font-size:8px}.taj-topline-lang{inset-inline-end:8px;padding:4px 7px;font-size:10px}}
