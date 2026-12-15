@@ -27,6 +27,7 @@ export default function Home() {
   const [recording,setRecording] = useState(false);
   const [audio,setAudio] = useState<string|null>(null);
   const [notice,setNotice] = useState("");
+  const [mobileOpen,setMobileOpen] = useState(false);
   const recorder = useRef<MediaRecorder|null>(null);
   const stream = useRef<MediaStream|null>(null);
   const chunks = useRef<BlobPart[]>([]);
@@ -52,7 +53,8 @@ export default function Home() {
     <header className="taj-header">
       <a className="taj-brand" href="#"><span className="taj-brand-icon"><BookOpen size={23}/></span><span><b>{t("معلم التجويد","TAJWEED TEACHER")}</b><small>{t("تعليم القرآن والتجويد","QURAN & TAJWEED LEARNING")}</small></span></a>
       <nav><a href="#curriculum">{t("المناهج","Curriculum")}</a><a href="#practice">{t("التدريب الصوتي","Voice practice")}</a><a href="#lab">{t("مختبر التجويد","Tajweed lab")}</a></nav>
-      <div className="taj-head-actions"><button className="taj-lang" onClick={()=>setLang(ar?"en":"ar")}><Languages size={16}/>{ar?"English":"العربية"}</button><a className="taj-cta-small" href="#curriculum">{t("ابدأ التعلّم","Start learning")}<ArrowLeft size={15}/></a><button className="taj-mobile" aria-label="Menu"><Menu/></button></div>
+      <div className="taj-head-actions"><button className="taj-lang" onClick={()=>setLang(ar?"en":"ar")}><Languages size={16}/>{ar?"English":"العربية"}</button><a className="taj-cta-small" href="#curriculum">{t("ابدأ التعلّم","Start learning")}<ArrowLeft size={15}/></a><button className="taj-mobile" aria-label={t("فتح القائمة","Open menu")} aria-expanded={mobileOpen} onClick={()=>setMobileOpen(v=>!v)}><Menu/></button></div>
+      {mobileOpen&&<nav className="taj-mobile-nav" aria-label={t("القائمة الرئيسية","Main navigation")}><a href="#curriculum" onClick={()=>setMobileOpen(false)}>{t("المناهج","Curriculum")}</a><a href="#practice" onClick={()=>setMobileOpen(false)}>{t("التدريب الصوتي","Voice practice")}</a><a href="#lab" onClick={()=>setMobileOpen(false)}>{t("مختبر التجويد","Tajweed lab")}</a><button onClick={()=>{setLang(ar?"en":"ar");setMobileOpen(false)}}>{ar?"English":"العربية"}</button></nav>}
     </header>
 
     <section className="taj-hero">
