@@ -323,3 +323,31 @@ body{background:#fcfbf7;color:#19392f}
 @keyframes tajpulse{50%{opacity:.3;transform:scale(.8)}}
 @media(max-width:850px){.taj-header nav{gap:17px}.taj-hero{gap:20px}.taj-float-top{right:0}.taj-float-bottom{left:0}.taj-level-grid{grid-template-columns:repeat(2,1fr)}.taj-studio{grid-template-columns:1fr}.taj-studio-aside{min-height:230px}.taj-stats{gap:30px}}
 @media(max-width:620px){.taj-topline{font-size:8px}.taj-header{width:calc(100% - 34px);height:70px}.taj-header nav,.taj-cta-small{display:none}.taj-mobile{display:block;color:#315b47}.taj-hero{width:calc(100% - 36px);grid-template-columns:1fr;padding:55px 0 62px;gap:25px}.taj-hero h1{font-size:43px}.taj-hero-copy>p{font-size:12px}.taj-hero-visual{min-height:330px}.taj-orbit{width:320px;height:320px}.orbit-two{width:270px;height:270px}.taj-verse-card{width:82%;min-height:230px;padding:23px 17px}.taj-verse{font-size:29px}.taj-float{padding:9px 11px}.taj-float-top{top:15px}.taj-float-bottom{bottom:15px}.taj-stats{gap:15px;padding:17px 8px}.taj-stats div{gap:6px;flex-direction:column;text-align:center}.taj-stats b{font-size:19px}.taj-stats span{font-size:8px}.taj-stats i{height:35px}.taj-section{width:calc(100% - 34px);padding:62px 0}.taj-section-head h2{font-size:29px}.taj-section-head p{font-size:11px}.taj-level-grid{grid-template-columns:1fr}.taj-level-card{min-height:0;padding:19px}.taj-level-card p{min-height:0}.taj-detail-panel{grid-template-columns:1fr;padding:19px;gap:18px}.taj-topic-list{grid-template-columns:1fr}.taj-studio-main,.taj-studio-aside{padding:20px}.taj-studio-verse{font-size:29px}.taj-studio-controls{flex-direction:column}.taj-options{grid-template-columns:1fr}.taj-quiz{padding:19px}.taj-question{font-size:21px}.taj-teacher{width:calc(100% - 34px);padding:20px;margin-bottom:48px;align-items:flex-start}.taj-teacher h2{font-size:16px}.taj-footer{padding:22px 17px;flex-wrap:wrap}.taj-footer>span{width:100%}.taj-hero-actions{gap:15px;flex-wrap:wrap}.taj-btn-primary{padding:13px 15px;font-size:10px}}
+
+
+/* Clear, elegant curriculum stages */
+.taj-curriculum{padding-top:96px;padding-bottom:102px}
+.taj-curriculum .taj-section-head{margin-bottom:45px}
+.taj-level-grid{gap:17px}
+.taj-level-card{position:relative;min-height:242px;padding:24px 23px 19px;display:flex;flex-direction:column;align-items:stretch;text-align:start;overflow:hidden}
+.taj-level-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#d9e6d9;transition:background .2s}
+.taj-level-card:nth-child(3):before,.taj-level-card:nth-child(4):before{background:#d9dfc9}
+.taj-level-card:nth-child(5):before,.taj-level-card:nth-child(6):before{background:#dfd3b9}
+.taj-level-card.is-active:before{background:#24694e}
+.taj-level-number{font-family:Georgia,serif;font-size:23px!important;color:#b29a6b!important;line-height:1}
+.taj-stage-tag{display:inline-flex;align-items:center;border-radius:20px;padding:6px 9px;font-size:8px;letter-spacing:.025em;background:#edf4ed;color:#49745a}
+.taj-stage-tag.stage-intermediate{background:#f1f3e9;color:#7a8050}
+.taj-stage-tag.stage-advanced{background:#f6f0e5;color:#967747}
+.taj-level-card h3{font-size:22px;margin-top:20px}
+.taj-level-card p{flex:1;min-height:0;margin:11px 0 16px}
+.taj-level-bottom{font-size:9px;color:#52715e;padding-top:13px}
+.taj-level-arrow{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#f1f5ef;color:#477257;transition:transform .2s,background .2s}
+.taj-level-card.is-active .taj-level-arrow{background:#1d6248;color:#fff}
+.taj-level-card.is-active{background:linear-gradient(155deg,#fffefa 0%,#f7faf5 100%)}
+.taj-level-card:focus-visible{outline:3px solid #b5cbb7;outline-offset:3px}
+.taj-detail-panel{grid-template-columns:.9fr 1.1fr;padding:26px 28px;background:linear-gradient(110deg,#f1f5ef,#f7f7f0)}
+.taj-detail-title h3{font-size:25px}
+.taj-topic-list{gap:13px 18px}
+.taj-topic-list div{background:#ffffffa8;border:1px solid #e6ece3;border-radius:5px;padding:10px 11px;min-height:40px}
+@media(max-width:850px){.taj-level-card{min-height:235px}}
+@media(max-width:620px){.taj-curriculum{padding-top:68px;padding-bottom:72px}.taj-level-card{min-height:0;padding:21px}.taj-level-card h3{margin-top:16px}.taj-detail-panel{padding:18px}.taj-stage-tag{font-size:7px}}
