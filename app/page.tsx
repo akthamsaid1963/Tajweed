@@ -5,7 +5,124 @@ import { BookOpen, Menu, Languages, ArrowLeft, ArrowUpLeft, Play, Pause, Mic, Sq
 
 type Lang = "ar" | "en";
 const curriculum = [
-  { n:"01", ar:"مخارج الحروف", en:"Letter articulation", level:"المبتدئ · Beginner", desc:"تعرّف على مخارج الحروف من الجوف والحلق واللسان والشفتين والخيشوم، وتدرّب على نطق كل حرف.", topics:["المخارج العامة والخاصة","مخارج الحلق","مخارج اللسان","مخارج الشفتين والخيشوم","صفات الحروف الأساسية"]</p></article>)}</div></div>
+  { n:"01", ar:"مخارج الحروف", en:"Letter articulation", level:"المبتدئ · Beginner", desc:"تعرّف على مخارج الحروف من الجوف والحلق واللسان والشفتين والخيشوم، وتدرّب على نطق كل حرف.", topics:["المخارج العامة والخاصة","مخارج الحلق","مخارج اللسان","مخارج الشفتين والخيشوم","صفات الحروف الأساسية"],resources:[{label:"موسوعة التجويد · مخارج الحروف وصفاتها",detail:"شرح الدرس مع اختبار",url:"https://tajweed.quranpedia.net/lessons"},{label:"دروس مصوّرة · مخارج وصفات الحروف",detail:"شاهد الدروس وطبّق",url:"https://www.tahfeeth.com/lessons"}] },
+  { n:"02", ar:"أحكام النون الساكنة والتنوين", en:"Noon sākinah & Tanween", level:"المبتدئ · Beginner", desc:"افهم الأحكام الأربعة وميّز مواضعها في الآيات بالتطبيق العملي.", topics:["الإظهار الحلقي","الإدغام بغنة وبغير غنة","الإقلاب","الإخفاء الحقيقي"],resources:[{label:"موسوعة التجويد · أحكام النون الساكنة والتنوين",detail:"شرح القاعدة مع اختبار",url:"https://tajweed.quranpedia.net/lessons"},{label:"دروس الإظهار والإدغام والإقلاب والإخفاء",detail:"سلسلة دروس مصوّرة",url:"https://www.tahfeeth.com/lessons"}] },
+  { n:"03", ar:"أحكام الميم الساكنة", en:"Meem sākinah", level:"المتوسط · Intermediate", desc:"تعلّم أحكام الميم الساكنة الثلاثة وكيفية أدائها الصحيح.", topics:["الإخفاء الشفوي","الإدغام الشفوي","الإظهار الشفوي"],resources:[{label:"موسوعة التجويد · أحكام الميم الساكنة",detail:"شرح الدرس مع اختبار",url:"https://tajweed.quranpedia.net/lessons"},{label:"درس الميم الساكنة",detail:"شرح مرئي وتطبيق",url:"https://www.tahfeeth.com/lessons"}] },
+  { n:"04", ar:"المدود", en:"Madd & elongation", level:"المتوسط · Intermediate", desc:"اضبط مقادير المدود وأسبابها، وتدرّب على التمييز بينها أثناء التلاوة.", topics:["المد الطبيعي","المد المتصل والمنفصل","المد اللازم","المد العارض للسكون واللين"],resources:[{label:"موسوعة التجويد · المد وأحكامه وأقسامه",detail:"شرح القاعدة مع اختبار",url:"https://tajweed.quranpedia.net/lessons"},{label:"سلسلة دروس المدود",detail:"دروس مصوّرة وأمثلة",url:"https://www.tahfeeth.com/lessons"}] },
+  { n:"05", ar:"التفخيم والترقيق", en:"Heavy & light letters", level:"المتقدم · Advanced", desc:"أتقن أحكام التفخيم والترقيق، وحروف الاستعلاء، وأحكام الراء ولام لفظ الجلالة.", topics:["حروف الاستعلاء والاستفال","مراتب التفخيم","ترقيق الراء وتفخيمها","لام لفظ الجلالة"],resources:[{label:"موسوعة التجويد · التفخيم والترقيق",detail:"شرح الدرس مع اختبار",url:"https://tajweed.quranpedia.net/lessons"},{label:"درس التفخيم والترقيق وأحكام الراء",detail:"شرح مرئي وتطبيق",url:"https://www.tahfeeth.com/lessons"}] },
+  { n:"06", ar:"التطبيق والإتقان", en:"Applied recitation", level:"الخبير · Mastery", desc:"استخرج الأحكام من الآيات، ثم طبّقها في تلاوة متصلة مع مراجعة المعلم.", topics:["استخراج الأحكام من الآيات","تحليل الكلمات موضع الحكم","تلاوة سور مختارة","اختبار التلاوة الشامل"],resources:[{label:"دروس التجويد المصوّرة · التطبيق الشامل",detail:"طبّق الأحكام في التلاوة",url:"https://www.tahfeeth.com/lessons"},{label:"مؤسسة إتقان · دروس مورد الظمآن",detail:"مراجعة موضوعات التجويد المتقدمة",url:"https://app.itkan.info/maryiyaatfilevideo/78"}] }
+];
+const curriculumExplanations = [[["المخارج العامة والخاصة","المواضع الكلية والتفصيلية التي يخرج منها صوت الحرف، وبمعرفتها يتميّز نطق الحروف المتقاربة.","The broad and precise places from which Arabic letter sounds originate; they help distinguish letters with similar sounds."],["مخارج الحلق","ثلاثة مواضع في الحلق تخرج منها الهمزة والهاء، والعين والحاء، والغين والخاء.","Three throat regions produce the pairs hamzah and ha, ‘ayn and ha, and ghayn and kha."],["مخارج اللسان","تخرج من اللسان حروف متعددة بحسب موضعه من الحنك والأسنان، مثل القاف والكاف والجيم والشين والضاد واللام والنون والراء.","Several letters are articulated by the tongue against the palate or teeth, including qaf, kaf, jim, shin, dad, lam, nun and ra."],["مخارج الشفتين والخيشوم","تخرج الفاء من بطن الشفة السفلى مع أطراف الثنايا العليا، والواو والباء والميم من الشفتين، ويكون الخيشوم مخرج الغنة.","Fa is formed with the lower lip and upper incisors; waw, ba and mim use the lips; the nasal passage is the source of ghunnah."],["صفات الحروف الأساسية","صفات تميّز أصوات الحروف، مثل الهمس والجهر والشدة والرخاوة والاستعلاء والاستفال، وتعين على إعطاء كل حرف حقه.","Letter qualities distinguish sounds, such as whispering, voicing, strength, softness, elevation and lowering."]],[["الإظهار الحلقي","إخراج النون الساكنة أو التنوين واضحين من غير غنة زائدة إذا جاء بعدهما أحد حروف الحلق: ء هـ ع ح غ خ.","Pronounce noon sakin or tanween clearly, without added nasal merging, before one of the throat letters: ء هـ ع ح غ خ."],["الإدغام بغنة وبغير غنة","إدخال النون الساكنة أو التنوين في الحرف التالي؛ بغنة مع ي ن م و، وبغير غنة مع ل ر.","Merge noon sakin or tanween into the following letter: with ghunnah before ي ن م و, and without it before ل ر."],["الإقلاب","قلب النون الساكنة أو التنوين ميماً مخفاة مع الغنة عند مجيء الباء بعدها.","Change noon sakin or tanween into a concealed meem with ghunnah when ba follows."],["الإخفاء الحقيقي","النطق بالنون الساكنة أو التنوين بين الإظهار والإدغام مع بقاء الغنة إذا جاء بعدهما أحد حروف الإخفاء الخمسة عشر.","Pronounce noon sakin or tanween between clear pronunciation and merging, with ghunnah, before any of the fifteen ikhfa letters."]],[["الإخفاء الشفوي","إخفاء الميم الساكنة مع الغنة عند وقوع الباء بعدها، مع إطباق الشفتين برفق.","Conceal a sakin meem with ghunnah before ba, gently bringing the lips together."],["الإدغام الشفوي","إدخال الميم الساكنة في ميم متحركة بعدها لتصبح ميماً مشددة مع الغنة.","Merge a sakin meem into a following vowelled meem, producing a doubled meem with ghunnah."],["الإظهار الشفوي","إظهار الميم الساكنة بوضوح عند جميع الحروف ما عدا الباء والميم، مع الانتباه إلى الواو والفاء.","Pronounce sakin meem clearly before all letters except ba and meem, taking care around waw and fa."]],[["المد الطبيعي","إطالة الصوت بحرف المد بمقدار حركتين، ولا يتوقف على همز أو سكون.","Lengthen a madd letter for two counts; it is not caused by a hamzah or sukoon."],["المد المتصل والمنفصل","المتصل: يأتي الهمز بعد حرف المد في الكلمة نفسها. والمنفصل: يأتي حرف المد في آخر كلمة والهمز في أول التالية.","Muttasil: the hamzah follows the madd letter in the same word. Munfasil: the madd letter ends one word and hamzah begins the next."],["المد اللازم","يأتي بعد حرف المد سكون أصلي ثابت وصلاً ووقفاً، ومقداره ست حركات.","An original, fixed sukoon follows the madd letter, whether continuing or stopping; it is lengthened six counts."],["المد العارض للسكون واللين","العارض: سكون ينشأ عند الوقف بعد حرف المد. واللين: واو أو ياء ساكنتان مفتوح ما قبلهما ويظهر مدهما عند الوقف.","‘Arid: a temporary sukoon occurs when stopping after a madd letter. Leen: a sakin waw or ya preceded by fatḥah, whose lengthening appears when stopping."]],[["حروف الاستعلاء والاستفال","حروف الاستعلاء السبعة (خ ص ض غ ط ق ظ) يرتفع معها أقصى اللسان، وبقية الحروف مستفلة.","The seven elevated letters (خ ص ض غ ط ق ظ) involve raising the back of the tongue; the remaining letters are lowered."],["مراتب التفخيم","للتفخيم درجات تتفاوت بحسب حركة الحرف وما بعده، وأقواها المفتوح بعده ألف، ثم المفتوح، فالمضموم، فالساكن، فالمكسور.","Heavy pronunciation has degrees based on the letter's vowel and what follows; an open letter followed by alif is strongest, then open, dammah, sukoon and kasrah."],["ترقيق الراء وتفخيمها","للراء أحوال تفخّم فيها وأخرى ترقّق، ويتحدد ذلك بحركتها وحركة ما قبلها وما يعرض عند الوقف.","Ra is sometimes heavy and sometimes light; its ruling depends on its vowel, the preceding vowel and conditions at a stop."],["لام لفظ الجلالة","تفخّم لام اسم الله إذا سبقها فتح أو ضم، وترقّق إذا سبقها كسر.","The lam in the name Allah is heavy after fatḥah or dammah, and light after kasrah."]],[["استخراج الأحكام من الآيات","تتبّع الحروف والكلمات في الآية لتحديد مواضع أحكام النون والميم والمدود وغيرها.","Examine the letters and words in a verse to identify noon, meem, madd and other rules."],["تحليل الكلمات موضع الحكم","تحديد سبب الحكم والحرف المؤثر فيه، ثم وصف طريقة النطق الصحيحة.","Identify why a rule applies and which letter triggers it, then describe the correct pronunciation."],["تلاوة سور مختارة","قراءة سور مختارة مع تطبيق الأحكام ومراعاة المخارج والصفات ومقادير المد.","Recite selected surahs while applying the rules and observing articulation, letter qualities and madd lengths."],["اختبار التلاوة الشامل","مراجعة عملية تجمع معرفة الحكم وتطبيقه أثناء التلاوة، مع تصحيح الأداء على يد معلم متقن.","A practical review combining rule recognition and recitation, with performance corrected by a qualified teacher."]]];
+const ayahCounts = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const surahNames = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+const quiz = [
+  { q:"ما الحكم في قوله تعالى: ﴿مِن شَرِّ﴾؟", opts:["الإظهار الحلقي","الإدغام","الإقلاب","الإخفاء الحقيقي"], a:3, why:"النون الساكنة جاء بعدها حرف الشين، وهو من حروف الإخفاء الحقيقي." },
+  { q:"ما حكم الميم الساكنة قبل الباء؟", opts:["الإخفاء الشفوي","الإظهار الشفوي","الإدغام الشفوي","الإقلاب"], a:0, why:"إذا جاءت الميم الساكنة قبل الباء كان الحكم إخفاءً شفوياً." },
+  { q:"أي الحروف التالية من حروف الاستعلاء؟", opts:["ت","س","ق","م"], a:2, why:"حروف الاستعلاء مجموعة في: خُصَّ ضَغْطٍ قِظْ." }
+];
+
+export default function Home() {
+  const [lang,setLang] = useState<Lang>("ar");
+  const [active,setActive] = useState(0);
+  const [qIndex,setQIndex] = useState(0);
+  const [choice,setChoice] = useState<number|null>(null);
+  const [checked,setChecked] = useState(false);
+  const [recording,setRecording] = useState(false);
+  const [audio,setAudio] = useState<string|null>(null);
+  const [notice,setNotice] = useState("");
+  const [mobileOpen,setMobileOpen] = useState(false);
+  const recorder = useRef<MediaRecorder|null>(null);
+  const referenceAudio = useRef<HTMLAudioElement|null>(null);
+  const autoAdvance = useRef(false);
+  const [referencePlaying,setReferencePlaying] = useState(false);
+  const [selectedSurah,setSelectedSurah] = useState(1);
+  const [selectedAyah,setSelectedAyah] = useState(1);
+  const stream = useRef<MediaStream|null>(null);
+  const chunks = useRef<BlobPart[]>([]);
+  const ar = lang === "ar";
+  const t = (a:string,e:string) => ar ? a : e;
+
+  async function record() {
+    setNotice("");
+    if (recording) {
+      const activeRecorder=recorder.current;
+      if(activeRecorder && activeRecorder.state!=="inactive") activeRecorder.stop();
+      setRecording(false);
+      return;
+    }
+    if (!window.isSecureContext) {
+      setNotice(t("المتصفح يمنع الميكروفون لأن الصفحة ليست في سياق آمن. افتح https://tajweeds.com مباشرة.","Your browser blocks microphone access on this insecure page. Open https://tajweeds.com directly."));
+      return;
+    }
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      setNotice(t("التسجيل غير مدعوم في هذا المتصفح. افتح الموقع في Chrome أو Safari حديث، وليس داخل نافذة متصفح التطبيقات.","Recording is not supported in this browser. Use an up-to-date Chrome or Safari, not an in-app browser."));
+      return;
+    }
+    try {
+      const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+      stream.current=s;
+      chunks.current=[];
+      const mimeType=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(type=>MediaRecorder.isTypeSupported(type));
+      const r=mimeType?new MediaRecorder(s,{mimeType}):new MediaRecorder(s);
+      r.ondataavailable=e=>{if(e.data&&e.data.size>0)chunks.current.push(e.data);};
+      r.onerror=()=>{setNotice(t("حدث خطأ أثناء التسجيل. أعد المحاولة وتحقق من الميكروفون.","A recording error occurred. Try again and check your microphone."));s.getTracks().forEach(track=>track.stop());stream.current=null;setRecording(false);};
+      r.onstop=()=>{
+        if(chunks.current.length){
+          const blob=new Blob(chunks.current,{type:r.mimeType||"audio/webm"});
+          setAudio(URL.createObjectURL(blob));
+        } else setNotice(t("لم يصل أي صوت من الميكروفون. تحقق من اختيار الميكروفون الصحيح.","No audio was captured. Check that the correct microphone is selected."));
+        s.getTracks().forEach(track=>track.stop());
+        stream.current=null;
+        setRecording(false);
+      };
+      recorder.current=r;
+      r.start();
+      setRecording(true);
+    } catch(error) {
+      const name=error instanceof DOMException?error.name:"UnknownError";
+      const messages:Record<string,[string,string]> = {
+        NotAllowedError:["تم رفض إذن الميكروفون. اضغط رمز القفل بجانب عنوان الموقع، واجعل الميكروفون Allow ثم أعد تحميل الصفحة.","Microphone permission was denied. Click the lock icon by the address, set Microphone to Allow, then reload."],
+        NotFoundError:["لم يتم العثور على ميكروفون متصل بالجهاز.","No microphone was found on this device."],
+        NotReadableError:["الميكروفون مستخدم من تطبيق آخر أو تعذّر تشغيله. أغلق التطبيقات التي تستخدمه ثم أعد المحاولة.","The microphone is busy or unavailable. Close other apps using it and try again."],
+        SecurityError:["المتصفح حظر الميكروفون لأسباب أمنية. افتح الموقع عبر HTTPS في متصفح كامل.","The browser blocked microphone access for security. Open the HTTPS site in a full browser."]
+      };
+      const msg=messages[name]||["تعذّر تشغيل الميكروفون ("+name+"). تحقق من أذونات الموقع وإعدادات الجهاز.","Could not start microphone ("+name+"). Check site permissions and device settings."];
+      setNotice(t(msg[0],msg[1]));
+    }
+  }
+  const current=quiz[qIndex];
+
+  return <main dir={ar?"rtl":"ltr"} className={ar?"taj-root rtl":"taj-root"}>
+    <div className="taj-topline"><span>۞</span>{t("رحلتك إلى تلاوة متقنة تبدأ بخطوة","A clearer path to confident Quran recitation")}<span>۞</span><button type="button" className="taj-topline-lang" onClick={()=>setLang(ar?"en":"ar")}><Languages size={15}/>{ar?"English":"العربية"}</button></div>
+    <header className="taj-header">
+      <a className="taj-brand" href="#"><span className="taj-brand-icon"><BookOpen size={23}/></span><span><b>{t("معلم التجويد","TAJWEED TEACHER")}</b><small>{t("تعليم القرآن والتجويد","QURAN & TAJWEED LEARNING")}</small></span></a>
+      <nav><a href="#curriculum">{t("المناهج","Curriculum")}</a><a href="#practice">{t("التدريب الصوتي","Voice practice")}</a><a href="#lab">{t("مختبر التجويد","Tajweed lab")}</a></nav>
+      <div className="taj-head-actions"><a className="taj-cta-small" href="#curriculum">{t("ابدأ التعلّم","Start learning")}<ArrowLeft size={15}/></a><button className="taj-mobile" aria-label={t("فتح القائمة","Open menu")} aria-expanded={mobileOpen} onClick={()=>setMobileOpen(v=>!v)}><Menu/></button></div>
+      {mobileOpen&&<nav className="taj-mobile-nav" aria-label={t("القائمة الرئيسية","Main navigation")}><a href="#curriculum" onClick={()=>setMobileOpen(false)}>{t("المناهج","Curriculum")}</a><a href="#practice" onClick={()=>setMobileOpen(false)}>{t("التدريب الصوتي","Voice practice")}</a><a href="#lab" onClick={()=>setMobileOpen(false)}>{t("مختبر التجويد","Tajweed lab")}</a><button onClick={()=>{setLang(ar?"en":"ar");setMobileOpen(false)}}>{ar?"English":"العربية"}</button></nav>}
+    </header>
+
+    <section className="taj-hero">
+      <div className="taj-hero-copy">
+        <div className="taj-eyebrow"><span/> {t("من الحرف إلى الإتقان","FROM FIRST LETTER TO MASTERY")}</div>
+        <h1>{t("تعلّم التجويد،\nوأتقن تلاوة القرآن.","Learn Tajweed.\nRecite with confidence.")}</h1>
+        <p>{t("تعلّم مخارج الحروف وأحكام التجويد بشرح مبسّط داخل الموقع، ثم طبّق ما تعلّمته في التدريب الصوتي والاختبارات التفاعلية.","Learn articulation points and Tajweed rules through clear explanations on this website, then practise with interactive recitation and quizzes.")}</p>
+        <div className="taj-hero-actions"><a className="taj-btn-primary" href="#curriculum">{t("اكتشف مستويات التعلّم","Explore the curriculum")}<ArrowLeft size={17}/></a><a className="taj-btn-quiet" href="#practice"><Play size={15}/>{t("جرّب التدريب الصوتي","Try voice practice")}</a></div>
+        <div className="taj-trust"><ShieldCheck size={17}/>{t("تعليم يساند المعلم ولا يستبدل التلقي والمشافهة","Technology that supports—not replaces—qualified teachers")}</div>
+      </div>
+      <div className="taj-hero-visual">
+        <div className="taj-orbit orbit-one"/><div className="taj-orbit orbit-two"/>
+        <div className="taj-verse-card"><div className="taj-verse-top"><span>۞</span>{t("آية للتدبّر","A VERSE TO REFLECT ON")}<span>۞</span></div><div className="taj-verse-rule"/><div className="taj-verse">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div><p>{t("سورة المزمل · الآية ٤","Al-Muzzammil · 73:4")}</p><div className="taj-verse-rule"/></div>
+        <div className="taj-float taj-float-top"><Headphones size={18}/><span><b>{t("استمع وتعلّم","Listen & learn")}</b><small>{t("على مهل","At your own pace")}</small></span></div>
+        <div className="taj-float taj-float-bottom"><Sparkles size={18}/><span><b>{t("تقدّم خطوة بخطوة","Progress step by step")}</b><small>{t("منهج واضح ومتدرّج","A guided learning path")}</small></span></div>
+      </div>
+    </section>
+
+    <section className="taj-stats"><div><b>٦</b><span>{t("مستويات تعليمية","Learning levels")}</span></div><i/><div><b>١:١</b><span>{t("تعلّم وفق سرعتك","Learn at your pace")}</span></div><i/><div><b>∞</b><span>{t("تدريب ومراجعة","Practice & review")}</span></div></section>
+
+    <section id="curriculum" className="taj-section taj-curriculum">
+      <div className="taj-section-head"><div className="taj-eyebrow"><span/>{t("مسار تعلّم متكامل","A COMPLETE LEARNING PATH")}</div><h2>{t("مستويات تبني إتقانك","Build mastery, one level at a time")}</h2><p>{t("اقرأ شرح كل حكم داخل المستوى، ثم انتقل إلى التدريب والاختبار لترسيخ فهمك.","Study each rule here, then use the practice and quiz sections to reinforce your understanding.")}</p></div>
+      <div className="taj-level-grid">{curriculum.map((c,i)=><button key={c.n} type="button" aria-pressed={active===i} className={"taj-level-card "+(active===i?"is-active":"")} onClick={()=>setActive(i)}><div className="taj-level-top"><span className="taj-level-number">{c.n}</span><span className={"taj-stage-tag "+(i<2?"stage-beginner":i<4?"stage-intermediate":"stage-advanced")}>{i<2?t("ابدأ من هنا · تأسيس","START HERE · FOUNDATIONS"):i<4?t("الخطوة التالية · تطوير","NEXT STEP · BUILD SKILLS"):t("مرحلة الإتقان · تطبيق","MASTERY · PRACTICE")}</span></div><h3>{ar?c.ar:c.en}</h3><div className="taj-level-en">{ar?c.en:c.ar}</div><p>{c.desc}</p><div className="taj-level-bottom"><span>{t("عرض دروس المستوى","EXPLORE LESSONS")}</span><span className="taj-level-arrow"><ArrowLeft size={15}/></span></div></button>)}</div>
+      <div className="taj-detail-panel"><div className="taj-detail-title"><span>{t("محتويات المستوى","LEVEL CONTENTS")}</span><h3>{curriculum[active].ar}</h3><p>{curriculum[active].desc}</p></div><div className="taj-topic-list">{curriculum[active].topics.map((x,i)=><article className="taj-topic-explanation" key={x}><div><CheckCircle2 size={16}/><b>{x}</b></div><p>{ar?curriculumExplanations[active][i][1]:curriculumExplanations[active][i][2]}</p></article>)}</div></div>
     </section>
 
     <section id="practice" className="taj-practice-section"><div className="taj-section taj-practice-wrap"><div className="taj-section-head"><div className="taj-eyebrow"><span/>{t("مساحة التلاوة","RECITATION STUDIO")}</div><h2>{t("استمع، ثم رتّل بصوتك","Listen, then recite in your own voice")}</h2><p>{t("استمع إلى التلاوة المرجعية، سجّل قراءتك، ثم أعد الاستماع لمراجعة أدائك.","Listen to a reference recitation, record your voice, and play it back for self-review.")}</p></div>
