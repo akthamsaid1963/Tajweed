@@ -232,7 +232,7 @@ export default function Home() {
       </div>
       <div className="taj-hero-visual">
         <div className="taj-orbit orbit-one"/><div className="taj-orbit orbit-two"/>
-        <div className="taj-verse-card"><div className="taj-verse-top"><span>۞</span>{t("آية للتدبّر","A VERSE TO REFLECT ON")}<span>۞</span></div><div className="taj-verse-rule"/><div className="taj-verse">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div><p>{t("سورة المزمل · الآية ٤","Al-Muzzammil · 73:4")}</p><div className="taj-verse-rule"/></div>
+        <div className="taj-verse-card"><div className="taj-verse-top"><span>۞</span>{t("آية للتدبّر","A VERSE TO REFLECT ON")}<span>۞</span></div><div className="taj-verse-rule"/><div className="taj-verse">{ar?"وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا":"And recite the Qur’an with measured recitation."}</div><p>{t("سورة المزمل · الآية ٤","Al-Muzzammil · 73:4")}</p><div className="taj-verse-rule"/></div>
         <div className="taj-float taj-float-top"><Headphones size={18}/><span><b>{t("استمع وتعلّم","Listen & learn")}</b><small>{t("على مهل","At your own pace")}</small></span></div>
         <div className="taj-float taj-float-bottom"><Sparkles size={18}/><span><b>{t("تقدّم خطوة بخطوة","Progress step by step")}</b><small>{t("منهج واضح ومتدرّج","A guided learning path")}</small></span></div>
       </div>
