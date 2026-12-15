@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "أكاديمية إتقان | تعليم القرآن والتجويد",
+  title: "معلم التجويد | تعليم التجويد من المبتدئ إلى الإتقان",
   description: "منصة تعليمية لتعلّم مخارج الحروف وأحكام التجويد والتطبيق العملي والتدريب على التلاوة.",
-  applicationName: "أكاديمية إتقان"
+  applicationName: "معلم التجويد"
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
