@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
-const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
-
+// The site is served from the custom domain (tajweeds.com), not from
+// the repository sub-path. A /Tajweed basePath breaks CSS and JS asset URLs.
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  basePath: isGitHubPages ? "/Tajweed" : "",
+  basePath: "",
   images: { unoptimized: true }
 };
 
