@@ -370,3 +370,68 @@ body{background:#fcfbf7;color:#19392f}
 
 
 .taj-quran-selectors{display:grid;grid-template-columns:1fr 130px;gap:12px;margin:14px 0}.taj-quran-selectors label{display:flex;flex-direction:column;gap:6px;color:#527060;font-size:12px}.taj-quran-selectors select,.taj-quran-selectors input{width:100%;min-height:42px;border:1px solid #c9d4c7;border-radius:7px;background:#fffdf7;color:#183f30;padding:8px 10px;font:inherit}.taj-reference-audio{display:block;width:100%;height:38px;margin-top:12px;accent-color:#1c6249}.taj-audio-credit{font-size:9px;color:#7a877f;margin-top:6px}.taj-audio-credit a{color:#1b684b;text-decoration:underline}@media(max-width:480px){.taj-quran-selectors{grid-template-columns:1fr 105px}}
+
+
+/* Readable type scale and richer Islamic geometric atmosphere */
+.taj-root{background-color:#e9dfc5;background-image:radial-gradient(ellipse at 10% 12%,rgba(190,145,61,.28),transparent 34%),radial-gradient(ellipse at 88% 26%,rgba(21,104,72,.22),transparent 38%),repeating-conic-gradient(from 45deg at 50% 50%,rgba(143,111,48,.09) 0deg 2deg,transparent 2deg 45deg);background-size:auto,auto,84px 84px}
+.taj-root:before{opacity:.62;background-image:radial-gradient(circle at 50% 50%,transparent 0 16px,rgba(142,104,42,.22) 17px 18px,transparent 19px 34px,rgba(142,104,42,.16) 35px 36px,transparent 37px),linear-gradient(45deg,transparent 47%,rgba(142,104,42,.12) 48% 49%,transparent 50% 100%);background-size:72px 72px,36px 36px}
+.taj-topline{font-size:12px}
+.taj-header nav a{font-size:15px}
+.taj-brand b{font-size:18px}.taj-brand small{font-size:10px}
+.taj-lang{font-size:14px}.taj-cta-small{font-size:14px}
+.taj-hero-copy>p{font-size:17px;line-height:2.05}
+.taj-eyebrow{font-size:12px}
+.taj-btn-primary{font-size:15px}.taj-btn-quiet{font-size:14px}.taj-trust{font-size:13px}
+.taj-stats span{font-size:14px}
+.taj-section-head p{font-size:16px;line-height:2}
+.taj-level-card{background:rgba(255,253,246,.94);border-color:#d8c99f;border-radius:13px;box-shadow:0 7px 22px rgba(58,67,42,.07)}
+.taj-level-card h3{font-size:25px;line-height:1.6}
+.taj-level-en{font-size:13px}
+.taj-level-card p{font-size:15px;line-height:2;color:#596c5e}
+.taj-level-top{font-size:13px}
+.taj-stage-tag{font-size:12px;padding:7px 12px}
+.taj-level-bottom{font-size:13px}
+.taj-detail-title>span{font-size:12px}
+.taj-detail-title p{font-size:14px;line-height:2}
+.taj-topic-list div{font-size:14px;line-height:1.7}
+.taj-studio-main,.taj-studio-aside{border-radius:14px}
+.taj-studio-label,.taj-live-dot{font-size:12px}
+.taj-surah{font-size:14px}
+.taj-quran-selectors label{font-size:15px}
+.taj-studio-translation{font-size:15px;line-height:1.8}
+.taj-listen,.taj-record{font-size:14px;min-height:48px}
+.taj-audio-credit,.taj-recording-state,.taj-playback,.taj-notice{font-size:13px}
+.taj-studio-aside>span{font-size:12px}
+.taj-studio-aside>p{font-size:15px;line-height:2}
+.taj-aside-note{font-size:13px;line-height:1.9}
+.taj-quiz-head>div>span{font-size:12px}
+.taj-quiz-head h3{font-size:27px}
+.taj-quiz-count{font-size:14px}
+.taj-question{font-size:29px;line-height:1.8}
+.taj-options button{font-size:15px;min-height:52px}
+.taj-options button>span{font-size:13px}
+.taj-explanation{font-size:14px;line-height:2}
+.taj-quiz-actions button{font-size:14px;min-height:46px}
+.taj-teacher span{font-size:12px}
+.taj-teacher h2{font-size:23px}
+.taj-teacher p{font-size:14px;line-height:2}
+.taj-footer>span{font-size:13px}
+.taj-verse-top{font-size:11px}.taj-verse-card p{font-size:13px}
+.taj-float b{font-size:13px}.taj-float small{font-size:12px}
+.taj-practice-section{background:rgba(210,225,205,.90)}
+.taj-stats{background:rgba(210,222,193,.92)}
+.taj-detail-panel{border-radius:13px}
+.taj-reference-audio{height:48px}
+@media(max-width:620px){
+ .taj-hero-copy>p{font-size:15px}
+ .taj-section-head p{font-size:14px}
+ .taj-level-card h3{font-size:23px}
+ .taj-level-card p{font-size:14px}
+ .taj-stage-tag{font-size:11px}
+ .taj-topic-list div{font-size:14px}
+ .taj-studio-translation{font-size:14px}
+ .taj-options button{font-size:14px}
+ .taj-teacher p{font-size:13px}
+ .taj-topline{font-size:10px}
+ .taj-stats span{font-size:11px}
+}
