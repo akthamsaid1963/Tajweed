@@ -15,12 +15,13 @@ export default function MushafPage(){
  const [surah,setSurah]=useState<Surah|null>(null),[marks,setMarks]=useState<Annotation[]>([]),[rules,setRules]=useState<Rule[]>([]);
  const [loading,setLoading]=useState(true),[error,setError]=useState(""),[english,setEnglish]=useState(false);
  const [recording,setRecording]=useState(false),[recorded,setRecorded]=useState(""),[notice,setNotice]=useState(""),[playing,setPlaying]=useState(false);
- const audio=useRef<HTMLAudioElement>(null),recorder=useRef<MediaRecorder|null>(null),stream=useRef<MediaStream|null>(null),chunks=useRef<BlobPart[]>([]);
+ const audio=useRef<HTMLAudioElement>(null),autoPlayNext=useRef(false),recorder=useRef<MediaRecorder|null>(null),stream=useRef<MediaStream|null>(null),chunks=useRef<BlobPart[]>([]);
  useEffect(()=>{let cancelled=false;setLoading(true);setError("");Promise.all([
  fetch(BASE+"/surahs/"+String(surahNo).padStart(3,"0")+".json").then(r=>{if(!r.ok)throw Error("تعذّر تحميل نص السورة");return r.json()}),
  fetch(BASE+"/tajweed/"+String(surahNo).padStart(3,"0")+".json").then(r=>{if(!r.ok)throw Error("تعذّر تحميل ألوان التجويد");return r.json()}),
  rules.length?Promise.resolve(null):fetch(BASE+"/tajweed-rules.json").then(r=>{if(!r.ok)throw Error("تعذّر تحميل دليل الألوان");return r.json()})
  ]).then(([s,a,rr])=>{if(cancelled)return;setSurah(s);setMarks(a);if(rr)setRules(rr.categories);setAyahNo(1);setLoading(false)}).catch(e=>{if(!cancelled){setError(e.message||"تعذّر تحميل البيانات");setLoading(false)}});return()=>{cancelled=true}},[surahNo]);
+ useEffect(()=>{if(!autoPlayNext.current)return;const player=audio.current;if(!player)return;autoPlayNext.current=false;player.play().then(()=>setPlaying(true)).catch(()=>{setPlaying(false);setNotice("تعذّر تشغيل الآية التالية تلقائيًا. اضغط تشغيل للمتابعة.")})},[surahNo,ayahNo]);
  useEffect(()=>()=>{stream.current?.getTracks().forEach(t=>t.stop())},[]);
  useEffect(()=>()=>{if(recorded)URL.revokeObjectURL(recorded)},[recorded]);
  const colors=new Map(rules.map(r=>[r.id,r.colorHex]));
@@ -37,7 +38,7 @@ export default function MushafPage(){
  <section className="mushaf-legend"><h2>{english?"Tajweed colour key":"دليل ألوان أحكام التجويد"}</h2><div className="mushaf-legend-grid">{rules.map(r=><div key={r.id}><i style={{background:r.colorHex}}/><span>{english?r.englishTitle:r.arabicTitle}</span></div>)}</div></section>
  <section className="mushaf-audio"><div className="mushaf-audio-title"><Volume2/><div><b>{english?"Listen and recite":"استمع ثم رتّل"}</b><span>{english?"Sheikh Mahmoud Khalil Al-Husary · Muallim":"الشيخ محمود خليل الحصري · المعلّم"}</span></div></div>
  <div className="mushaf-audio-actions"><button onClick={()=>selectAyah(ayahNo-1)} disabled={ayahNo<=1}>السابق</button><button className="mushaf-play" onClick={()=>{const p=audio.current;if(!p)return;if(p.paused)p.play().then(()=>setPlaying(true)).catch(()=>setNotice("تعذّر تشغيل التلاوة"));else{p.pause();setPlaying(false)}}}>{playing?<Pause size={17}/>:<Play size={17}/>} {playing?"إيقاف":"استمع للآية"}</button><button onClick={()=>selectAyah(ayahNo+1)} disabled={ayahNo>=(surah?.numberOfAyahs||1)}>التالي</button></div>
- <audio ref={audio} key={audioUrl} controls preload="none" src={audioUrl} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>{setPlaying(false);if(surah&&ayahNo<surah.numberOfAyahs)selectAyah(ayahNo+1)}}/>
+ <audio ref={audio} key={audioUrl} controls preload="none" src={audioUrl} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>{setPlaying(false);if(surah&&ayahNo<surah.numberOfAyahs){autoPlayNext.current=true;setAyahNo(ayahNo+1)}else{autoPlayNext.current=false}}}/>
  <div className="mushaf-record"><button className={recording?"is-recording":""} onClick={record}>{recording?<Square size={16}/>:<Mic size={17}/>} {recording?"إيقاف التسجيل":"سجّل تلاوتك"}</button>{recording&&<span>جارٍ تسجيل صوتك…</span>}</div>{recorded&&<div className="mushaf-playback"><b>تسجيلك جاهز للمراجعة</b><audio controls src={recorded}/></div>}{notice&&<p className="mushaf-notice" role="status">{notice}</p>}</section>
  <footer className="mushaf-footer">ألوان التجويد بيانات تعليمية مساعدة، ولا تغني عن التلقي والمشافهة على يد معلم متقن.<br/>بيانات النص والتلوين: <a href="https://github.com/TheAbubakrAbu/Quran-Tajweed-Engine" target="_blank" rel="noreferrer">Quran Tajweed Engine</a> · MIT</footer>
  </main>
