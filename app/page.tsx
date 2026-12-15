@@ -31,7 +31,9 @@ export default function Home() {
   const [mobileOpen,setMobileOpen] = useState(false);
   const recorder = useRef<MediaRecorder|null>(null);
   const referenceAudio = useRef<HTMLAudioElement|null>(null);
-  const [referencePlaying,setReferencePlaying] = useState(false);\n  const [selectedSurah,setSelectedSurah] = useState(1);\n  const [selectedAyah,setSelectedAyah] = useState(1);
+  const [referencePlaying,setReferencePlaying] = useState(false);
+  const [selectedSurah,setSelectedSurah] = useState(1);
+  const [selectedAyah,setSelectedAyah] = useState(1);
   const stream = useRef<MediaStream|null>(null);
   const chunks = useRef<BlobPart[]>([]);
   const ar = lang === "ar";
