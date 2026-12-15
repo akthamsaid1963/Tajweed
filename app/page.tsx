@@ -270,9 +270,7 @@ export default function Home() {
     <section className="taj-hero">
       <div className="taj-hero-copy">
         <div className="taj-eyebrow"><span/> {t("من الحرف إلى الإتقان","FROM FIRST LETTER TO MASTERY")}</div>
-        <h1>{t("تعلّم التجويد،
-وأتقن تلاوة القرآن.","Learn Tajweed.
-Recite with confidence.")}</h1>
+        <h1>{t("تعلّم التجويد،\nوأتقن تلاوة القرآن.","Learn Tajweed.\nRecite with confidence.")}</h1>
         <p>{t("تعلّم مخارج الحروف وأحكام التجويد بشرح مبسّط داخل الموقع، ثم طبّق ما تعلّمته في التدريب الصوتي والاختبارات التفاعلية.","Learn articulation points and Tajweed rules through clear explanations on this website, then practise with interactive recitation and quizzes.")}</p>
         <div className="taj-hero-actions"><a className="taj-btn-primary" href="#curriculum">{t("اكتشف مستويات التعلّم","Explore the curriculum")}<ArrowLeft size={17}/></a><a className="taj-btn-quiet" href="#practice"><Play size={15}/>{t("جرّب التدريب الصوتي","Try voice practice")}</a></div>
         <div className="taj-trust"><ShieldCheck size={17}/>{t("تعليم يساند المعلم ولا يستبدل التلقي والمشافهة","Technology that supports—not replaces—qualified teachers")}</div>
