@@ -11,7 +11,7 @@ type SpeechRecognitionLike = {
   start:()=>void; stop:()=>void;
 };
 function normalizeArabicWords(value:string){
-  return value.replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,"").replace(/[۞۩،؛؟.!,:]/g," ").replace(/أ|إ|آ/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").trim().split(/\\s+/).filter(Boolean);
+  return value.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[۞۩،؛؟.!,:]/g," ").replace(/أ|إ|آ/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").trim().split(/\s+/).filter(Boolean);
 }
 function compareRecitationWords(expectedText:string,spokenText:string){
   const expected=normalizeArabicWords(expectedText), spoken=normalizeArabicWords(spokenText);
@@ -160,10 +160,14 @@ export default function Home() {
   const [choice,setChoice] = useState<number|null>(null);
   const [checked,setChecked] = useState(false);
   const [recording,setRecording] = useState(false);
-  const [audio,setAudio] = useState<string|null>(null);\n  const [recognizedText,setRecognizedText] = useState("");\n  const [recognitionStatus,setRecognitionStatus] = useState<"idle"|"listening"|"ready"|"unsupported"|"error">("idle");\n  const [recognitionError,setRecognitionError] = useState("");
+  const [audio,setAudio] = useState<string|null>(null);
+  const [recognizedText,setRecognizedText] = useState("");
+  const [recognitionStatus,setRecognitionStatus] = useState<"idle"|"listening"|"ready"|"unsupported"|"error">("idle");
+  const [recognitionError,setRecognitionError] = useState("");
   const [notice,setNotice] = useState("");
   const [mobileOpen,setMobileOpen] = useState(false);
-  const recorder = useRef<MediaRecorder|null>(null);\n  const speechRecognition = useRef<SpeechRecognitionLike|null>(null);
+  const recorder = useRef<MediaRecorder|null>(null);
+  const speechRecognition = useRef<SpeechRecognitionLike|null>(null);
   const referenceAudio = useRef<HTMLAudioElement|null>(null);
   const autoAdvance = useRef(false);
   const [referencePlaying,setReferencePlaying] = useState(false);
@@ -192,6 +196,7 @@ export default function Home() {
     if (recording) {
       const activeRecorder=recorder.current;
       if(activeRecorder && activeRecorder.state!=="inactive") activeRecorder.stop();
+      try { speechRecognition.current?.stop(); } catch {}
       setRecording(false);
       return;
     }
@@ -207,6 +212,20 @@ export default function Home() {
       const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
       stream.current=s;
       chunks.current=[];
+      setRecognizedText("");
+      setRecognitionError("");
+      setRecognitionStatus("listening");
+      const speechWindow=window as Window & {SpeechRecognition?:new()=>SpeechRecognitionLike;webkitSpeechRecognition?:new()=>SpeechRecognitionLike};
+      const SpeechRecognitionCtor=speechWindow.SpeechRecognition||speechWindow.webkitSpeechRecognition;
+      if(SpeechRecognitionCtor){
+        const recognition=new SpeechRecognitionCtor();
+        recognition.lang="ar-SA"; recognition.continuous=true; recognition.interimResults=false;
+        recognition.onresult=event=>{let text="";for(let i=0;i<event.results.length;i++)text+=event.results[i][0]?.transcript+" ";setRecognizedText(text.trim());};
+        recognition.onerror=event=>{setRecognitionStatus("error");setRecognitionError(event.error||"speech recognition failed");};
+        recognition.onend=()=>setRecognitionStatus(current=>current==="error"?"error":"ready");
+        speechRecognition.current=recognition;
+        try{recognition.start();}catch{setRecognitionStatus("error");setRecognitionError("recognition could not start");}
+      } else setRecognitionStatus("unsupported");
       const mimeType=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(type=>MediaRecorder.isTypeSupported(type));
       const r=mimeType?new MediaRecorder(s,{mimeType}):new MediaRecorder(s);
       r.ondataavailable=e=>{if(e.data&&e.data.size>0)chunks.current.push(e.data);};
@@ -214,7 +233,8 @@ export default function Home() {
       r.onstop=()=>{
         if(chunks.current.length){
           const blob=new Blob(chunks.current,{type:r.mimeType||"audio/webm"});
-          setAudio(URL.createObjectURL(blob));\n          try { speechRecognition.current?.stop(); } catch {}
+          setAudio(URL.createObjectURL(blob));
+          try { speechRecognition.current?.stop(); } catch {}
         } else setNotice(t("لم يصل أي صوت من الميكروفون. تحقق من اختيار الميكروفون الصحيح.","No audio was captured. Check that the correct microphone is selected."));
         s.getTracks().forEach(track=>track.stop());
         stream.current=null;
@@ -235,7 +255,8 @@ export default function Home() {
       setNotice(t(msg[0],msg[1]));
     }
   }
-  const current=quiz[qIndex];\n  const wordComparison=compareRecitationWords(surahAyahs[selectedAyah-1]||"",recognizedText);
+  const current=quiz[qIndex];
+  const wordComparison=compareRecitationWords(surahAyahs[selectedAyah-1]||"",recognizedText);
 
   return <main dir={ar?"rtl":"ltr"} className={ar?"taj-root rtl":"taj-root"}>
     <div className="taj-topline"><span>۞</span>{t("رحلتك إلى تلاوة متقنة تبدأ بخطوة","A clearer path to confident Quran recitation")}<span>۞</span><button type="button" className="taj-topline-lang" onClick={()=>setLang(ar?"en":"ar")}><Languages size={15}/>{ar?"English":"العربية"}</button></div>
@@ -249,7 +270,9 @@ export default function Home() {
     <section className="taj-hero">
       <div className="taj-hero-copy">
         <div className="taj-eyebrow"><span/> {t("من الحرف إلى الإتقان","FROM FIRST LETTER TO MASTERY")}</div>
-        <h1>{t("تعلّم التجويد،\nوأتقن تلاوة القرآن.","Learn Tajweed.\nRecite with confidence.")}</h1>
+        <h1>{t("تعلّم التجويد،
+وأتقن تلاوة القرآن.","Learn Tajweed.
+Recite with confidence.")}</h1>
         <p>{t("تعلّم مخارج الحروف وأحكام التجويد بشرح مبسّط داخل الموقع، ثم طبّق ما تعلّمته في التدريب الصوتي والاختبارات التفاعلية.","Learn articulation points and Tajweed rules through clear explanations on this website, then practise with interactive recitation and quizzes.")}</p>
         <div className="taj-hero-actions"><a className="taj-btn-primary" href="#curriculum">{t("اكتشف مستويات التعلّم","Explore the curriculum")}<ArrowLeft size={17}/></a><a className="taj-btn-quiet" href="#practice"><Play size={15}/>{t("جرّب التدريب الصوتي","Try voice practice")}</a></div>
         <div className="taj-trust"><ShieldCheck size={17}/>{t("تعليم يساند المعلم ولا يستبدل التلقي والمشافهة","Technology that supports—not replaces—qualified teachers")}</div>
