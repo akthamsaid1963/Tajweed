@@ -498,3 +498,9 @@ body{background:#fcfbf7;color:#19392f}
 .taj-topline-lang{position:absolute;inset-inline-end:18px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:7px;border:1px solid rgba(232,223,201,.55);border-radius:5px;padding:5px 10px;background:rgba(255,255,255,.08);color:#fff7e5;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 .taj-topline-lang:hover{background:rgba(255,255,255,.18)}
 @media(max-width:620px){.taj-topline{padding-inline:90px;font-size:8px}.taj-topline-lang{inset-inline-end:8px;padding:4px 7px;font-size:10px}}
+
+/* In-page Tajweed rule explanations */
+.taj-topic-list .taj-topic-explanation{display:block;align-self:stretch;background:#ffffffc9;border:1px solid #e2e9df;border-radius:8px;padding:13px 15px;}
+.taj-topic-list .taj-topic-explanation>div{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#315b47;}
+.taj-topic-list .taj-topic-explanation p{margin:7px 0 0;font-size:12px;line-height:1.9;color:#65756a;}
+@media(max-width:620px){.taj-topic-list .taj-topic-explanation p{font-size:13px;}}
