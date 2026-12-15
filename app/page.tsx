@@ -1,238 +1,94 @@
 "use client";
 
-import { useRef, useState } from "react";
-import {
-  BookOpen, ChevronDown, CircleHelp, Headphones, Languages, Menu,
-  Mic, Pause, Play, Sparkles, Star, Volume2, Waves, BookMarked,
-  GraduationCap, ShieldCheck, ArrowRight, CheckCircle2, Square, Users
-} from "lucide-react";
+import { useState, useRef } from "react";
+import { BookOpen, Menu, Languages, ArrowLeft, ArrowUpLeft, Play, Pause, Mic, Square, Headphones, Sparkles, CheckCircle2, ChevronDown, Volume2, GraduationCap, BookMarked, Target, Award, ShieldCheck, AudioLines, CircleHelp } from "lucide-react";
 
-type Language = "en" | "ar";
-type Audience = "children" | "adults";
-
-const copy = {
-  en: {
-    navLearn: "Learn Quran", navTajweed: "Tajweed", navAbout: "How it works", signIn: "Sign in",
-    eyebrow: "YOUR PERSONAL QURAN LEARNING COMPANION",
-    headline: "Grow closer to the Quran,\none verse at a time.",
-    intro: "Build confidence in your recitation with guided practice, trusted reciter references and a learning path made for you.",
-    start: "Start learning", explore: "Explore the academy",
-    children: "For children", adults: "For adults",
-    childrenTitle: "A joyful start with the Quran",
-    childrenText: "Short lessons, encouraging practice and progress parents can follow.",
-    adultsTitle: "Deepen your recitation",
-    adultsText: "Structured Tajweed learning, focused practice and a clear path to improvement.",
-    choosePath: "Choose your learning path",
-    practiceEyebrow: "YOUR PRACTICE SPACE", practiceTitle: "Listen. Recite. Improve.",
-    practiceText: "Choose a reference reciter, listen to the verse, then record your own recitation.",
-    surah: "AL-FATIHAH · VERSE 1", reference: "Reference reciter",
-    listen: "Listen to reference", record: "Start recording", stop: "Stop recording",
-    recording: "Recording in progress…", recordingHint: "Your browser will ask for microphone permission.",
-    recorded: "Your recording is ready to play back.", playback: "Play your recording",
-    feedbackTitle: "Your learning feedback", feedbackText: "Your practice recording is ready. AI Tajweed assessment will be connected in a future release.",
-    feedbackNote: "This prototype does not yet grade pronunciation or issue Tajweed corrections.",
-    rules: "Explore Tajweed foundations", rulesText: "Learn the principles step by step with clear examples.",
-    makharij: "Makharij", makharijText: "Articulation points", madd: "Madd", maddText: "Elongation", ghunnah: "Ghunnah", ghunnahText: "Nasal sound",
-    trusted: "A thoughtful learning experience", trustedText: "Quran text and recitation deserve care. Learning tools should support—not replace—qualified teachers.",
-    footer: "Made for every learner. Built with care."
-  },
-  ar: {
-    navLearn: "تعلم القرآن", navTajweed: "التجويد", navAbout: "كيف يعمل", signIn: "تسجيل الدخول",
-    eyebrow: "رفيقك الشخصي لتعلّم القرآن الكريم",
-    headline: "اقترب من القرآن،\nآيةً بعد آية.",
-    intro: "عزّز ثقتك في التلاوة من خلال التدريب الموجّه والاستماع إلى قرّاء موثوقين ومسار تعلّم يناسبك.",
-    start: "ابدأ التعلّم", explore: "استكشف الأكاديمية",
-    children: "للأطفال", adults: "للكبار",
-    childrenTitle: "بداية ممتعة مع القرآن",
-    childrenText: "دروس قصيرة وتدريب مشجّع ومتابعة للتقدّم من قِبل الوالدين.",
-    adultsTitle: "ارتقِ بتلاوتك",
-    adultsText: "تعلّم التجويد بطريقة منظّمة وتدريب مركّز وخطوات واضحة للتحسّن.",
-    choosePath: "اختر مسار التعلّم",
-    practiceEyebrow: "مساحة التدريب", practiceTitle: "استمع. رتّل. تحسّن.",
-    practiceText: "اختر قارئاً مرجعياً، واستمع إلى الآية، ثم سجّل تلاوتك.",
-    surah: "سورة الفاتحة · الآية ١", reference: "القارئ المرجعي",
-    listen: "استمع إلى التلاوة", record: "ابدأ التسجيل", stop: "إيقاف التسجيل",
-    recording: "جارٍ التسجيل…", recordingHint: "سيطلب المتصفح إذناً لاستخدام الميكروفون.",
-    recorded: "أصبح التسجيل جاهزاً للاستماع.", playback: "استمع إلى تسجيلك",
-    feedbackTitle: "ملاحظات التعلّم", feedbackText: "تسجيلك جاهز. سيتم ربط نظام تقييم التجويد بالذكاء الاصطناعي في إصدار لاحق.",
-    feedbackNote: "هذا النموذج لا يقيّم النطق أو يصدر تصحيحات تجويدية بعد.",
-    rules: "اكتشف أساسيات التجويد", rulesText: "تعلّم الأحكام خطوة بخطوة مع أمثلة واضحة.",
-    makharij: "المخارج", makharijText: "مواضع نطق الحروف", madd: "المد", maddText: "إطالة الصوت", ghunnah: "الغنة", ghunnahText: "الصوت الأنفي",
-    trusted: "تجربة تعلّم تراعي الأمانة", trustedText: "نص القرآن والتلاوة يستحقان العناية. أدوات التعلّم تدعم المعلّمين المؤهلين ولا تحلّ محلّهم.",
-    footer: "لكل متعلّم. صُمّم بعناية."
-  }
-};
+type Lang = "ar" | "en";
+const curriculum = [
+  { n:"01", ar:"مخارج الحروف", en:"Letter articulation", level:"المبتدئ · Beginner", desc:"تعرّف على مخارج الحروف من الجوف والحلق واللسان والشفتين والخيشوم، وتدرّب على نطق كل حرف.", topics:["المخارج العامة والخاصة","مخارج الحلق","مخارج اللسان","مخارج الشفتين والخيشوم","صفات الحروف الأساسية"] },
+  { n:"02", ar:"أحكام النون الساكنة والتنوين", en:"Noon sākinah & Tanween", level:"المبتدئ · Beginner", desc:"افهم الأحكام الأربعة وميّز مواضعها في الآيات بالتطبيق العملي.", topics:["الإظهار الحلقي","الإدغام بغنة وبغير غنة","الإقلاب","الإخفاء الحقيقي"] },
+  { n:"03", ar:"أحكام الميم الساكنة", en:"Meem sākinah", level:"المتوسط · Intermediate", desc:"تعلّم أحكام الميم الساكنة الثلاثة وكيفية أدائها الصحيح.", topics:["الإخفاء الشفوي","الإدغام الشفوي","الإظهار الشفوي"] },
+  { n:"04", ar:"المدود", en:"Madd & elongation", level:"المتوسط · Intermediate", desc:"اضبط مقادير المدود وأسبابها، وتدرّب على التمييز بينها أثناء التلاوة.", topics:["المد الطبيعي","المد المتصل والمنفصل","المد اللازم","المد العارض للسكون واللين"] },
+  { n:"05", ar:"التفخيم والترقيق", en:"Heavy & light letters", level:"المتقدم · Advanced", desc:"أتقن أحكام التفخيم والترقيق، وحروف الاستعلاء، وأحكام الراء ولام لفظ الجلالة.", topics:["حروف الاستعلاء والاستفال","مراتب التفخيم","ترقيق الراء وتفخيمها","لام لفظ الجلالة"] },
+  { n:"06", ar:"التطبيق والإتقان", en:"Applied recitation", level:"الخبير · Mastery", desc:"استخرج الأحكام من الآيات، ثم طبّقها في تلاوة متصلة مع مراجعة المعلم.", topics:["استخراج الأحكام من الآيات","تحليل الكلمات موضع الحكم","تلاوة سور مختارة","اختبار التلاوة الشامل"] }
+];
+const quiz = [
+  { q:"ما الحكم في قوله تعالى: ﴿مِن شَرِّ﴾؟", opts:["الإظهار الحلقي","الإدغام","الإقلاب","الإخفاء الحقيقي"], a:3, why:"النون الساكنة جاء بعدها حرف الشين، وهو من حروف الإخفاء الحقيقي." },
+  { q:"ما حكم الميم الساكنة قبل الباء؟", opts:["الإخفاء الشفوي","الإظهار الشفوي","الإدغام الشفوي","الإقلاب"], a:0, why:"إذا جاءت الميم الساكنة قبل الباء كان الحكم إخفاءً شفوياً." },
+  { q:"أي الحروف التالية من حروف الاستعلاء؟", opts:["ت","س","ق","م"], a:2, why:"حروف الاستعلاء مجموعة في: خُصَّ ضَغْطٍ قِظْ." }
+];
 
 export default function Home() {
-  const [language, setLanguage] = useState<Language>("en");
-  const [audience, setAudience] = useState<Audience>("adults");
-  const [reciter, setReciter] = useState("Al-Hussary");
-  const [recording, setRecording] = useState(false);
-  const [audioUrl, setAudioUrl] = useState<string | null>(null);
-  const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
-  const [error, setError] = useState("");
-  const recorderRef = useRef<MediaRecorder | null>(null);
-  const streamRef = useRef<MediaStream | null>(null);
+  const [lang,setLang] = useState<Lang>("ar");
+  const [active,setActive] = useState(0);
+  const [qIndex,setQIndex] = useState(0);
+  const [choice,setChoice] = useState<number|null>(null);
+  const [checked,setChecked] = useState(false);
+  const [recording,setRecording] = useState(false);
+  const [audio,setAudio] = useState<string|null>(null);
+  const [notice,setNotice] = useState("");
+  const recorder = useRef<MediaRecorder|null>(null);
+  const stream = useRef<MediaStream|null>(null);
+  const chunks = useRef<BlobPart[]>([]);
+  const ar = lang === "ar";
+  const t = (a:string,e:string) => ar ? a : e;
 
-  const [activeLesson, setActiveLesson] = useState(0);
-  const [quizChoice, setQuizChoice] = useState("");
-  const [quizChecked, setQuizChecked] = useState(false);
-  const lessons = [
-    { title: "Ghunnah", arabic: "الغُنَّة", tag: "Nasal resonance", body: "A nasal sound held for two counts in its well-known places, including نّ and مّ (noon and meem with shaddah).", example: "إِنَّ", tip: "Let the sound resonate gently through the nose without exaggerating it." },
-    { title: "Madd Ṭabīʿī", arabic: "المَدّ الطبيعي", tag: "Natural elongation", body: "The natural madd is held for two counts when a madd letter is not followed by a hamzah or sukoon.", example: "قَالَ", tip: "Keep the length even and steady; count two beats." },
-    { title: "Iẓhār Ḥalqī", arabic: "الإظهار الحلقي", tag: "Clear pronunciation", body: "When نْ or tanween is followed by one of the six throat letters ء ه ع ح غ خ, pronounce the noon sound clearly.", example: "مِنْ هَادٍ", tip: "Make the noon clear without merging it into the following letter." }
-  ];
-  const quizQuestion = "In مِنْ يَعْمَلْ, what happens to the noon sākinah?";
-  const quizOptions = ["Iẓhār (clear pronunciation)", "Idghām with ghunnah (merge with nasal sound)", "Iqlāb (change to a meem sound)", "Ikhfā’ (concealment)"];
-
-  const t = copy[language];
-  const isArabic = language === "ar";
-
-  async function toggleRecording() {
-    setError("");
-    if (recording && recorderRef.current) {
-      recorderRef.current.stop();
-      streamRef.current?.getTracks().forEach(track => track.stop());
-      setRecording(false);
-      return;
-    }
+  async function record() {
+    setNotice("");
+    if (recording) { recorder.current?.stop(); stream.current?.getTracks().forEach(x=>x.stop()); setRecording(false); return; }
     try {
-      if (!navigator.mediaDevices?.getUserMedia) {
-        setError("Microphone recording requires HTTPS or localhost in a supported browser.");
-        return;
-      }
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      streamRef.current = stream;
-      const recorder = new MediaRecorder(stream);
-      const chunks: BlobPart[] = [];
-      recorder.ondataavailable = event => { if (event.data.size > 0) chunks.push(event.data); };
-      recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
-        setAudioBlob(blob);
-        setAudioUrl(URL.createObjectURL(blob));
-      };
-      recorder.start();
-      recorderRef.current = recorder;
-      setRecording(true);
-    } catch {
-      setError("Microphone access was not granted. Please check your browser permissions.");
-    }
+      if (!navigator.mediaDevices?.getUserMedia) { setNotice(t("يتطلب التسجيل متصفحاً حديثاً واتصالاً آمناً HTTPS.","Recording requires a modern browser and a secure HTTPS connection.")); return; }
+      const s = await navigator.mediaDevices.getUserMedia({audio:true}); stream.current=s; chunks.current=[];
+      const r = new MediaRecorder(s);
+      r.ondataavailable = e => { if(e.data.size) chunks.current.push(e.data); };
+      r.onstop = () => setAudio(URL.createObjectURL(new Blob(chunks.current,{type:r.mimeType||"audio/webm"})));
+      recorder.current=r; r.start(); setRecording(true);
+    } catch { setNotice(t("تعذّر الوصول إلى الميكروفون. تحقق من أذونات المتصفح.","Microphone access was not granted. Check your browser permissions.")); }
   }
+  const current=quiz[qIndex];
 
-  return (
-    <main dir={isArabic ? "rtl" : "ltr"} className={isArabic ? "arabic" : ""}>
-      <div className="announcement"><Sparkles size={14} /> {isArabic ? "رحلتك في تعلّم القرآن تبدأ هنا" : "A more thoughtful way to learn and practice Quran"} <span>✦</span></div>
-      <header className="site-header container">
-        <a className="brand" href="#" aria-label="Quran AI Academy home">
-          <span className="brand-mark"><BookOpen size={23}/></span>
-          <span><strong>معلم التجويد</strong><small>QURAN AI ACADEMY</small></span>
-        </a>
-        <nav className="desktop-nav">
-          <a href="#practice">{t.navLearn}</a><a href="#tajweed">{t.navTajweed}</a><a href="#about">{t.navAbout}</a>
-        </nav>
-        <div className="header-actions">
-          <button className="language-button" onClick={() => setLanguage(language === "en" ? "ar" : "en")}><Languages size={17}/>{isArabic ? "English" : "العربية"}</button>
-          <a className="sign-in" href="#practice">{t.signIn}</a>
-          <button className="mobile-menu" aria-label="Open navigation"><Menu/></button>
-        </div>
-      </header>
+  return <main dir={ar?"rtl":"ltr"} className={ar?"taj-root rtl":"taj-root"}>
+    <div className="taj-topline"><span>۞</span>{t("رحلتك إلى تلاوة متقنة تبدأ بخطوة","A clearer path to confident Quran recitation")}<span>۞</span></div>
+    <header className="taj-header">
+      <a className="taj-brand" href="#"><span className="taj-brand-icon"><BookOpen size={23}/></span><span><b>{t("أكاديمية إتقان","ITQAN ACADEMY")}</b><small>{t("تعليم القرآن والتجويد","QURAN & TAJWEED LEARNING")}</small></span></a>
+      <nav><a href="#curriculum">{t("المناهج","Curriculum")}</a><a href="#practice">{t("التدريب الصوتي","Voice practice")}</a><a href="#lab">{t("مختبر التجويد","Tajweed lab")}</a></nav>
+      <div className="taj-head-actions"><button className="taj-lang" onClick={()=>setLang(ar?"en":"ar")}><Languages size={16}/>{ar?"English":"العربية"}</button><a className="taj-cta-small" href="#curriculum">{t("ابدأ التعلّم","Start learning")}<ArrowLeft size={15}/></a><button className="taj-mobile" aria-label="Menu"><Menu/></button></div>
+    </header>
 
-      <section className="hero container">
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="eyebrow-dot"/> {t.eyebrow}</div>
-          <h1>{t.headline.split("\n").map((line, i) => <span key={i}>{line}{i === 0 && <br/>}</span>)}</h1>
-          <p className="hero-description">{t.intro}</p>
-          <div className="hero-buttons"><a className="button-primary" href="#practice">{t.start}<ArrowRight size={17}/></a><a className="button-quiet" href="#paths">{t.explore}</a></div>
-          <div className="hero-proof"><span className="proof-icon"><ShieldCheck size={17}/></span><span>{isArabic ? "تعلّم هادف لجميع الأعمار" : "A welcoming space for every age and level"}</span></div>
-        </div>
-        <div className="hero-art">
-          <div className="art-glow"/>
-          <div className="quran-card">
-            <div className="quran-card-top"><span>۞</span><span>{isArabic ? "آيات للتدبّر" : "A MOMENT TO REFLECT"}</span><span>۞</span></div>
-            <div className="ornament-line"/>
-            <div className="arabic-verse" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-            <div className="verse-translation">{isArabic ? "بسم الله الرحمن الرحيم" : "In the name of Allah, the Most Compassionate, Most Merciful."}</div>
-            <div className="ornament-line bottom-line"/>
-            <div className="verse-reference">{isArabic ? "سورة الفاتحة · ١" : "AL-FATIHAH · 1"}</div>
-          </div>
-          <div className="floating-note note-top"><span className="note-icon"><Headphones size={17}/></span><span><b>{isArabic ? "استمع وتعلّم" : "Listen & learn"}</b><small>{isArabic ? "على مهل" : "At your own pace"}</small></span></div>
-          <div className="floating-note note-bottom"><span className="note-icon gold"><Star size={17}/></span><span><b>{isArabic ? "خطوة كل يوم" : "One step each day"}</b><small>{isArabic ? "رحلة مستمرة" : "A lifelong journey"}</small></span></div>
-        </div>
-      </section>
+    <section className="taj-hero">
+      <div className="taj-hero-copy">
+        <div className="taj-eyebrow"><span/> {t("من الحرف إلى الإتقان","FROM FIRST LETTER TO MASTERY")}</div>
+        <h1>{t("تعلّم التجويد،\nوأتقن تلاوة القرآن.","Learn Tajweed.\nRecite with confidence.")}</h1>
+        <p>{t("منهج متدرّج يبدأ بمخارج الحروف، ويمرّ بأحكام التجويد، وصولاً إلى التطبيق العملي والتدريب الصوتي التفاعلي.","A structured learning journey from articulation points and core Tajweed rules to practical verse analysis and guided recitation practice.")}</p>
+        <div className="taj-hero-actions"><a className="taj-btn-primary" href="#curriculum">{t("اكتشف مستويات التعلّم","Explore the curriculum")}<ArrowLeft size={17}/></a><a className="taj-btn-quiet" href="#practice"><Play size={15}/>{t("جرّب التدريب الصوتي","Try voice practice")}</a></div>
+        <div className="taj-trust"><ShieldCheck size={17}/>{t("تعليم يساند المعلم ولا يستبدل التلقي والمشافهة","Technology that supports—not replaces—qualified teachers")}</div>
+      </div>
+      <div className="taj-hero-visual">
+        <div className="taj-orbit orbit-one"/><div className="taj-orbit orbit-two"/>
+        <div className="taj-verse-card"><div className="taj-verse-top"><span>۞</span>{t("آية للتدبّر","A VERSE TO REFLECT ON")}<span>۞</span></div><div className="taj-verse-rule"/><div className="taj-verse">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div><p>{t("سورة المزمل · الآية ٤","Al-Muzzammil · 73:4")}</p><div className="taj-verse-rule"/></div>
+        <div className="taj-float taj-float-top"><Headphones size={18}/><span><b>{t("استمع وتعلّم","Listen & learn")}</b><small>{t("على مهل","At your own pace")}</small></span></div>
+        <div className="taj-float taj-float-bottom"><Sparkles size={18}/><span><b>{t("تقدّم خطوة بخطوة","Progress step by step")}</b><small>{t("منهج واضح ومتدرّج","A guided learning path")}</small></span></div>
+      </div>
+    </section>
 
-      <section id="paths" className="paths-section">
-        <div className="container">
-          <div className="section-heading"><div className="eyebrow">{t.choosePath}</div><h2>{isArabic ? "مسار يناسب مرحلتك" : "A learning path for every stage"}</h2><p>{isArabic ? "تجربة مصمّمة لتناسب احتياجات كل متعلّم." : "Separate experiences, thoughtfully designed for different learners."}</p></div>
-          <div className="path-grid">
-            <button className={`path-card children-card ${audience === "children" ? "selected" : ""}`} onClick={() => setAudience("children")}>
-              <span className="path-icon child-icon"><Star size={23}/></span><span className="path-label">{t.children}</span><h3>{t.childrenTitle}</h3><p>{t.childrenText}</p><span className="path-link">{isArabic ? "اختر مسار الأطفال" : "Explore children's path"} <ArrowRight size={16}/></span>
-            </button>
-            <button className={`path-card adult-card ${audience === "adults" ? "selected" : ""}`} onClick={() => setAudience("adults")}>
-              <span className="path-icon adult-icon"><GraduationCap size={24}/></span><span className="path-label">{t.adults}</span><h3>{t.adultsTitle}</h3><p>{t.adultsText}</p><span className="path-link">{isArabic ? "اختر مسار الكبار" : "Explore adults' path"} <ArrowRight size={16}/></span>
-            </button>
-          </div>
-        </div>
-      </section>
+    <section className="taj-stats"><div><b>٦</b><span>{t("مستويات تعليمية","Learning levels")}</span></div><i/><div><b>١:١</b><span>{t("تعلّم وفق سرعتك","Learn at your pace")}</span></div><i/><div><b>∞</b><span>{t("تدريب ومراجعة","Practice & review")}</span></div></section>
 
-      <section id="practice" className="practice-section container">
-        <div className="section-heading"><div className="eyebrow"><span className="eyebrow-dot"/>{t.practiceEyebrow}</div><h2>{t.practiceTitle}</h2><p>{t.practiceText}</p></div>
-        <div className="practice-layout">
-          <div className="practice-main">
-            <div className="practice-topline"><span>{t.surah}</span><span className="live-tag"><span/> {isArabic ? "تدريب" : "PRACTICE"}</span></div>
-            <div className="practice-verse" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-            <div className="practice-translation">{isArabic ? "بسم الله الرحمن الرحيم" : "In the name of Allah, the Most Compassionate, Most Merciful."}</div>
-            <div className="practice-divider"/>
-            <label className="field-label" htmlFor="reciter">{t.reference}</label>
-            <div className="select-wrap"><select id="reciter" value={reciter} onChange={e => setReciter(e.target.value)}><option>Al-Hussary</option><option>Al-Minshawi</option><option>Abdul Basit</option><option>Mishary Alafasy</option></select><ChevronDown size={17}/></div>
-            <div className="practice-controls">
-              <button className="button-outline" onClick={() => setError(isArabic ? "سيتم توفير تسجيلات القرّاء بعد ربط مكتبة الصوت." : "Reciter audio will be available when the licensed audio library is connected.")}><Play size={16}/>{t.listen}</button>
-              <button className={`button-record ${recording ? "is-recording" : ""}`} onClick={toggleRecording}>{recording ? <Square size={15}/> : <Mic size={17}/>} {recording ? t.stop : t.record}</button>
-            </div>
-            <div className="recording-status">{recording && <><span className="recording-dot"/>{t.recording}</>}{!recording && audioBlob && <><CheckCircle2 size={15}/>{t.recorded}</>}{!recording && !audioBlob && <span>{t.recordingHint}</span>}</div>
-            {audioUrl && <audio className="audio-player" controls src={audioUrl}>{t.playback}</audio>}
-            {error && <p className="error-message" role="status">{error}</p>}
-          </div>
-          <aside className="feedback-card">
-            <div className="feedback-icon"><Waves size={21}/></div><div className="feedback-kicker">{isArabic ? "مساعد التعلّم" : "YOUR LEARNING ASSISTANT"}</div><h3>{t.feedbackTitle}</h3><p>{t.feedbackText}</p>
-            <div className="feedback-divider"/>
-            <div className="feedback-disclaimer"><CircleHelp size={17}/><span>{t.feedbackNote}</span></div>
-          </aside>
-        </div>
-      </section>
+    <section id="curriculum" className="taj-section taj-curriculum">
+      <div className="taj-section-head"><div className="taj-eyebrow"><span/>{t("مسار تعلّم متكامل","A COMPLETE LEARNING PATH")}</div><h2>{t("مستويات تبني إتقانك","Build mastery, one level at a time")}</h2><p>{t("ابدأ من الأساسيات، ولا تنتقل إلى المستوى التالي إلا بعد فهم القاعدة وتطبيقها.","Start with the foundations. Progress through each stage with understanding and practice.")}</p></div>
+      <div className="taj-level-grid">{curriculum.map((c,i)=><button key={c.n} className={"taj-level-card "+(active===i?"is-active":"")} onClick={()=>setActive(i)}><div className="taj-level-top"><span>{c.n}</span><span>{i<2?t("تأسيسي","FOUNDATION"):i<4?t("متوسط","INTERMEDIATE"):t("متقدم","ADVANCED")}</span></div><h3>{ar?c.ar:c.en}</h3><div className="taj-level-en">{ar?c.en:c.ar}</div><p>{c.desc}</p><div className="taj-level-bottom">{c.level}<ArrowLeft size={15}/></div></button>)}</div>
+      <div className="taj-detail-panel"><div className="taj-detail-title"><span>{t("محتويات المستوى","LEVEL CONTENTS")}</span><h3>{curriculum[active].ar}</h3><p>{curriculum[active].desc}</p></div><div className="taj-topic-list">{curriculum[active].topics.map((x,i)=><div key={x}><CheckCircle2 size={16}/>{x}</div>)}</div></div>
+    </section>
 
-      <section id="tajweed" className="tajweed-section">
-        <div className="container">
-          <div className="section-heading"><div className="eyebrow">{isArabic ? "تعلّم بثبات" : "BUILD YOUR FOUNDATION"}</div><h2>{t.rules}</h2><p>{t.rulesText}</p></div>
-          <div className="rule-grid">
-            <div className="rule-card"><span className="rule-arabic">مَخَارِج</span><h3>{t.makharij}</h3><p>{t.makharijText}</p></div>
-            <div className="rule-card"><span className="rule-arabic">مَــــدّ</span><h3>{t.madd}</h3><p>{t.maddText}</p></div>
-            <div className="rule-card"><span className="rule-arabic">غُنَّة</span><h3>{t.ghunnah}</h3><p>{t.ghunnahText}</p></div>
-          </div>
-          <div className="learning-lab">
-            <div className="lab-heading"><div><span className="lab-kicker">INTERACTIVE TAJWEED LAB</span><h3>Explore a rule</h3><p>Select a lesson to see its meaning, example and practice tip.</p></div><span className="lab-symbol">۞</span></div>
-            <div className="lesson-tabs" role="tablist" aria-label="Tajweed lessons">
-              {lessons.map((lesson, index) => <button key={lesson.title} role="tab" aria-selected={activeLesson === index} className={activeLesson === index ? "lesson-tab active" : "lesson-tab"} onClick={() => setActiveLesson(index)}>{lesson.title}</button>)}
-            </div>
-            <article className="lesson-detail">
-              <div><span className="lesson-tag">{lessons[activeLesson].tag}</span><h4>{lessons[activeLesson].arabic}</h4><p>{lessons[activeLesson].body}</p><div className="practice-tip"><strong>Practice tip</strong><span>{lessons[activeLesson].tip}</span></div></div>
-              <div className="lesson-example"><small>READ THE EXAMPLE</small><span lang="ar" dir="rtl">{lessons[activeLesson].example}</span><small>Practise slowly with a qualified teacher.</small></div>
-            </article>
-            <div className="quiz-panel">
-              <div className="quiz-top"><span className="lab-kicker">QUICK KNOWLEDGE CHECK</span><span className="quiz-count">1 QUESTION</span></div>
-              <h4>{quizQuestion}</h4>
-              <div className="quiz-options">{quizOptions.map(option => <button key={option} className={quizChoice === option ? "quiz-option chosen" : "quiz-option"} onClick={() => { setQuizChoice(option); setQuizChecked(false); }}><span className="option-dot"/>{option}</button>)}</div>
-              <div className="quiz-actions"><button className="quiz-check" disabled={!quizChoice} onClick={() => setQuizChecked(true)}>Check answer</button><button className="quiz-reset" onClick={() => { setQuizChoice(""); setQuizChecked(false); }}>Try again</button></div>
-              {quizChecked && <p className={quizChoice === quizOptions[1] ? "quiz-feedback correct" : "quiz-feedback incorrect"} role="status">{quizChoice === quizOptions[1] ? "Correct! Noon sākinah before ي is merged with ghunnah (idghām bi-ghunnah)." : "Not quite. The letter ي is one of the idghām letters paired with ghunnah. Try again and review the rule."}</p>}
-            </div>
-            <p className="lab-note">Learning aid: examples are for study and should be practised with a qualified Quran teacher. Recitation details can vary by riwāyah.</p>
-          </div>
-        </div>
-      </section>
+    <section id="practice" className="taj-practice-section"><div className="taj-section taj-practice-wrap"><div className="taj-section-head"><div className="taj-eyebrow"><span/>{t("مساحة التلاوة","RECITATION STUDIO")}</div><h2>{t("استمع، ثم رتّل بصوتك","Listen, then recite in your own voice")}</h2><p>{t("استمع إلى التلاوة المرجعية، سجّل قراءتك، ثم أعد الاستماع لمراجعة أدائك.","Listen to a reference recitation, record your voice, and play it back for self-review.")}</p></div>
+      <div className="taj-studio"><div className="taj-studio-main"><div className="taj-studio-label"><span>{t("تدريب التلاوة","RECITATION PRACTICE")}</span><span className="taj-live-dot">{t("تجريبي","DEMO")}</span></div><div className="taj-surah">{t("سورة الفاتحة · الآية الأولى","AL-FATIHAH · VERSE 1")}</div><div className="taj-studio-verse">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div className="taj-studio-translation">{t("بسم الله الرحمن الرحيم","In the name of Allah, the Most Compassionate, Most Merciful.")}</div><div className="taj-audio-placeholder"><AudioLines size={22}/><div>{Array.from({length:36},(_,i)=><i key={i} style={{height:(9+(i*17%27))+"px"}}/>)}</div><span>00:00</span></div><div className="taj-studio-controls"><button className="taj-listen" onClick={()=>setNotice(t("سيُتاح تشغيل تلاوة الحصري بعد ربط مصدر صوتي موثوق ومرخّص.","Al-Hussary playback will be enabled once a verified, licensed audio source is connected."))}><Play size={16}/>{t("استمع للحصري","Listen to Al-Hussary")}</button><button className={"taj-record "+(recording?"recording":"")} onClick={record}>{recording?<Square size={15}/>:<Mic size={17}/>} {recording?t("إيقاف التسجيل","Stop recording"):t("ابدأ التسجيل","Start recording")}</button></div>{recording&&<div className="taj-recording-state"><span/> {t("جارٍ تسجيل صوتك…","Recording your voice…")}</div>}{audio&&<div className="taj-playback"><b>{t("تسجيلك جاهز للمراجعة","Your recording is ready")}</b><audio controls src={audio}/></div>}{notice&&<p className="taj-notice" role="status">{notice}</p>}</div>
+        <aside className="taj-studio-aside"><div className="taj-aside-icon"><Volume2 size={21}/></div><span>{t("مراجعة التلاوة","RECITATION REVIEW")}</span><h3>{t("استمع إلى أدائك","Listen to your recitation")}</h3><p>{t("قارن تلاوتك بالنموذج المرجعي، وكرّر الآية حتى تطمئن إلى أدائك. يمكن للمعلم مراجعة التسجيل وتقديم التوجيه.","Compare your recitation with the reference and repeat the verse. A qualified teacher can review your recording and provide guidance.")}</p><div className="taj-aside-note"><CircleHelp size={17}/>{t("التسجيل متاح في هذا النموذج. التقييم الآلي الدقيق للمخارج وأحكام التجويد يحتاج إلى محرك صوتي متخصص ومراجعة بشرية.","Recording is available in this prototype. Accurate automated Tajweed assessment requires a specialist audio model and human review.")}</div></aside></div>
+    </div></section>
 
-      <section id="about" className="trust-section container">
-        <div className="trust-icon"><BookMarked size={25}/></div><div><h2>{t.trusted}</h2><p>{t.trustedText}</p></div>
-      </section>
-      <footer className="site-footer"><div className="container footer-inner"><a className="brand footer-brand" href="#"><span className="brand-mark"><BookOpen size={20}/></span><span><strong>Quran AI</strong><small>ACADEMY</small></span></a><span>{t.footer}</span><span>© {new Date().getFullYear()} Quran AI Academy</span></div></footer>
-    </main>
-  );
+    <section id="lab" className="taj-section taj-lab-section"><div className="taj-section-head"><div className="taj-eyebrow"><span/>{t("تعلّم بالتطبيق","LEARN BY DOING")}</div><h2>{t("مختبر أحكام التجويد","Interactive Tajweed lab")}</h2><p>{t("اختبر فهمك، واستخرج الحكم من الآية، وتعرّف على سبب الإجابة.","Check your understanding, identify the rule in a verse, and learn why.")}</p></div>
+      <div className="taj-quiz"><div className="taj-quiz-head"><div><span>{t("اختبر معلوماتك","KNOWLEDGE CHECK")}</span><h3>{t("ما الحكم التجويدي؟","Identify the Tajweed rule")}</h3></div><div className="taj-quiz-count">{qIndex+1} / {quiz.length}</div></div><div className="taj-question">{current.q}</div><div className="taj-options">{current.opts.map((o,i)=><button key={o} className={(choice===i?"selected ":"")+(checked&&i===current.a?"right ":"")+(checked&&choice===i&&i!==current.a?"wrong":"")} onClick={()=>{setChoice(i);setChecked(false)}}><span>{["أ","ب","ج","د"][i]}</span>{o}{checked&&i===current.a&&<CheckCircle2 size={17}/>}</button>)}</div>{checked&&<div className={"taj-explanation "+(choice===current.a?"correct":"incorrect")}>{choice===current.a?t("أحسنت! إجابة صحيحة. ","Correct! "):t("ليست هذه الإجابة الصحيحة. ","Not quite. ")}{current.why}</div>}<div className="taj-quiz-actions"><button disabled={choice===null} onClick={()=>setChecked(true)}>{t("تحقق من الإجابة","Check answer")}</button><button className="next" onClick={()=>{setQIndex((qIndex+1)%quiz.length);setChoice(null);setChecked(false)}}>{t("السؤال التالي","Next question")}<ArrowLeft size={15}/></button></div></div>
+    </section>
+
+    <section className="taj-teacher"><div className="taj-teacher-icon"><GraduationCap size={25}/></div><div><span>{t("العلم بالتلقي والمشافهة","LEARNING WITH QUALIFIED GUIDANCE")}</span><h2>{t("التقنية رفيق تعلّمك، والمعلم مرجعك","Technology is your companion. Your teacher is your guide.")}</h2><p>{t("التطبيقات الذكية تساعد على التكرار والمراجعة، أما ضبط الأداء القرآني فيكون بالتلقي عن أهل الاختصاص.","Digital tools can support repetition and revision. Correct Quran recitation is learned through qualified instruction.")}</p></div></section>
+    <footer className="taj-footer"><a className="taj-brand" href="#"><span className="taj-brand-icon"><BookOpen size={21}/></span><span><b>{t("أكاديمية إتقان","ITQAN ACADEMY")}</b><small>QURAN & TAJWEED LEARNING</small></span></a><span>{t("اللهم اجعل القرآن ربيع قلوبنا","May the Quran bring life to our hearts")}</span><span>© {new Date().getFullYear()} Itqan Academy</span></footer>
+  </main>;
 }
