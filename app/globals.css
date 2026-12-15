@@ -514,3 +514,19 @@ body{background:#fcfbf7;color:#19392f}
 .taj-live-ayah-text{margin-top:9px;color:#183f30;text-align:center;font-family:'Noto Naskh Arabic',serif;font-size:25px;line-height:2.15;direction:rtl}
 .taj-live-ayah-foot{margin-top:10px;padding-top:9px;border-top:1px solid rgba(177,145,82,.25);color:#788274;text-align:center;font-size:10px;line-height:1.8}
 @media(max-width:620px){.taj-live-ayah{padding:13px 11px}.taj-live-ayah-text{font-size:23px;line-height:2}.taj-live-ayah-head{font-size:10px}}
+
+
+/* Preliminary spoken-word comparison for recorded recitation */
+.taj-speech-review{margin-top:14px;padding:15px;border:1px solid #d9e3d6;border-radius:10px;background:rgba(250,252,246,.96);color:#315342}
+.taj-speech-review-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.taj-speech-review-title b{font-size:14px}
+.taj-speech-review-title span{font-size:11px;color:#7a866f}
+.taj-speech-help{margin:10px 0;color:#6b786d;font-size:12px;line-height:1.8}
+.taj-word-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:12px 0}
+.taj-word-chips span{padding:5px 9px;border-radius:7px;font-family:'Noto Naskh Arabic',serif;font-size:18px}
+.taj-word-chips .matched{background:#e2f0df;color:#24613e;border:1px solid #b8d5b6}
+.taj-word-chips .unmatched{background:#fae7e2;color:#a33d32;border:1px solid #e8c0b7;text-decoration:underline;text-decoration-style:wavy}
+.taj-speech-extra{margin:9px 0;color:#a34b3e;font-size:12px;line-height:1.8}
+.taj-speech-review small{display:block;color:#637368;font-size:11px;text-align:center}
+.taj-speech-warning{margin:12px 0 0;padding-top:10px;border-top:1px solid #e2e8de;color:#8a7042;font-size:11px;line-height:1.9}
+@media(max-width:620px){.taj-speech-review{padding:12px}.taj-speech-review-title b{font-size:13px}.taj-word-chips span{font-size:17px}}
