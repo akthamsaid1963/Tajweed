@@ -482,3 +482,13 @@ body{background:#fcfbf7;color:#19392f}
  .taj-root{background-size:auto,auto,68px 68px}
  .taj-root::before{background-size:58px 58px,29px 29px;opacity:.62}
 }
+
+/* Linked learning materials for every curriculum level */
+.taj-learning-materials{grid-column:1/-1;margin-top:24px;padding-top:20px;border-top:1px solid #e4e9df}
+.taj-learning-materials h4{margin:0 0 12px;color:#987b49;font-size:13px;font-weight:800}
+.taj-learning-materials a{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:9px;border:1px solid #e1e8df;border-radius:8px;background:rgba(255,255,255,.82);color:#245b43;text-decoration:none;transition:background .2s,border-color .2s}
+.taj-learning-materials a:hover{background:#f1f6ef;border-color:#9bb8a1}
+.taj-learning-materials a>span{display:flex;flex:1;flex-direction:column;gap:4px}
+.taj-learning-materials a b{font-size:13px}
+.taj-learning-materials a small{font-size:11px;color:#718174}
+@media(max-width:640px){.taj-learning-materials a{padding:12px}.taj-learning-materials a b{font-size:12px}}
