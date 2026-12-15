@@ -12,6 +12,7 @@ const curriculum = [
   { n:"05", ar:"التفخيم والترقيق", en:"Heavy & light letters", level:"المتقدم · Advanced", desc:"أتقن أحكام التفخيم والترقيق، وحروف الاستعلاء، وأحكام الراء ولام لفظ الجلالة.", topics:["حروف الاستعلاء والاستفال","مراتب التفخيم","ترقيق الراء وتفخيمها","لام لفظ الجلالة"] },
   { n:"06", ar:"التطبيق والإتقان", en:"Applied recitation", level:"الخبير · Mastery", desc:"استخرج الأحكام من الآيات، ثم طبّقها في تلاوة متصلة مع مراجعة المعلم.", topics:["استخراج الأحكام من الآيات","تحليل الكلمات موضع الحكم","تلاوة سور مختارة","اختبار التلاوة الشامل"] }
 ];
+const surahNames = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
 const quiz = [
   { q:"ما الحكم في قوله تعالى: ﴿مِن شَرِّ﴾؟", opts:["الإظهار الحلقي","الإدغام","الإقلاب","الإخفاء الحقيقي"], a:3, why:"النون الساكنة جاء بعدها حرف الشين، وهو من حروف الإخفاء الحقيقي." },
   { q:"ما حكم الميم الساكنة قبل الباء؟", opts:["الإخفاء الشفوي","الإظهار الشفوي","الإدغام الشفوي","الإقلاب"], a:0, why:"إذا جاءت الميم الساكنة قبل الباء كان الحكم إخفاءً شفوياً." },
@@ -30,7 +31,7 @@ export default function Home() {
   const [mobileOpen,setMobileOpen] = useState(false);
   const recorder = useRef<MediaRecorder|null>(null);
   const referenceAudio = useRef<HTMLAudioElement|null>(null);
-  const [referencePlaying,setReferencePlaying] = useState(false);
+  const [referencePlaying,setReferencePlaying] = useState(false);\n  const [selectedSurah,setSelectedSurah] = useState(1);\n  const [selectedAyah,setSelectedAyah] = useState(1);
   const stream = useRef<MediaStream|null>(null);
   const chunks = useRef<BlobPart[]>([]);
   const ar = lang === "ar";
@@ -38,16 +39,53 @@ export default function Home() {
 
   async function record() {
     setNotice("");
-    if (recording) { recorder.current?.stop(); stream.current?.getTracks().forEach(x=>x.stop()); setRecording(false); return; }
+    if (recording) {
+      const activeRecorder=recorder.current;
+      if(activeRecorder && activeRecorder.state!=="inactive") activeRecorder.stop();
+      stream.current?.getTracks().forEach(track=>track.stop());
+      stream.current=null;
+      setRecording(false);
+      return;
+    }
+    if (!window.isSecureContext) {
+      setNotice(t("المتصفح يمنع الميكروفون لأن الصفحة ليست في سياق آمن. افتح https://tajweeds.com مباشرة.","Your browser blocks microphone access on this insecure page. Open https://tajweeds.com directly."));
+      return;
+    }
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      setNotice(t("التسجيل غير مدعوم في هذا المتصفح. افتح الموقع في Chrome أو Safari حديث، وليس داخل نافذة متصفح التطبيقات.","Recording is not supported in this browser. Use an up-to-date Chrome or Safari, not an in-app browser."));
+      return;
+    }
     try {
-      if (!window.isSecureContext) { setNotice(t("التسجيل لا يعمل عبر HTTP. افتح الموقع من الرابط الآمن https://tajweeds.com ثم اسمح باستخدام الميكروفون.","Microphone recording requires HTTPS. Open https://tajweeds.com and allow microphone access.")); return; }
-      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") { setNotice(t("متصفحك لا يدعم التسجيل الصوتي. جرّب أحدث إصدار من Chrome أو Edge أو Safari.","Your browser does not support audio recording. Try the latest Chrome, Edge, or Safari.")); return; }
-      const s = await navigator.mediaDevices.getUserMedia({audio:true}); stream.current=s; chunks.current=[];
-      const r = new MediaRecorder(s);
-      r.ondataavailable = e => { if(e.data.size) chunks.current.push(e.data); };
-      r.onstop = () => setAudio(URL.createObjectURL(new Blob(chunks.current,{type:r.mimeType||"audio/webm"})));
-      recorder.current=r; r.start(); setRecording(true);
-    } catch { setNotice(t("تعذّر الوصول إلى الميكروفون. تحقق من أذونات المتصفح.","Microphone access was not granted. Check your browser permissions.")); }
+      const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+      stream.current=s;
+      chunks.current=[];
+      const mimeType=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(type=>MediaRecorder.isTypeSupported(type));
+      const r=mimeType?new MediaRecorder(s,{mimeType}):new MediaRecorder(s);
+      r.ondataavailable=e=>{if(e.data&&e.data.size>0)chunks.current.push(e.data);};
+      r.onerror=()=>setNotice(t("حدث خطأ أثناء التسجيل. أعد المحاولة وتحقق من الميكروفون.","A recording error occurred. Try again and check your microphone."));
+      r.onstop=()=>{
+        if(chunks.current.length){
+          const blob=new Blob(chunks.current,{type:r.mimeType||"audio/webm"});
+          setAudio(URL.createObjectURL(blob));
+        } else setNotice(t("لم يصل أي صوت من الميكروفون. تحقق من اختيار الميكروفون الصحيح.","No audio was captured. Check that the correct microphone is selected."));
+        s.getTracks().forEach(track=>track.stop());
+        stream.current=null;
+        setRecording(false);
+      };
+      recorder.current=r;
+      r.start(250);
+      setRecording(true);
+    } catch(error) {
+      const name=error instanceof DOMException?error.name:"UnknownError";
+      const messages:Record<string,[string,string]> = {
+        NotAllowedError:["تم رفض إذن الميكروفون. اضغط رمز القفل بجانب عنوان الموقع، واجعل الميكروفون Allow ثم أعد تحميل الصفحة.","Microphone permission was denied. Click the lock icon by the address, set Microphone to Allow, then reload."],
+        NotFoundError:["لم يتم العثور على ميكروفون متصل بالجهاز.","No microphone was found on this device."],
+        NotReadableError:["الميكروفون مستخدم من تطبيق آخر أو تعذّر تشغيله. أغلق التطبيقات التي تستخدمه ثم أعد المحاولة.","The microphone is busy or unavailable. Close other apps using it and try again."],
+        SecurityError:["المتصفح حظر الميكروفون لأسباب أمنية. افتح الموقع عبر HTTPS في متصفح كامل.","The browser blocked microphone access for security. Open the HTTPS site in a full browser."]
+      };
+      const msg=messages[name]||["تعذّر تشغيل الميكروفون ("+name+"). تحقق من أذونات الموقع وإعدادات الجهاز.","Could not start microphone ("+name+"). Check site permissions and device settings."];
+      setNotice(t(msg[0],msg[1]));
+    }
   }
   const current=quiz[qIndex];
 
@@ -85,7 +123,7 @@ export default function Home() {
     </section>
 
     <section id="practice" className="taj-practice-section"><div className="taj-section taj-practice-wrap"><div className="taj-section-head"><div className="taj-eyebrow"><span/>{t("مساحة التلاوة","RECITATION STUDIO")}</div><h2>{t("استمع، ثم رتّل بصوتك","Listen, then recite in your own voice")}</h2><p>{t("استمع إلى التلاوة المرجعية، سجّل قراءتك، ثم أعد الاستماع لمراجعة أدائك.","Listen to a reference recitation, record your voice, and play it back for self-review.")}</p></div>
-      <div className="taj-studio"><div className="taj-studio-main"><div className="taj-studio-label"><span>{t("تدريب التلاوة","RECITATION PRACTICE")}</span><span className="taj-live-dot">{t("تجريبي","DEMO")}</span></div><div className="taj-surah">{t("سورة الفاتحة · الآية الأولى","AL-FATIHAH · VERSE 1")}</div><div className="taj-studio-verse">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div className="taj-studio-translation">{t("بسم الله الرحمن الرحيم","In the name of Allah, the Most Compassionate, Most Merciful.")}</div><div className="taj-audio-placeholder"><AudioLines size={22}/><div>{Array.from({length:36},(_,i)=><i key={i} style={{height:(9+(i*17%27))+"px"}}/>)}</div><span>00:00</span></div><div className="taj-studio-controls"><button className="taj-listen" onClick={()=>{const player=referenceAudio.current;if(!player)return;if(player.paused){player.play().then(()=>setReferencePlaying(true)).catch(()=>setNotice(t("تعذّر تشغيل الصوت. تحقق من اتصال الإنترنت ثم أعد المحاولة.","Audio could not be played. Check your internet connection and try again.")));}else{player.pause();setReferencePlaying(false);}}}>{referencePlaying?<Pause size={16}/>:<Play size={16}/>}{referencePlaying?t("إيقاف التلاوة","Pause recitation"):t("استمع للحصري","Listen to Al-Hussary")}</button><button className={"taj-record "+(recording?"recording":"")} onClick={record}>{recording?<Square size={15}/>:<Mic size={17}/>} {recording?t("إيقاف التسجيل","Stop recording"):t("ابدأ التسجيل","Start recording")}</button></div><audio ref={referenceAudio} className="taj-reference-audio" controls preload="none" src="https://verse.mp3quran.net/data/Husary_128kbps/001001.mp3" onEnded={()=>setReferencePlaying(false)} onPause={()=>setReferencePlaying(false)} onPlay={()=>setReferencePlaying(true)} /><div className="taj-audio-credit">التلاوة: محمود خليل الحصري · المصدر: <a href="https://everyayah.com/" target="_blank" rel="noreferrer">EveryAyah</a></div>{recording&&<div className="taj-recording-state"><span/> {t("جارٍ تسجيل صوتك…","Recording your voice…")}</div>}{audio&&<div className="taj-playback"><b>{t("تسجيلك جاهز للمراجعة","Your recording is ready")}</b><audio controls src={audio}/></div>}{notice&&<p className="taj-notice" role="status">{notice}</p>}</div>
+      <div className="taj-studio"><div className="taj-studio-main"><div className="taj-studio-label"><span>{t("تدريب التلاوة","RECITATION PRACTICE")}</span><span className="taj-live-dot">{t("تجريبي","DEMO")}</span></div><div className="taj-surah">{t("المصحف كاملًا · رواية حفص · الحصري المعلّم","FULL QURAN · HAFS · AL-HUSARY MUALLIM")}</div><div className="taj-quran-selectors"><label>{t("السورة","Surah")}<select value={selectedSurah} onChange={e=>{setSelectedSurah(Number(e.target.value));setSelectedAyah(1);setReferencePlaying(false);}}>{surahNames.map((name,i)=><option key={i} value={i+1}>{String(i+1).padStart(3,"0")} - {name}</option>)}</select></label><label>{t("رقم الآية","Ayah number")}<input type="number" min="1" max="286" value={selectedAyah} onChange={e=>setSelectedAyah(Math.max(1,Math.min(286,Number(e.target.value)||1)))}/></label></div><div className="taj-studio-verse">{surahNames[selectedSurah-1]} · {selectedAyah}</div><div className="taj-studio-translation">{t("اختر أي سورة وآية للاستماع إلى تلاوة الحصري المعلّم.","Choose any surah and ayah to hear Al-Husary Muallim.")}</div><div className="taj-audio-placeholder"><AudioLines size={22}/><div>{Array.from({length:36},(_,i)=><i key={i} style={{height:(9+(i*17%27))+"px"}}/>)}</div><span>00:00</span></div><div className="taj-studio-controls"><button className="taj-listen" onClick={()=>{const player=referenceAudio.current;if(!player)return;if(player.paused){player.play().then(()=>setReferencePlaying(true)).catch(()=>setNotice(t("تعذّر تشغيل الصوت. تحقق من اتصال الإنترنت ثم أعد المحاولة.","Audio could not be played. Check your internet connection and try again.")));}else{player.pause();setReferencePlaying(false);}}}>{referencePlaying?<Pause size={16}/>:<Play size={16}/>}{referencePlaying?t("إيقاف التلاوة","Pause recitation"):t("استمع للحصري","Listen to Al-Hussary")}</button><button className={"taj-record "+(recording?"recording":"")} onClick={record}>{recording?<Square size={15}/>:<Mic size={17}/>} {recording?t("إيقاف التسجيل","Stop recording"):t("ابدأ التسجيل","Start recording")}</button></div><audio ref={referenceAudio} className="taj-reference-audio" controls preload="none" src={`https://everyayah.com/data/Husary_Muallim_128kbps/${String(selectedSurah).padStart(3,"0")}${String(selectedAyah).padStart(3,"0")}.mp3`} onEnded={()=>setReferencePlaying(false)} onError={()=>setNotice(t("تعذّر تحميل هذه الآية من مصدر الصوت. جرّب مرة أخرى بعد التحقق من الاتصال.","This ayah could not be loaded from the audio source. Check your connection and try again."))} onPause={()=>setReferencePlaying(false)} onPlay={()=>setReferencePlaying(true)} /><div className="taj-audio-credit">التلاوة: محمود خليل الحصري · المصدر: <a href="https://everyayah.com/" target="_blank" rel="noreferrer">EveryAyah</a></div>{recording&&<div className="taj-recording-state"><span/> {t("جارٍ تسجيل صوتك…","Recording your voice…")}</div>}{audio&&<div className="taj-playback"><b>{t("تسجيلك جاهز للمراجعة","Your recording is ready")}</b><audio controls src={audio}/></div>}{notice&&<p className="taj-notice" role="status">{notice}</p>}</div>
         <aside className="taj-studio-aside"><div className="taj-aside-icon"><Volume2 size={21}/></div><span>{t("مراجعة التلاوة","RECITATION REVIEW")}</span><h3>{t("استمع إلى أدائك","Listen to your recitation")}</h3><p>{t("قارن تلاوتك بالنموذج المرجعي، وكرّر الآية حتى تطمئن إلى أدائك. يمكن للمعلم مراجعة التسجيل وتقديم التوجيه.","Compare your recitation with the reference and repeat the verse. A qualified teacher can review your recording and provide guidance.")}</p><div className="taj-aside-note"><CircleHelp size={17}/>{t("التسجيل متاح في هذا النموذج. التقييم الآلي الدقيق للمخارج وأحكام التجويد يحتاج إلى محرك صوتي متخصص ومراجعة بشرية.","Recording is available in this prototype. Accurate automated Tajweed assessment requires a specialist audio model and human review.")}</div></aside></div>
     </div></section>
 
