@@ -504,3 +504,13 @@ body{background:#fcfbf7;color:#19392f}
 .taj-topic-list .taj-topic-explanation>div{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#315b47;}
 .taj-topic-list .taj-topic-explanation p{margin:7px 0 0;font-size:12px;line-height:1.9;color:#65756a;}
 @media(max-width:620px){.taj-topic-list .taj-topic-explanation p{font-size:13px;}}
+
+
+/* Live Quran verse shown alongside the reference recitation */
+.taj-live-ayah{margin:20px 0;padding:16px 15px;border:1px solid rgba(177,145,82,.48);border-radius:12px;background:linear-gradient(145deg,rgba(255,251,237,.98),rgba(240,235,214,.96));box-shadow:0 8px 22px rgba(48,66,43,.07)}
+.taj-live-ayah-head{display:flex;align-items:center;gap:8px;color:#8b7040;font-size:11px;font-weight:800;letter-spacing:.04em}
+.taj-live-ayah-head b{margin-inline-start:auto;padding:3px 8px;border-radius:20px;background:#e6eadb;color:#315b43;font-size:11px;font-variant-numeric:tabular-nums}
+.taj-live-ayah-surah{margin-top:13px;text-align:center;color:#8b7040;font-size:12px;font-weight:700}
+.taj-live-ayah-text{margin-top:9px;color:#183f30;text-align:center;font-family:'Noto Naskh Arabic',serif;font-size:25px;line-height:2.15;direction:rtl}
+.taj-live-ayah-foot{margin-top:10px;padding-top:9px;border-top:1px solid rgba(177,145,82,.25);color:#788274;text-align:center;font-size:10px;line-height:1.8}
+@media(max-width:620px){.taj-live-ayah{padding:13px 11px}.taj-live-ayah-text{font-size:23px;line-height:2}.taj-live-ayah-head{font-size:10px}}
