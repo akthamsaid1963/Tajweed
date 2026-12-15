@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "معلم التجويد | Quran AI Academy",
-  description: "A bilingual Quran learning experience for children and adults, with guided recitation practice and Tajweed learning."
+  title: "أكاديمية إتقان | تعليم القرآن والتجويد",
+  description: "منصة تعليمية لتعلّم مخارج الحروف وأحكام التجويد والتطبيق العملي والتدريب على التلاوة.",
+  applicationName: "أكاديمية إتقان"
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl">
       <body>{children}</body>
     </html>
   );
