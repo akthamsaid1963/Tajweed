@@ -92,11 +92,11 @@ export default function Home() {
   const current=quiz[qIndex];
 
   return <main dir={ar?"rtl":"ltr"} className={ar?"taj-root rtl":"taj-root"}>
-    <div className="taj-topline"><span>۞</span>{t("رحلتك إلى تلاوة متقنة تبدأ بخطوة","A clearer path to confident Quran recitation")}<span>۞</span></div>
+    <div className="taj-topline"><span>۞</span>{t("رحلتك إلى تلاوة متقنة تبدأ بخطوة","A clearer path to confident Quran recitation")}<span>۞</span><button type="button" className="taj-topline-lang" onClick={()=>setLang(ar?"en":"ar")}><Languages size={15}/>{ar?"English":"العربية"}</button></div>
     <header className="taj-header">
       <a className="taj-brand" href="#"><span className="taj-brand-icon"><BookOpen size={23}/></span><span><b>{t("معلم التجويد","TAJWEED TEACHER")}</b><small>{t("تعليم القرآن والتجويد","QURAN & TAJWEED LEARNING")}</small></span></a>
       <nav><a href="#curriculum">{t("المناهج","Curriculum")}</a><a href="#practice">{t("التدريب الصوتي","Voice practice")}</a><a href="#lab">{t("مختبر التجويد","Tajweed lab")}</a></nav>
-      <div className="taj-head-actions"><button className="taj-lang" onClick={()=>setLang(ar?"en":"ar")}><Languages size={16}/>{ar?"English":"العربية"}</button><a className="taj-cta-small" href="#curriculum">{t("ابدأ التعلّم","Start learning")}<ArrowLeft size={15}/></a><button className="taj-mobile" aria-label={t("فتح القائمة","Open menu")} aria-expanded={mobileOpen} onClick={()=>setMobileOpen(v=>!v)}><Menu/></button></div>
+      <div className="taj-head-actions"><a className="taj-cta-small" href="#curriculum">{t("ابدأ التعلّم","Start learning")}<ArrowLeft size={15}/></a><button className="taj-mobile" aria-label={t("فتح القائمة","Open menu")} aria-expanded={mobileOpen} onClick={()=>setMobileOpen(v=>!v)}><Menu/></button></div>
       {mobileOpen&&<nav className="taj-mobile-nav" aria-label={t("القائمة الرئيسية","Main navigation")}><a href="#curriculum" onClick={()=>setMobileOpen(false)}>{t("المناهج","Curriculum")}</a><a href="#practice" onClick={()=>setMobileOpen(false)}>{t("التدريب الصوتي","Voice practice")}</a><a href="#lab" onClick={()=>setMobileOpen(false)}>{t("مختبر التجويد","Tajweed lab")}</a><button onClick={()=>{setLang(ar?"en":"ar");setMobileOpen(false)}}>{ar?"English":"العربية"}</button></nav>}
     </header>
 
