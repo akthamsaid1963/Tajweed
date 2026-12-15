@@ -50,7 +50,7 @@ export default function Home() {
   return <main dir={ar?"rtl":"ltr"} className={ar?"taj-root rtl":"taj-root"}>
     <div className="taj-topline"><span>۞</span>{t("رحلتك إلى تلاوة متقنة تبدأ بخطوة","A clearer path to confident Quran recitation")}<span>۞</span></div>
     <header className="taj-header">
-      <a className="taj-brand" href="#"><span className="taj-brand-icon"><BookOpen size={23}/></span><span><b>{t("أكاديمية إتقان","ITQAN ACADEMY")}</b><small>{t("تعليم القرآن والتجويد","QURAN & TAJWEED LEARNING")}</small></span></a>
+      <a className="taj-brand" href="#"><span className="taj-brand-icon"><BookOpen size={23}/></span><span><b>{t("معلم التجويد","TAJWEED TEACHER")}</b><small>{t("تعليم القرآن والتجويد","QURAN & TAJWEED LEARNING")}</small></span></a>
       <nav><a href="#curriculum">{t("المناهج","Curriculum")}</a><a href="#practice">{t("التدريب الصوتي","Voice practice")}</a><a href="#lab">{t("مختبر التجويد","Tajweed lab")}</a></nav>
       <div className="taj-head-actions"><button className="taj-lang" onClick={()=>setLang(ar?"en":"ar")}><Languages size={16}/>{ar?"English":"العربية"}</button><a className="taj-cta-small" href="#curriculum">{t("ابدأ التعلّم","Start learning")}<ArrowLeft size={15}/></a><button className="taj-mobile" aria-label="Menu"><Menu/></button></div>
     </header>
@@ -89,6 +89,6 @@ export default function Home() {
     </section>
 
     <section className="taj-teacher"><div className="taj-teacher-icon"><GraduationCap size={25}/></div><div><span>{t("العلم بالتلقي والمشافهة","LEARNING WITH QUALIFIED GUIDANCE")}</span><h2>{t("التقنية رفيق تعلّمك، والمعلم مرجعك","Technology is your companion. Your teacher is your guide.")}</h2><p>{t("التطبيقات الذكية تساعد على التكرار والمراجعة، أما ضبط الأداء القرآني فيكون بالتلقي عن أهل الاختصاص.","Digital tools can support repetition and revision. Correct Quran recitation is learned through qualified instruction.")}</p></div></section>
-    <footer className="taj-footer"><a className="taj-brand" href="#"><span className="taj-brand-icon"><BookOpen size={21}/></span><span><b>{t("أكاديمية إتقان","ITQAN ACADEMY")}</b><small>QURAN & TAJWEED LEARNING</small></span></a><span>{t("اللهم اجعل القرآن ربيع قلوبنا","May the Quran bring life to our hearts")}</span><span>© {new Date().getFullYear()} Itqan Academy</span></footer>
+    <footer className="taj-footer"><a className="taj-brand" href="#"><span className="taj-brand-icon"><BookOpen size={21}/></span><span><b>{t("معلم التجويد","TAJWEED TEACHER")}</b><small>QURAN & TAJWEED LEARNING</small></span></a><span>{t("اللهم اجعل القرآن ربيع قلوبنا","May the Quran bring life to our hearts")}</span><span>© {new Date().getFullYear()} Tajweed Teacher</span></footer>
   </main>;
 }
