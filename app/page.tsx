@@ -10,6 +10,75 @@ type SpeechRecognitionLike = {
   onerror:((event:{error:string})=>void)|null; onend:(()=>void)|null;
   start:()=>void; stop:()=>void;
 };
+
+function CurriculumVisual({section,ar}:{section:number;ar:boolean}){
+  const captions=[
+    [ "مخارج الحروف: من الحلق واللسان والشفتين والخيشوم","Letter articulation: throat, tongue, lips and nasal passage"],
+    [ "النون الساكنة والتنوين: لاحظ الحرف الذي يأتي بعد النون","Noon sakin & tanween: identify the following letter"],
+    [ "الميم الساكنة: ثلاثة أحكام بحسب الحرف التالي","Meem sakin: three rules based on the next letter"],
+    [ "حروف المد ومقاديرها: حركتان أو أربع/خمس أو ست بحسب السبب والرواية","Madd letters and durations: 2, 4/5 or 6 counts according to rule and recitation"],
+    [ "القلقلة: قطب جد، والغنة: صوت أنفي من الخيشوم","Qalqalah: Qutb Jad; Ghunnah: nasal resonance"],
+    [ "التفخيم والترقيق: قارن ارتفاع اللسان وأثره في الصوت","Heavy and light sounds: compare tongue elevation and its effect"]
+  ];
+  const examples=[
+    ["ء هـ ع ح غ خ","ق ك ج ش ض ل ن ر","ف ب م و","الخيشوم · غنة"],
+    ["نْ + ء هـ ع ح غ خ = إظهار","نْ + ب = إقلاب (مْ)","نْ + ي ن م و = إدغام بغنة","نْ + ل ر = إدغام بغير غنة"],
+    ["مْ + ب = إخفاء شفوي","مْ + م = إدغام شفوي","مْ + ت = إظهار شفوي"],
+    ["ا  و  ي  = حروف المد","الطبيعي: ٢ حركتان","المتصل/المنفصل: بحسب الرواية","اللازم: ٦ حركات"],
+    ["ق  ط  ب  ج  د","قُلْ هُوَ اللَّهُ أَحَدٌ","غنة النون والميم المشددتين","صوت أنفي لطيف بلا مبالغة"],
+    ["خ ص ض غ ط ق ظ = استعلاء","س ش ت ر = استفال","قَالَ · تفخيم القاف","بِاللَّهِ · ترقيق اللام"]
+  ];
+  const labels=[
+    ["الحلق","Throat"],["اللسان","Tongue"],["الشفتان","Lips"],["الخيشوم","Nasal"],
+    ["إظهار","Izhar"],["إقلاب","Iqlab"],["إدغام","Idgham"],["إخفاء","Ikhfa"],
+    ["إخفاء","Ikhfa"],["إدغام","Idgham"],["إظهار","Izhar"],
+    ["حركتان","2 counts"],["٤–٥","4–5"],["٦","6"],
+    ["قلقلة","Echo"],["غنة","Nasal"],["ساكن","Sakin"],["وقف","Stop"],
+    ["مفخم","Heavy"],["مرقق","Light"],["لسان مرتفع","Raised"],["لسان منخفض","Lowered"]
+  ];
+  return <figure className="taj-visual-card">
+    <div className="taj-visual-heading"><span>{ar?"مثال بصري للتعلّم":"VISUAL LEARNING EXAMPLE"}</span><b>{ar?"شاهد ثم طبّق":"LOOK · IDENTIFY · PRACTISE"}</b></div>
+    <svg className="taj-learning-svg" viewBox="0 0 640 218" role="img" aria-label={captions[section][1]}>
+      <defs><linearGradient id="tajVisualBg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#f8f2df"/><stop offset="1" stopColor="#e4eddf"/></linearGradient></defs>
+      <rect x="1" y="1" width="638" height="216" rx="15" fill="url(#tajVisualBg)" stroke="#d7c79f"/>
+      {section===0&&<g>
+        <path d="M75 132 Q105 52 218 51 Q290 55 325 104 Q350 134 317 156 L240 165 L164 154 Q113 160 75 132Z" fill="#f2d5bd" stroke="#9e795c" strokeWidth="3"/>
+        <path d="M108 132 Q177 123 227 136 Q263 145 298 130" fill="none" stroke="#b65d50" strokeWidth="9" strokeLinecap="round"/>
+        <path d="M220 137 Q256 124 287 106" fill="none" stroke="#2f7858" strokeWidth="10" strokeLinecap="round"/>
+        <path d="M296 109 Q331 96 350 70" fill="none" stroke="#b58a3d" strokeWidth="8" strokeLinecap="round"/>
+        <path d="M326 150 Q359 143 378 125" fill="none" stroke="#477f9b" strokeWidth="7" strokeLinecap="round"/>
+        {[[160,58,"#b58a3d"],[255,92,"#2f7858"],[312,163,"#b65d50"],[365,70,"#477f9b"]].map((p,i)=><g key={i}><circle cx={p[0]} cy={p[1]} r="6" fill={p[2]}/><path d={`M${p[0]} ${p[1]} L${p[0]+(i%2?34:-25)} ${p[1]-24}`} stroke={p[2]} strokeWidth="2"/></g>)}
+        <g fill="#315744" fontSize="16" fontWeight="700"><text x="390" y="48">{ar?"الحلق":"Throat"}</text><text x="390" y="84">{ar?"اللسان":"Tongue"}</text><text x="390" y="120">{ar?"الشفتان":"Lips"}</text><text x="390" y="156">{ar?"الخيشوم":"Nasal passage"}</text></g>
+      </g>}
+      {section===1&&<g>
+        {examples[1].map((s,i)=><g key={i}><rect x="24" y={18+i*47} width="592" height="37" rx="8" fill={["#e5efe2","#f5e9d8","#e2edf0","#eee6f0"][i]} stroke="#d4d9c9"/><text x="320" y={43+i*47} textAnchor="middle" fill="#244d3b" fontSize="19" fontWeight="700">{s}</text></g>)}
+      </g>}
+      {section===2&&<g>
+        {examples[2].map((s,i)=><g key={i}><rect x="32" y={24+i*58} width="576" height="44" rx="10" fill={["#e5efe2","#e4edf0","#f5e9d8"][i]} stroke="#d4d9c9"/><text x="320" y={53+i*58} textAnchor="middle" fill="#244d3b" fontSize="22" fontWeight="700">{s}</text></g>)}
+      </g>}
+      {section===3&&<g>
+        <path d="M80 105 H560" stroke="#b7c5ad" strokeWidth="5" strokeLinecap="round"/>
+        {[120,260,400,530].map((x,i)=><g key={x}><circle cx={x} cy="105" r="31" fill={["#dcebdc","#e7eee0","#f0e5d1","#e5e0ef"][i]} stroke="#9bb39c" strokeWidth="2"/><text x={x} y="114" textAnchor="middle" fontSize="25" fill="#28533e" fontWeight="700">{["ا","و","ي","٦"][i]}</text><text x={x} y="164" textAnchor="middle" fontSize="14" fill="#496653">{[ar?"طبيعي":"Natural",ar?"متصل":"Connected",ar?"منفصل":"Separated",ar?"لازم":"Necessary"][i]}</text></g>)}
+        <text x="320" y="196" textAnchor="middle" fill="#8b7040" fontSize="13">{ar?"مثال تعليمي للمقادير، ويُرجع في الأداء إلى رواية حفص والمعلم":"Illustrative durations; follow the selected riwayah and teacher for recitation"}</text>
+      </g>}
+      {section===4&&<g>
+        <rect x="25" y="25" width="260" height="168" rx="13" fill="#e4efdf" stroke="#b8cdb5"/><text x="155" y="62" textAnchor="middle" fontSize="17" fill="#315b43" fontWeight="700">{ar?"حروف القلقلة":"Qalqalah letters"}</text><text x="155" y="119" textAnchor="middle" fontSize="42" fill="#1e573c" fontWeight="700">ق ط ب ج د</text><path d="M70 147 Q155 170 240 147" fill="none" stroke="#4f916c" strokeWidth="3"/><text x="155" y="181" textAnchor="middle" fontSize="13" fill="#496653">{ar?"ارتداد لطيف بلا حركة":"A light echo, no added vowel"}</text>
+        <rect x="305" y="25" width="310" height="168" rx="13" fill="#f4ead8" stroke="#d9c59b"/><text x="460" y="62" textAnchor="middle" fontSize="17" fill="#8b7040" fontWeight="700">{ar?"الغنة من الخيشوم":"Ghunnah from nasal passage"}</text><path d="M355 112 Q380 75 405 112 T455 112 T505 112 T555 112" fill="none" stroke="#b47e38" strokeWidth="5" strokeLinecap="round"/><circle cx="460" cy="112" r="35" fill="none" stroke="#d4b77a" strokeWidth="2" strokeDasharray="4 5"/><text x="460" y="165" textAnchor="middle" fontSize="14" fill="#705b36">{ar?"نّ   مّ  · حركتان":"نّ   مّ · two counts"}</text>
+      </g>}
+      {section===5&&<g>
+        <rect x="28" y="28" width="276" height="160" rx="13" fill="#e4efdf" stroke="#b8cdb5"/><rect x="336" y="28" width="276" height="160" rx="13" fill="#f3e8d7" stroke="#d9c59b"/>
+        <text x="166" y="62" textAnchor="middle" fontSize="18" fill="#315b43" fontWeight="700">{ar?"التفخيم":"Heavy (Tafkheem)"}</text><text x="474" y="62" textAnchor="middle" fontSize="18" fill="#8b7040" fontWeight="700">{ar?"الترقيق":"Light (Tarqeeq)"}</text>
+        <text x="166" y="121" textAnchor="middle" fontSize="38" fill="#1e573c" fontWeight="700">قَ  صَ  طَ</text><text x="474" y="121" textAnchor="middle" fontSize="38" fill="#8b7040" fontWeight="700">سَ  تَ  كَ</text>
+        <path d="M80 151 Q165 105 250 151" fill="none" stroke="#4f916c" strokeWidth="4"/><path d="M388 151 Q474 168 560 151" fill="none" stroke="#bd9b61" strokeWidth="4"/>
+        <text x="166" y="177" textAnchor="middle" fontSize="13" fill="#496653">{ar?"ارتفاع أقصى اللسان":"Back of tongue raised"}</text><text x="474" y="177" textAnchor="middle" fontSize="13" fill="#705b36">{ar?"انخفاض اللسان":"Tongue remains lowered"}</text>
+      </g>}
+    </svg>
+    <figcaption>{ar?captions[section][0]:captions[section][1]}</figcaption>
+    <div className="taj-visual-examples">{examples[section].map((example,i)=><span key={i}>{example}</span>)}</div>
+    <p className="taj-visual-note">{ar?"تنبيه: هذه الرسوم وسائل مساعدة للفهم، ويُضبط النطق والمقدار بالتلقي من معلم متقن.":"Note: These diagrams support understanding; pronunciation and timing should be learned directly from a qualified teacher."}</p>
+  </figure>;
+}
+
 function normalizeArabicWords(value:string){
   return value.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[۞۩،؛؟.!,:]/g," ").replace(/أ|إ|آ/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").trim().split(/\s+/).filter(Boolean);
 }
@@ -291,7 +360,7 @@ export default function Home() {
     <section id="curriculum" className="taj-section taj-curriculum">
       <div className="taj-section-head"><div className="taj-eyebrow"><span/>{t("مسار تعلّم متكامل","A COMPLETE LEARNING PATH")}</div><h2>{t("مستويات تبني إتقانك","Build mastery, one level at a time")}</h2><p>{t("اقرأ شرح كل حكم داخل المستوى، ثم انتقل إلى التدريب والاختبار لترسيخ فهمك.","Study each rule here, then use the practice and quiz sections to reinforce your understanding.")}</p></div>
       <div className="taj-level-grid">{curriculum.map((c,i)=><button key={c.n} type="button" aria-pressed={active===i} className={"taj-level-card "+(active===i?"is-active":"")} onClick={()=>setActive(i)}><div className="taj-level-top"><span className="taj-level-number">{c.n}</span><span className={"taj-stage-tag "+(i<2?"stage-beginner":i<4?"stage-intermediate":"stage-advanced")}>{i<2?t("ابدأ من هنا · تأسيس","START HERE · FOUNDATIONS"):i<4?t("الخطوة التالية · تطوير","NEXT STEP · BUILD SKILLS"):t("مرحلة الإتقان · تطبيق","MASTERY · PRACTICE")}</span></div><h3>{ar?c.ar:c.en}</h3><div className="taj-level-en">{ar?c.en:c.ar}</div><p>{c.desc}</p><div className="taj-level-bottom"><span>{t("عرض دروس المستوى","EXPLORE LESSONS")}</span><span className="taj-level-arrow"><ArrowLeft size={15}/></span></div></button>)}</div>
-      <div className="taj-detail-panel"><div className="taj-detail-title"><span>{t("محتويات المستوى","LEVEL CONTENTS")}</span><h3>{ar?curriculum[active].ar:curriculum[active].en}</h3><p>{ar?curriculum[active].desc:curriculumDescriptionsEnglish[active]}</p></div><div className="taj-topic-list">{curriculum[active].topics.map((x,i)=><article className="taj-topic-explanation" key={x}><div><CheckCircle2 size={16}/><b>{ar?x:curriculumTopicTitlesEnglish[active][i]}</b></div><p>{ar?curriculumExplanations[active][i][1]:curriculumExplanations[active][i][2]}</p></article>)}</div></div>
+      <div className="taj-detail-panel"><div className="taj-detail-title"><span>{t("محتويات المستوى","LEVEL CONTENTS")}</span><h3>{ar?curriculum[active].ar:curriculum[active].en}</h3><p>{ar?curriculum[active].desc:curriculumDescriptionsEnglish[active]}</p></div>{active<6&&<CurriculumVisual section={active} ar={ar}/>}<div className="taj-topic-list">{curriculum[active].topics.map((x,i)=><article className="taj-topic-explanation" key={x}><div><CheckCircle2 size={16}/><b>{ar?x:curriculumTopicTitlesEnglish[active][i]}</b></div><p>{ar?curriculumExplanations[active][i][1]:curriculumExplanations[active][i][2]}</p></article>)}</div></div>
     </section>
 
     <section id="practice" className="taj-practice-section"><div className="taj-section taj-practice-wrap"><div className="taj-section-head"><div className="taj-eyebrow"><span/>{t("مساحة التلاوة","RECITATION STUDIO")}</div><h2>{t("استمع، ثم رتّل بصوتك","Listen, then recite in your own voice")}</h2><p>{t("استمع إلى التلاوة المرجعية، سجّل قراءتك، ثم أعد الاستماع لمراجعة أدائك.","Listen to a reference recitation, record your voice, and play it back for self-review.")}</p></div>
