@@ -535,3 +535,23 @@ body{background:#fcfbf7;color:#19392f}
 .taj-spoken-transcript{margin:10px 0;padding:10px 12px;border-radius:8px;background:#f0f3eb}
 .taj-spoken-transcript b{font-size:11px;color:#6b786d}
 .taj-spoken-transcript p{margin:6px 0 0;color:#294c39;font-family:'Noto Naskh Arabic',serif;font-size:17px;line-height:1.9}
+
+
+/* Bilingual visual examples for the six core Tajweed sections */
+.taj-visual-card{grid-column:1/-1;margin:18px 0 22px;padding:17px;border:1px solid #d9cba9;border-radius:14px;background:linear-gradient(145deg,rgba(255,252,242,.98),rgba(239,244,231,.96));box-shadow:0 10px 28px rgba(48,66,43,.07)}
+.taj-visual-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;color:#8b7040;font-size:11px;font-weight:800;letter-spacing:.04em}
+.taj-visual-heading b{padding:5px 9px;border-radius:20px;background:#e5ecdf;color:#315b43;font-size:10px}
+.taj-learning-svg{display:block;width:100%;height:auto;max-height:270px;border-radius:12px;overflow:hidden}
+.taj-visual-card figcaption{margin:12px 0 9px;text-align:center;color:#244d3b;font-size:14px;font-weight:800;line-height:1.8}
+.taj-visual-examples{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:11px}
+.taj-visual-examples span{padding:7px 11px;border:1px solid #e0e5d8;border-radius:8px;background:#fffdf6;color:#315b43;font-family:'Noto Naskh Arabic',serif;font-size:14px;line-height:1.7;text-align:center}
+.taj-visual-note{margin:12px 0 0;padding-top:10px;border-top:1px solid #e7e0ce;color:#7a806f;font-size:11px;line-height:1.9;text-align:center}
+@media(max-width:620px){
+ .taj-visual-card{padding:11px;margin:14px 0 18px}
+ .taj-visual-heading{font-size:10px}
+ .taj-learning-svg{max-height:none}
+ .taj-visual-card figcaption{font-size:13px}
+ .taj-visual-examples{gap:6px}
+ .taj-visual-examples span{font-size:13px;padding:6px 8px}
+ .taj-visual-note{font-size:10px}
+}
