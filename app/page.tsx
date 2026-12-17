@@ -47,7 +47,7 @@ function CurriculumVisual({section,ar}:{section:number;ar:boolean}){
         <path d="M220 137 Q256 124 287 106" fill="none" stroke="#2f7858" strokeWidth="10" strokeLinecap="round"/>
         <path d="M296 109 Q331 96 350 70" fill="none" stroke="#b58a3d" strokeWidth="8" strokeLinecap="round"/>
         <path d="M326 150 Q359 143 378 125" fill="none" stroke="#477f9b" strokeWidth="7" strokeLinecap="round"/>
-        {[[160,58,"#b58a3d"],[255,92,"#2f7858"],[312,163,"#b65d50"],[365,70,"#477f9b"]].map((p,i)=><g key={i}><circle cx={p[0]} cy={p[1]} r="6" fill={p[2] as string}/><path d={`M${p[0]} ${p[1]} L${p[0]+(i%2?34:-25)} ${p[1]-24}`} stroke={p[2] as string} strokeWidth="2"/></g>)}
+        {([[160,58,"#b58a3d"],[255,92,"#2f7858"],[312,163,"#b65d50"],[365,70,"#477f9b"]] as [number,number,string][]).map((p,i)=><g key={i}><circle cx={p[0]} cy={p[1]} r="6" fill={p[2]}/><path d={`M${p[0]} ${p[1]} L${p[0]+(i%2?34:-25)} ${p[1]-24}`} stroke={p[2]} strokeWidth="2"/></g>)}
         <g fill="#315744" fontSize="16" fontWeight="700"><text x="390" y="48">{ar?"الحلق":"Throat"}</text><text x="390" y="84">{ar?"اللسان":"Tongue"}</text><text x="390" y="120">{ar?"الشفتان":"Lips"}</text><text x="390" y="156">{ar?"الخيشوم":"Nasal passage"}</text></g>
       </g>}
       {section===1&&<g>
