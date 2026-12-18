@@ -576,3 +576,23 @@ body{background:#fcfbf7;color:#19392f}
 .taj-topic-explanation {
   padding-block: 1rem;
 }
+
+/* Short bilingual video lesson embedded in each curriculum section */
+.taj-video-lessons{margin-top:24px;padding-top:22px;border-top:1px solid #e4e9df}
+.taj-video-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.taj-video-heading>div>span{font-size:11px;font-weight:800;letter-spacing:.06em;color:#987b49}
+.taj-video-heading h4{margin:5px 0 0;color:#244d3b;font-size:19px}
+.taj-video-heading>p{max-width:440px;margin:0;color:#718174;font-size:12px;line-height:1.8}
+.taj-video-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden;border:1px solid #dfe7dc;border-radius:12px;background:rgba(255,255,255,.9)}
+.taj-video-frame{position:relative;aspect-ratio:16/9;background:#183d30}
+.taj-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.taj-video-copy{padding:16px;align-self:center}
+.taj-video-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#987b49;font-size:10px;font-weight:800}
+.taj-video-meta span{display:flex;align-items:center;gap:5px}
+.taj-video-meta small{color:#758276;font-size:10px}
+.taj-video-copy h5{margin:10px 0;color:#244d3b;font-size:16px;line-height:1.6}
+.taj-video-copy p{margin:6px 0;color:#68776b;font-size:12px;line-height:1.8}
+.taj-video-copy p[dir="rtl"]{text-align:right}
+.taj-video-copy a{display:inline-block;margin-top:8px;color:#276447;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.taj-video-guidance{margin:12px 0 0;color:#8a7042;font-size:11px;line-height:1.8}
+@media(max-width:680px){.taj-video-card{grid-template-columns:1fr}.taj-video-copy{padding:13px}.taj-video-heading h4{font-size:17px}}
