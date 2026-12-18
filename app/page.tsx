@@ -124,7 +124,9 @@ const curriculumTopicTitlesEnglish = [
 ,
   ["Elevated and Lowered Letters","Levels of Tafkheem (Heavy Pronunciation)","Heavy and Light Ra","The Lam in the Name of Allah"],
   ["Identifying Rules in Quranic Verses","Analysing Words Containing a Rule","Reciting Selected Surahs","Comprehensive Recitation Assessment"]];
-const curriculumVideos = {
+type CurriculumVideo = { teacher:string; title:string; duration:string; id:string; url:string; note:string; playlist?:boolean };
+
+const curriculumVideos: Record<Lang, CurriculumVideo[]> = {
   ar: [
     {teacher:"الشيخ ياسر سلامة",title:"مخارج الحروف وأماكن النطق",duration:"سلسلة تعليمية",id:"PLV2pvap3uE6CIve876vyPqezOUsSXLCww",playlist:true,url:"https://www.youtube.com/playlist?list=PLV2pvap3uE6CIve876vyPqezOUsSXLCww",note:"شاهد دروس التجويد القصيرة، وابدأ بالتعرّف على مخارج الحروف وصفاتها."},
     {teacher:"الشيخ ياسر سلامة",title:"أحكام النون الساكنة والتنوين",duration:"حوالي دقيقتين",id:"zCY3n64fxN4",url:"https://www.youtube.com/watch?v=zCY3n64fxN4",note:"تعرّف على الإظهار والإدغام والإقلاب والإخفاء مع أمثلة."},
