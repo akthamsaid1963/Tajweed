@@ -128,7 +128,7 @@ type CurriculumVideo = { teacher:string; title:string; duration:string; id:strin
 
 const curriculumVideos: Record<Lang, CurriculumVideo[]> = {
   ar: [
-    {teacher:"الشيخ ياسر سلامة",title:"مخارج الحروف وأماكن النطق",duration:"سلسلة تعليمية",id:"PLV2pvap3uE6CIve876vyPqezOUsSXLCww",playlist:true,url:"https://www.youtube.com/playlist?list=PLV2pvap3uE6CIve876vyPqezOUsSXLCww",note:"شاهد دروس التجويد القصيرة، وابدأ بالتعرّف على مخارج الحروف وصفاتها."},
+    {teacher:"4enc.com | الموسوعة للمعلوماتية",title:"مخارج الحروف - شرح مبسط و مختصر",duration:"7:21",id:"4wHxPUPFl7s",url:"https://www.youtube.com/watch?v=4wHxPUPFl7s",note:"شاهد شرحاً مبسطاً ومختصراً لمخارج الحروف، مع أمثلة على مخارج الحلق واللسان والشفتين والخيشوم."},
     {teacher:"الشيخ ياسر سلامة",title:"أحكام النون الساكنة والتنوين",duration:"حوالي دقيقتين",id:"zCY3n64fxN4",url:"https://www.youtube.com/watch?v=zCY3n64fxN4",note:"تعرّف على الإظهار والإدغام والإقلاب والإخفاء مع أمثلة."},
     {teacher:"الشيخ ياسر سلامة",title:"أحكام الميم الساكنة",duration:"حوالي دقيقتين",id:"s1iVxMx_sPo",url:"https://www.youtube.com/watch?v=s1iVxMx_sPo",note:"تعلّم الإخفاء الشفوي والإدغام الشفوي والإظهار الشفوي."},
     {teacher:"الشيخ ياسر سلامة",title:"أحكام المدود",duration:"سلسلة تعليمية",id:"PLV2pvap3uE6CIve876vyPqezOUsSXLCww",playlist:true,url:"https://www.youtube.com/playlist?list=PLV2pvap3uE6CIve876vyPqezOUsSXLCww",note:"راجع دروس السلسلة وتدرّب على مقادير المد وأسبابه."},
