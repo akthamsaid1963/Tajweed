@@ -596,3 +596,8 @@ body{background:#fcfbf7;color:#19392f}
 .taj-video-copy a{display:inline-block;margin-top:8px;color:#276447;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .taj-video-guidance{margin:12px 0 0;color:#8a7042;font-size:11px;line-height:1.8}
 @media(max-width:680px){.taj-video-card{grid-template-columns:1fr}.taj-video-copy{padding:13px}.taj-video-heading h4{font-size:17px}}
+
+.taj-topline-lang{display:inline-flex;align-items:center;text-decoration:none}
+.taj-mobile-nav>a{display:block;color:inherit;text-decoration:none;padding:10px 0}
+.taj-video-channel{margin-top:8px;text-align:center;font-size:12px}
+.taj-video-channel a{color:#315b43;text-decoration:underline;text-underline-offset:3px;font-weight:700}
