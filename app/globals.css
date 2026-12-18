@@ -555,3 +555,24 @@ body{background:#fcfbf7;color:#19392f}
  .taj-visual-examples span{font-size:13px;padding:6px 8px}
  .taj-visual-note{font-size:10px}
 }
+
+
+/* Bilingual beginner-friendly Tajweed lesson layout */
+.taj-bilingual-intro,
+.taj-bilingual-copy {
+  display: grid;
+  gap: 0.65rem;
+}
+.taj-bilingual-intro > span,
+.taj-bilingual-copy > span {
+  display: block;
+  line-height: 1.85;
+}
+.taj-bilingual-intro > span[dir="rtl"],
+.taj-bilingual-copy > span[dir="rtl"] {
+  text-align: right;
+  font-family: inherit;
+}
+.taj-topic-explanation {
+  padding-block: 1rem;
+}
