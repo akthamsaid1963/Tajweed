@@ -929,7 +929,7 @@ body{background:#fcfbf7;color:#19392f}
     left: auto;
     top: 50%;
     margin: 0;
-    transform: translate(6px, -50%);
+    transform: translate(16px, -50%);
     z-index: 1002;
   }
   .taj-root:not(.rtl) .taj-header .taj-mobile-menu .taj-mobile-nav {
