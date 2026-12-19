@@ -819,3 +819,46 @@ body{background:#fcfbf7;color:#19392f}
     font-size: 8px;
   }
 }
+
+
+/* Functional mobile navigation dropdown */
+@media (max-width: 620px) {
+  .taj-header { position: relative; z-index: 1000; }
+  .taj-header .taj-mobile-nav {
+    position: absolute;
+    top: calc(100% - 1px);
+    inset-inline: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 14px;
+    background: #fffefa;
+    border: 1px solid #e5e9e1;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 12px 28px rgba(24, 55, 47, .14);
+    z-index: 1001;
+  }
+  .taj-header .taj-mobile-nav a {
+    display: block;
+    padding: 13px 10px;
+    color: #315b47;
+    font-size: 13px;
+    text-decoration: none;
+    border-bottom: 1px solid #edf0e9;
+  }
+  .taj-header .taj-mobile-nav a:last-child { border-bottom: 0; }
+  .taj-header .taj-mobile-nav a:active { background: #f2f5ef; }
+  .taj-header .taj-mobile {
+    position: relative;
+    z-index: 1002;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+}
