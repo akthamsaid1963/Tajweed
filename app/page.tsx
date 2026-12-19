@@ -255,6 +255,13 @@ export default function Home({forcedLang}:{forcedLang?:Lang}={}) {
     const requestedLevel = Number(new URLSearchParams(window.location.search).get("level"));
     if (Number.isInteger(requestedLevel) && requestedLevel >= 1 && requestedLevel <= curriculum.length) {
       setActive(requestedLevel - 1);
+      // Wait for the selected level's lesson content to render before scrolling to it.
+      window.setTimeout(() => {
+        document.getElementById("lesson-details")?.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }, 180);
     }
   },[]);
   const [qIndex,setQIndex] = useState(0);
@@ -388,7 +395,7 @@ export default function Home({forcedLang}:{forcedLang?:Lang}={}) {
     <section id="curriculum" className="taj-section taj-curriculum">
       <div className="taj-section-head"><div className="taj-eyebrow"><span/>{t("مسار تعلّم متكامل","A COMPLETE LEARNING PATH")}</div><h2>{t("مستويات تبني إتقانك","Build mastery, one level at a time")}</h2><p>{t("اقرأ شرح كل حكم داخل المستوى، ثم انتقل إلى التدريب والاختبار لترسيخ فهمك.","Study each rule here, then use the practice and quiz sections to reinforce your understanding.")}</p></div>
       <div className="taj-level-grid">{curriculum.map((c,i)=><button key={c.n} type="button" aria-pressed={active===i} className={"taj-level-card "+(active===i?"is-active":"")} onClick={()=>{window.location.assign(`?level=${i+1}#curriculum`)}}><div className="taj-level-top"><span className="taj-level-number">{c.n}</span><span className={"taj-stage-tag "+(i<2?"stage-beginner":i<4?"stage-intermediate":"stage-advanced")}>{i<2?t("ابدأ من هنا · تأسيس","START HERE · FOUNDATIONS"):i<4?t("الخطوة التالية · تطوير","NEXT STEP · BUILD SKILLS"):t("مرحلة الإتقان · تطبيق","MASTERY · PRACTICE")}</span></div><h3>{ar?c.ar:c.en}</h3><div className="taj-level-en">{ar?c.en:c.ar}</div><p>{c.desc}</p><div className="taj-level-bottom"><span>{t("عرض دروس المستوى","EXPLORE LESSONS")}</span><span className="taj-level-arrow"><ArrowLeft size={15}/></span></div></button>)}</div>
-      <div className="taj-detail-panel"><div className="taj-detail-title"><span>{t("محتويات المستوى","LEVEL CONTENTS")}</span><h3>{ar?curriculum[active].ar:curriculum[active].en}</h3><p className="taj-bilingual-intro"><span dir="rtl">{curriculum[active].desc}</span><span>{curriculumDescriptionsEnglish[active]}</span></p></div>{active<6&&<CurriculumVisual section={active} ar={ar}/>}<div className="taj-topic-list">{curriculum[active].topics.map((x,i)=><article className="taj-topic-explanation" key={x}><div><CheckCircle2 size={16}/><b>{ar?x:curriculumTopicTitlesEnglish[active][i]}</b></div><p className="taj-bilingual-copy"><span dir="rtl" lang="ar">{curriculumExplanations[active][i][1]}</span><span lang="en">{curriculumExplanations[active][i][2]}</span></p></article>)}</div></div>
+      <div id="lesson-details" className="taj-detail-panel" style={{scrollMarginTop:"96px"}}><div className="taj-detail-title"><span>{t("محتويات المستوى","LEVEL CONTENTS")}</span><h3>{ar?curriculum[active].ar:curriculum[active].en}</h3><p className="taj-bilingual-intro"><span dir="rtl">{curriculum[active].desc}</span><span>{curriculumDescriptionsEnglish[active]}</span></p></div>{active<6&&<CurriculumVisual section={active} ar={ar}/>}<div className="taj-topic-list">{curriculum[active].topics.map((x,i)=><article className="taj-topic-explanation" key={x}><div><CheckCircle2 size={16}/><b>{ar?x:curriculumTopicTitlesEnglish[active][i]}</b></div><p className="taj-bilingual-copy"><span dir="rtl" lang="ar">{curriculumExplanations[active][i][1]}</span><span lang="en">{curriculumExplanations[active][i][2]}</span></p></article>)}</div></div>
         <section className="taj-video-lessons" aria-label={ar?"دروس الشيخ ياسر سلامة":"Yusuf Ashraf English video lessons"}>
           <div className="taj-video-heading"><div><span>{ar?"دروس باللغة العربية":"ENGLISH VIDEO LESSONS"}</span><h4>{ar?"دروس الشيخ ياسر سلامة":"Lessons by Yusuf Ashraf · Arabic Guru"}</h4></div><p>{ar?"تظهر هنا دروس عربية للشيخ ياسر سلامة فقط.":"Only English-language lessons from Yusuf Ashraf · Arabic Guru appear on this page."}</p></div>
           {ar&&active===1?[
