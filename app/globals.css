@@ -878,3 +878,11 @@ body{background:#fcfbf7;color:#19392f}
 @media (max-width: 620px) {
   .taj-header .taj-mobile-menu { margin-inline-end: 8px; }
 }
+
+
+/* Move the RTL mobile hamburger inward from the left screen edge. */
+@media (max-width: 620px) {
+  .taj-root.rtl .taj-header .taj-mobile-menu {
+    transform: translateX(20px);
+  }
+}
