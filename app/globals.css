@@ -886,3 +886,35 @@ body{background:#fcfbf7;color:#19392f}
     transform: translateX(20px);
   }
 }
+
+
+/* Portrait RTL mobile menu: keep the trigger and compact dropdown together near the left edge. */
+@media (max-width: 620px) and (orientation: portrait) {
+  .taj-root.rtl .taj-header { position: relative; }
+  .taj-root.rtl .taj-header .taj-mobile-menu {
+    position: absolute;
+    left: 16px;
+    right: auto;
+    top: 50%;
+    margin: 0;
+    transform: translateY(-50%);
+    z-index: 1002;
+  }
+  .taj-root.rtl .taj-header .taj-mobile-menu .taj-mobile-nav {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: auto;
+    inset-inline: auto;
+    width: 232px;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    direction: rtl;
+    text-align: right;
+  }
+  .taj-root.rtl .taj-header .taj-mobile-menu .taj-mobile-nav a {
+    width: 100%;
+    text-align: right;
+    justify-content: flex-start;
+  }
+}
