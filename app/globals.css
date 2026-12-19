@@ -918,3 +918,35 @@ body{background:#fcfbf7;color:#19392f}
     justify-content: flex-start;
   }
 }
+
+
+/* Portrait LTR mobile menu: mirror the Arabic menu placement toward the left. */
+@media (max-width: 620px) and (orientation: portrait) {
+  .taj-root:not(.rtl) .taj-header { position: relative; }
+  .taj-root:not(.rtl) .taj-header .taj-mobile-menu {
+    position: absolute;
+    right: 44px;
+    left: auto;
+    top: 50%;
+    margin: 0;
+    transform: translateY(-50%);
+    z-index: 1002;
+  }
+  .taj-root:not(.rtl) .taj-header .taj-mobile-menu .taj-mobile-nav {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    left: auto;
+    inset-inline: auto;
+    width: 232px;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    direction: ltr;
+    text-align: left;
+  }
+  .taj-root:not(.rtl) .taj-header .taj-mobile-menu .taj-mobile-nav a {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+  }
+}
