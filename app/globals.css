@@ -893,7 +893,7 @@ body{background:#fcfbf7;color:#19392f}
   .taj-root.rtl .taj-header { position: relative; }
   .taj-root.rtl .taj-header .taj-mobile-menu {
     position: absolute;
-    left: 16px;
+    left: 28px;
     right: auto;
     top: 50%;
     margin: 0;
