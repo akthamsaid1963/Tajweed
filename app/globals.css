@@ -608,3 +608,214 @@ body{background:#fcfbf7;color:#19392f}
 .taj-root.rtl .taj-bilingual-copy>span:not([dir="rtl"]){display:none}
 .taj-root:not(.rtl) .taj-bilingual-intro>span[dir="rtl"],
 .taj-root:not(.rtl) .taj-bilingual-copy>span[dir="rtl"]{display:none}
+
+
+/* Mobile-first reliability overrides */
+.taj-root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.taj-root *, .taj-root *::before, .taj-root *::after {
+  min-width: 0;
+}
+.taj-header {
+  z-index: 40;
+  width: calc(100% - 32px);
+  max-width: 1180px;
+}
+.taj-mobile-nav {
+  z-index: 60;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.taj-hero, .taj-section, .taj-teacher, .taj-footer, .taj-stats {
+  max-width: 100%;
+}
+.taj-hero-copy, .taj-hero-visual, .taj-detail-panel,
+.taj-studio-main, .taj-studio-aside, .taj-video-card,
+.taj-video-copy, .taj-level-card {
+  min-width: 0;
+}
+.taj-video-frame, .taj-video-frame iframe {
+  width: 100%;
+  max-width: 100%;
+}
+.taj-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+.taj-root img, .taj-root video, .taj-root audio, .taj-root svg {
+  max-width: 100%;
+}
+@media (max-width: 620px) {
+  .taj-topline {
+    min-height: 38px;
+    height: auto;
+    padding: 7px 84px 7px 8px;
+    gap: 7px;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .taj-header {
+    height: 68px;
+    gap: 8px;
+  }
+  .taj-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 8px;
+  }
+  .taj-brand b {
+    font-size: 14px;
+  }
+  .taj-brand small {
+    font-size: 7px;
+    letter-spacing: .06em;
+  }
+  .taj-head-actions {
+    flex: 0 0 auto;
+  }
+  .taj-mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    touch-action: manipulation;
+  }
+  .taj-mobile-nav {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    width: 100%;
+    max-height: min(70vh, 440px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .taj-hero {
+    width: calc(100% - 32px);
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 38px;
+    padding-bottom: 48px;
+    gap: 20px;
+  }
+  .taj-hero h1 {
+    font-size: clamp(34px, 9vw, 43px);
+    overflow-wrap: anywhere;
+  }
+  .taj-hero-copy > p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .taj-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .taj-btn-primary, .taj-btn-quiet {
+    justify-content: center;
+    min-height: 46px;
+  }
+  .taj-hero-visual {
+    width: 100%;
+    min-height: 290px;
+  }
+  .taj-orbit {
+    width: min(82vw, 320px);
+    height: min(82vw, 320px);
+  }
+  .orbit-two {
+    width: min(69vw, 270px);
+    height: min(69vw, 270px);
+  }
+  .taj-float {
+    max-width: 48%;
+  }
+  .taj-stats {
+    justify-content: space-around;
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  .taj-stats div {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .taj-stats span {
+    overflow-wrap: anywhere;
+  }
+  .taj-section {
+    width: calc(100% - 32px);
+    padding-block: 52px;
+  }
+  .taj-level-grid, .taj-detail-panel, .taj-topic-list,
+  .taj-studio, .taj-options, .taj-video-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .taj-level-card, .taj-detail-panel, .taj-quiz,
+  .taj-studio-main, .taj-studio-aside {
+    padding: 16px;
+  }
+  .taj-level-top {
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .taj-stage-tag {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.5;
+  }
+  .taj-topic-list > * {
+    overflow-wrap: anywhere;
+  }
+  .taj-studio-controls {
+    flex-wrap: wrap;
+  }
+  .taj-studio-controls > * {
+    flex: 1 1 100%;
+    min-height: 46px;
+  }
+  .taj-quiz-actions {
+    flex-wrap: wrap;
+  }
+  .taj-quiz-actions button {
+    min-height: 44px;
+  }
+  .taj-teacher {
+    width: calc(100% - 32px);
+    gap: 12px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .taj-footer {
+    gap: 12px;
+    overflow-wrap: anywhere;
+  }
+  .taj-video-copy {
+    padding: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .taj-brand small {
+    display: none;
+  }
+  .taj-verse {
+    font-size: 25px;
+  }
+  .taj-float {
+    max-width: 52%;
+    padding: 8px;
+  }
+  .taj-float b {
+    font-size: 9px;
+  }
+  .taj-float small {
+    font-size: 8px;
+  }
+}
