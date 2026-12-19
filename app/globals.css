@@ -862,3 +862,13 @@ body{background:#fcfbf7;color:#19392f}
     touch-action: manipulation;
   }
 }
+
+
+/* Native disclosure menu: works even if client-side hydration is delayed. */
+@media (max-width: 620px) {
+  .taj-header .taj-mobile-menu { position: relative; display: block; }
+  .taj-header .taj-mobile-menu > summary { list-style: none; }
+  .taj-header .taj-mobile-menu > summary::-webkit-details-marker { display: none; }
+  .taj-header .taj-mobile-menu:not([open]) .taj-mobile-nav { display: none; }
+  .taj-header .taj-mobile-menu[open] .taj-mobile-nav { display: flex; }
+}
