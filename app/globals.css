@@ -925,7 +925,7 @@ body{background:#fcfbf7;color:#19392f}
   .taj-root:not(.rtl) .taj-header { position: relative; }
   .taj-root:not(.rtl) .taj-header .taj-mobile-menu {
     position: absolute;
-    right: 20px;
+    right: 4px;
     left: auto;
     top: 50%;
     margin: 0;
