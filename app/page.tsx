@@ -424,20 +424,6 @@ export default function Home({forcedLang}:{forcedLang?:Lang}={}) {
     </section>
 
     
-    <section id="tuhfat-al-atfal" className="taj-section" style={{paddingTop:"56px",paddingBottom:"64px"}}>
-      <div className="taj-section-head">
-        <div className="taj-eyebrow"><span/>CLASSICAL TAJWEED TEXT</div>
-        <h2>Tuhfat al-Atfal · تحفة الأطفال</h2>
-        <p>Read the original English translation of the poem, presented in the source PDF without changes.</p>
-      </div>
-      <div style={{border:"1px solid #d7c79f",borderRadius:"16px",padding:"20px",background:"#fbfaf5"}}>
-        <p style={{marginTop:0,lineHeight:1.7}}>Translation by Sister Ahlaam. The document is provided from its original source so that its wording and page layout remain unchanged.</p>
-        <p><a href="https://www.mclportal.com/wp-content/uploads/2020/05/tuhfatul-atfaal.pdf" target="_blank" rel="noreferrer" style={{display:"inline-block",padding:"12px 18px",borderRadius:"9px",background:"#28533e",color:"#fff",textDecoration:"none",fontWeight:700}}>Open / download the original PDF</a></p>
-        <iframe title="Tuhfat al-Atfal — English translation by Sister Ahlaam" src="https://www.mclportal.com/wp-content/uploads/2020/05/tuhfatul-atfaal.pdf" style={{width:"100%",height:"760px",border:"1px solid #d7c79f",borderRadius:"10px",background:"#fff"}} />
-        <p style={{fontSize:"13px",lineHeight:1.6,color:"#665f50"}}>Source: mclportal.com · Translator: Sister Ahlaam · Please refer to the source document for its terms of use.</p>
-      </div>
-    </section>
-
     <footer className="taj-footer"><a className="taj-brand" href="#"><span className="taj-brand-icon"><BookOpen size={21}/></span><span><b>{t("معلم التجويد","TAJWEED TEACHER")}</b><small>QURAN & TAJWEED LEARNING</small></span></a><span>{t("اللهم اجعل القرآن ربيع قلوبنا","May the Quran bring life to our hearts")}</span><span>© {new Date().getFullYear()} Tajweed Teacher</span></footer>
   </main>;
 }
