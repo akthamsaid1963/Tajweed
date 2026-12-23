@@ -250,46 +250,14 @@ const poem: [string, string][] = [
   ]
 ];
 const sections = [
-  {
-    "from": 1,
-    "to": 5,
-    "title": "المقدمة"
-  },
-  {
-    "from": 6,
-    "to": 17,
-    "title": "أحكام النون الساكنة والتنوين والغنة"
-  },
-  {
-    "from": 18,
-    "to": 23,
-    "title": "أحكام الميم الساكنة"
-  },
-  {
-    "from": 24,
-    "to": 29,
-    "title": "لام التعريف ولام الفعل"
-  },
-  {
-    "from": 30,
-    "to": 34,
-    "title": "المتماثلان والمتقاربان والمتجانسان"
-  },
-  {
-    "from": 35,
-    "to": 42,
-    "title": "أقسام المد"
-  },
-  {
-    "from": 43,
-    "to": 47,
-    "title": "أحكام المد"
-  },
-  {
-    "from": 48,
-    "to": 61,
-    "title": "أقسام المد اللازم وخاتمة النظم"
-  }
+  { from: 1, to: 5, title: "المقدمة" },
+  { from: 6, to: 17, title: "أحكام النون الساكنة والتنوين والغنة" },
+  { from: 18, to: 23, title: "أحكام الميم الساكنة" },
+  { from: 24, to: 29, title: "لام التعريف ولام الفعل" },
+  { from: 30, to: 34, title: "المتماثلان والمتقاربان والمتجانسان" },
+  { from: 35, to: 42, title: "أقسام المد" },
+  { from: 43, to: 47, title: "أحكام المد" },
+  { from: 48, to: 61, title: "أقسام المد اللازم وخاتمة النظم" }
 ];
 
 export default function TuhfatAlAtfalPage() {
@@ -304,7 +272,10 @@ export default function TuhfatAlAtfalPage() {
   return (
     <main dir="rtl" lang="ar" style={{minHeight:"100vh",background:"#f7f5ef",color:"#203b30",padding:"28px 16px 64px"}}>
       <div style={{maxWidth:900,margin:"0 auto"}}>
-        <Link href="/" style={{display:"inline-block",color:"#47745a",textDecoration:"none",fontWeight:700,marginBottom:24}}>← العودة إلى الصفحة الرئيسية</Link>
+        <nav aria-label="روابط التنقل" style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",marginBottom:24}}>
+          <Link href="/" style={{color:"#47745a",textDecoration:"none",fontWeight:700}}>← العودة إلى الصفحة الرئيسية</Link>
+          <Link href="/en/tuhfat-al-atfal" lang="en" dir="ltr" style={{color:"#47745a",textDecoration:"none",fontWeight:700}}>Read the English study guide →</Link>
+        </nav>
         <header style={{textAlign:"center",padding:"36px 20px",borderRadius:24,background:"linear-gradient(135deg,#e9efe5,#f4ead8)",border:"1px solid #d8dfd1",marginBottom:24}}>
           <div style={{fontSize:14,color:"#8b7040",letterSpacing:".08em",marginBottom:12}}>مَتْنٌ فِي عِلْمِ التَّجْوِيدِ</div>
           <h1 style={{fontSize:"clamp(26px,5vw,42px)",lineHeight:1.6,margin:"0 0 12px",fontFamily:"serif"}}>مَتْنُ تُحْفَةِ الأَطْفَالِ</h1>
