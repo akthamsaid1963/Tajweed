@@ -317,6 +317,26 @@ export default function TuhfatAlAtfalPage() {
           <p style={{lineHeight:2,margin:0,color:"#526458"}}>منظومة تحفة الأطفال والغلمان في تجويد القرآن للإمام سليمان بن حسين الجمزوري، وتتناول جملة من أبواب التجويد، منها أحكام النون الساكنة والتنوين، والميم الساكنة، واللامات، والمدود.</p>
         </section>
 
+        <section aria-labelledby="tuhfat-audio-title" style={{background:"#fffdf6",border:"1px solid #d8d0b9",borderTop:"5px solid #398b89",borderRadius:18,padding:20,marginBottom:24,boxShadow:"0 5px 16px rgba(32,59,48,.04)"}}>
+          <div style={{color:"#98733b",fontSize:12,fontWeight:850,letterSpacing:".08em"}}>استمع وطبّق</div>
+          <h2 id="tuhfat-audio-title" style={{color:"#286c70",fontFamily:"serif",fontSize:25,margin:"8px 0"}}>تلاوة وشرح الشيخ ياسر القرشي</h2>
+          <p style={{color:"#53675a",lineHeight:1.9,margin:"0 0 16px"}}>استمع إلى قائمة التشغيل، ثم راجع أبيات المنظومة وتدرّب على أحكام التجويد مع معلّم متقن. قد لا يقابل كل مقطع بيتًا أو قسمًا بعينه.</p>
+          <div style={{position:"relative",width:"100%",aspectRatio:"16 / 9",background:"#172d27",overflow:"hidden",borderRadius:12}}>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/videoseries?list=PLwel5ubeaOfCAYg38nU4xH2ocF_Rroz9R"
+              title="قائمة تشغيل تحفة الأطفال للشيخ ياسر القرشي"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              style={{position:"absolute",inset:0,width:"100%",height:"100%",border:0}}
+            />
+          </div>
+          <p style={{margin:"14px 0 0",fontSize:14}}>
+            <a href="https://www.youtube.com/playlist?list=PLwel5ubeaOfCAYg38nU4xH2ocF_Rroz9R" target="_blank" rel="noreferrer" style={{color:"#315d45",fontWeight:750}}>فتح قائمة التشغيل على يوتيوب</a>
+          </p>
+        </section>
+
         <label htmlFor="verse-search" style={{display:"block",fontWeight:700,marginBottom:8}}>البحث في الأبيات</label>
         <input id="verse-search" value={query} onChange={(e)=>setQuery(e.target.value)} placeholder="ابحث بكلمة أو رقم البيت..." style={{width:"100%",boxSizing:"border-box",padding:"13px 15px",border:"1px solid #d8dfd1",borderRadius:12,fontSize:16,background:"#fff",marginBottom:24}} />
 
