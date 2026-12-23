@@ -104,6 +104,376 @@ const lessons = [
   }
 ];
 
+
+const bilingualVerses = [
+  {
+    "n": 1,
+    "a": "يَقُولُ رَاجِي رَحْمَةِ الْغَفُورِ",
+    "b": "دَوْمًا سُلَيْمَانُ هُوَ الْجَمْزُورِي",
+    "meaning": "I begin, seeking the mercy of the Most Forgiving; I am Sulayman al-Jamzuri."
+  },
+  {
+    "n": 2,
+    "a": "الْحَمْدُ لِلَّهِ مُصَلِّيًا عَلَى",
+    "b": "مُحَمَّدٍ وَآلِهِ وَمَنْ تَلَا",
+    "meaning": "Praise belongs to Allah; I send blessings upon Muhammad, his family, and all who follow him."
+  },
+  {
+    "n": 3,
+    "a": "وَبَعْدُ هَذَا النَّظْمُ لِلْمُرِيدِ",
+    "b": "فِي النُّونِ وَالتَّنْوِينِ وَالْمُدُودِ",
+    "meaning": "This poem is for students; it teaches the rules of Noon Sakinah, Tanween, and Madd."
+  },
+  {
+    "n": 4,
+    "a": "سَمَّيْتُهُ بِتُحْفَةِ الْأَطْفَالِ",
+    "b": "عَنْ شَيْخِنَا الْمَيْهِيِّ ذِي الْكَمَالِ",
+    "meaning": "I named it Tuhfat al-Atfal, following the teaching of our accomplished teacher al-Mihi."
+  },
+  {
+    "n": 5,
+    "a": "أَرْجُو بِهِ أَنْ يَنْفَعَ الطُّلَّابَا",
+    "b": "وَالْأَجْرَ وَالْقَبُولَ وَالثَّوَابَا",
+    "meaning": "I hope it benefits students and brings reward, acceptance, and recompense."
+  },
+  {
+    "n": 6,
+    "a": "لِلنُّونِ إِنْ تَسْكُنْ وَلِلتَّنْوِينِ",
+    "b": "أَرْبَعُ أَحْكَامٍ فَخُذْ تَبْيِينِي",
+    "meaning": "Noon Sakinah and Tanween have four rules; listen as I explain them."
+  },
+  {
+    "n": 7,
+    "a": "فَالْأَوَّلُ الْإِظْهَارُ قَبْلَ أَحْرُفِ",
+    "b": "لِلْحَلْقِ سِتٌّ رُتِّبَتْ فَلْتَعْرِفِ",
+    "meaning": "The first is Izhar, clear pronunciation, before the six letters of the throat."
+  },
+  {
+    "n": 8,
+    "a": "هَمْزٌ فَهَاءٌ ثُمَّ عَيْنٌ حَاءُ",
+    "b": "مُهْمَلَتَانِ ثُمَّ غَيْنٌ خَاءُ",
+    "meaning": "Those letters are Hamzah, Ha, 'Ayn, Ha, Ghayn, and Kha."
+  },
+  {
+    "n": 9,
+    "a": "وَالثَّانِ إِدْغَامٌ بِسِتَّةٍ أَتَتْ",
+    "b": "فِي يَرْمَلُونَ عِنْدَهُمْ قَدْ ثَبَتَتْ",
+    "meaning": "The second rule is Idgham, merging, with six letters gathered in Yarmalun."
+  },
+  {
+    "n": 10,
+    "a": "لَكِنَّهَا قِسْمَانِ قِسْمٌ يُدْغَمَا",
+    "b": "فِيهِ بِغُنَّةٍ بِيَنْمُو عُلِمَا",
+    "meaning": "It is divided: some letters are merged with nasalisation, as gathered in Yanmu."
+  },
+  {
+    "n": 11,
+    "a": "إِلَّا إِذَا كَانَا بِكِلْمَةٍ فَلَا",
+    "b": "تُدْغِمْ كَدُنْيَا ثُمَّ صِنْوَانٌ تَلَا",
+    "meaning": "But when Noon and the following letter occur in one word, do not merge them, as in dunya and sinwan."
+  },
+  {
+    "n": 12,
+    "a": "وَالثَّانِ إِدْغَامٌ بِغَيْرِ غُنَّةْ",
+    "b": "فِي اللَّامِ وَالرَّا ثُمَّ كَرِّرَنَّهْ",
+    "meaning": "The other Idgham is without nasalisation, with Lam and Ra."
+  },
+  {
+    "n": 13,
+    "a": "وَالثَّالِثُ الْإِقْلَابُ عِنْدَ الْبَاءِ",
+    "b": "مِيمًا بِغُنَّةٍ مَعَ الْإِخْفَاءِ",
+    "meaning": "The third rule is Iqlab before Ba: the sound changes to Meem with ghunnah and concealment."
+  },
+  {
+    "n": 14,
+    "a": "وَالرَّابِعُ الْإِخْفَاءُ عِنْدَ الْفَاضِلِ",
+    "b": "مِنَ الْحُرُوفِ وَاجِبٌ لِلْفَاضِلِ",
+    "meaning": "The fourth rule is Ikhfa, concealment, before the remaining letters."
+  },
+  {
+    "n": 15,
+    "a": "فِي خَمْسَةٍ مِنْ بَعْدِ عَشْرٍ رَمْزُهَا",
+    "b": "فِي كِلْمِ هَذَا الْبَيْتِ قَدْ ضَمَّنْتُهَا",
+    "meaning": "These fifteen letters are indicated by the words of the following mnemonic."
+  },
+  {
+    "n": 16,
+    "a": "صِفْ ذَا ثَنَا كَمْ جَادَ شَخْصٌ قَدْ سَمَا",
+    "b": "دُمْ طَيِّبًا زِدْ فِي تُقًى ضَعْ ظَالِمَا",
+    "meaning": "Remember the mnemonic phrase; its letters identify the fifteen Ikhfa letters."
+  },
+  {
+    "n": 17,
+    "a": "وَغُنَّ مِيمًا ثُمَّ نُونًا شُدِّدَا",
+    "b": "وَسَمِّ كُلًّا حَرْفَ غُنَّةٍ بَدَا",
+    "meaning": "Give a nasal sound to a Meem and Noon when each bears a shaddah."
+  },
+  {
+    "n": 18,
+    "a": "وَالْمِيمُ إِنْ تَسْكُنْ تَجِي قَبْلَ الْهِجَا",
+    "b": "لَا أَلِفٍ لَيِّنَةٍ لِذِي الْحِجَا",
+    "meaning": "Meem Sakinah occurs before the letters of the alphabet, apart from the lengthening alif."
+  },
+  {
+    "n": 19,
+    "a": "أَحْكَامُهَا ثَلَاثَةٌ لِمَنْ ضَبَطْ",
+    "b": "إِخْفَاءٌ ادْغَامٌ وَإِظْهَارٌ فَقَطْ",
+    "meaning": "It has three rules: Ikhfa, Idgham, and Izhar."
+  },
+  {
+    "n": 20,
+    "a": "فَالْأَوَّلُ الْإِخْفَاءُ عِنْدَ الْبَاءِ",
+    "b": "وَسَمِّهِ الشَّفَوِيَّ لِلْقُرَّاءِ",
+    "meaning": "The first is Ikhfa before Ba; it is called Ikhfa Shafawi."
+  },
+  {
+    "n": 21,
+    "a": "وَالثَّانِ إِدْغَامٌ بِمِثْلِهَا أَتَى",
+    "b": "وَسَمِّ إِدْغَامًا صَغِيرًا يَا فَتَى",
+    "meaning": "The second is Idgham when another Meem follows; it is called small merging."
+  },
+  {
+    "n": 22,
+    "a": "وَالثَّالِثُ الْإِظْهَارُ فِي الْبَقِيَّةْ",
+    "b": "مِنْ أَحْرُفٍ وَسَمِّهَا شَفَوِيَّهْ",
+    "meaning": "The third is clear pronunciation before the remaining letters; this is Izhar Shafawi."
+  },
+  {
+    "n": 23,
+    "a": "وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي",
+    "b": "لِقُرْبِهَا وَلِاتِّحَادِ فَاعْرِفِ",
+    "meaning": "Take care that Meem does not become concealed before Waw or Fa, because of their closeness."
+  },
+  {
+    "n": 24,
+    "a": "لِلَامِ أَلْ حَالَانِ قَبْلَ الْأَحْرُفِ",
+    "b": "أُولَاهُمَا إِظْهَارُهَا فَلْتَعْرِفِ",
+    "meaning": "The Lam of the definite article has two states; the first is clear pronunciation."
+  },
+  {
+    "n": 25,
+    "a": "قَبْلَ ارْبَعٍ مَعْ عَشْرَةٍ خُذْ عِلْمَهُ",
+    "b": "مِنْ إِبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ",
+    "meaning": "It is clear before fourteen letters, identified by the mnemonic in this verse."
+  },
+  {
+    "n": 26,
+    "a": "ثَانِيهِمَا إِدْغَامُهَا فِي أَرْبَعِ",
+    "b": "وَعَشْرَةٍ أَيْضًا وَرَمْزَهَا فَعِ",
+    "meaning": "The second state is merging, before ten letters, identified by the next mnemonic."
+  },
+  {
+    "n": 27,
+    "a": "طِبْ ثُمَّ صِلْ رَحِمًا تَفُزْ ضِفْ ذَا نِعَمْ",
+    "b": "دَعْ سُوءَ ظَنٍّ زُرْ شَرِيفًا لِلْكَرَمْ",
+    "meaning": "Remember these letters through the mnemonic phrase given in the poem."
+  },
+  {
+    "n": 28,
+    "a": "وَاللَّامَ الْأُولَى سَمِّهَا قَمْرِيَّهْ",
+    "b": "وَاللَّامَ الْأُخْرَى سَمِّهَا شَمْسِيَّهْ",
+    "meaning": "Call the first Lam lunar and the second solar."
+  },
+  {
+    "n": 29,
+    "a": "وَأَظْهِرَنَّ لَامَ فِعْلٍ مُطْلَقًا",
+    "b": "فِي نَحْوِ قُلْ نَعَمْ وَقُلْنَا وَالْتَقَى",
+    "meaning": "Pronounce the Lam of a verb clearly, as in the examples quoted."
+  },
+  {
+    "n": 30,
+    "a": "إِنْ فِي الصِّفَاتِ وَالْمَخَارِجِ اتَّفَقْ",
+    "b": "حَرْفَانِ فَالْمِثْلَانِ فِيهِمَا أَحَقْ",
+    "meaning": "When two letters agree in articulation point and qualities, they are called identical (Mithlayn)."
+  },
+  {
+    "n": 31,
+    "a": "وَإِنْ يَكُونَا مَخْرَجًا تَقَارَبَا",
+    "b": "وَفِي الصِّفَاتِ اخْتَلَفَا يُلَقَّبَا",
+    "meaning": "When their articulation points are close and their qualities differ, they are described as close (Mutaqaribayn)."
+  },
+  {
+    "n": 32,
+    "a": "مُتَقَارِبَيْنِ أَوْ يَكُونَا اتَّفَقَا",
+    "b": "فِي مَخْرَجٍ دُونَ الصِّفَاتِ حُقِّقَا",
+    "meaning": "When they share an articulation point but differ in qualities, they are called Mutajanisayn."
+  },
+  {
+    "n": 33,
+    "a": "بِالْمُتَجَانِسَيْنِ ثُمَّ إِنْ سَكَنْ",
+    "b": "أَوَّلُ كُلٍّ فَالصَّغِيرَ سَمِّيَنْ",
+    "meaning": "When the first of a pair is vowelless, the interaction is called the small form."
+  },
+  {
+    "n": 34,
+    "a": "أَوْ حُرِّكَ الْحَرْفَانِ فِي كُلٍّ فَقُلْ",
+    "b": "كُلٌّ كَبِيرٌ وَافْهَمَنْهُ بِالْمُثُلْ",
+    "meaning": "When both letters are vowelled, it is called the large form; understand this through examples."
+  },
+  {
+    "n": 35,
+    "a": "وَالْمَدُّ أَصْلِيٌّ وَفَرْعِيٌّ لَهُ",
+    "b": "وَسَمِّ أَوَّلًا طَبِيعِيًّا وَهُو",
+    "meaning": "Madd is of two kinds: original and secondary; the first is called natural Madd."
+  },
+  {
+    "n": 36,
+    "a": "مَا لَا تَوَقُّفٌ لَهُ عَلَى سَبَبْ",
+    "b": "وَلَا بِدُونِهِ الْحُرُوفُ تُجْتَلَبْ",
+    "meaning": "Natural Madd does not depend on a separate cause."
+  },
+  {
+    "n": 37,
+    "a": "بَلْ أَيُّ حَرْفٍ غَيْرِ هَمْزٍ أَوْ سُكُونْ",
+    "b": "جَا بَعْدَ مَدٍّ فَالطَّبِيعِيَّ يَكُونْ",
+    "meaning": "It occurs when a Madd letter is not followed by Hamzah or Sukoon."
+  },
+  {
+    "n": 38,
+    "a": "وَالْآخَرُ الْفَرْعِيُّ مَوْقُوفٌ عَلَى",
+    "b": "سَبَبْ كَهَمْزٍ أَوْ سُكُونٍ مُسْجَلَا",
+    "meaning": "Secondary Madd depends on a cause, such as Hamzah or Sukoon."
+  },
+  {
+    "n": 39,
+    "a": "حُرُوفُهُ ثَلَاثَةٌ فَعِيهَا",
+    "b": "مِنْ لَفْظِ وَايٍ وَهْيَ فِي نُوحِيهَا",
+    "meaning": "The Madd letters are three; remember them in the expression Waw, Alif, Ya, and the word Nuhihā."
+  },
+  {
+    "n": 40,
+    "a": "وَالْكَسْرُ قَبْلَ الْيَا وَقَبْلَ الْوَاوِ ضَمْ",
+    "b": "شَرْطٌ وَفَتْحٌ قَبْلَ أَلْفٍ يُلْتَزَمْ",
+    "meaning": "Kasrah comes before Ya, Dammah before Waw, and Fathah before Alif."
+  },
+  {
+    "n": 41,
+    "a": "وَاللِّينُ مِنْهَا الْيَا وَوَاوٌ سُكِنَا",
+    "b": "إِنِ انْفِتَاحٌ قَبْلَ كُلٍّ أُعْلِنَا",
+    "meaning": "The two Lin letters are a vowelless Ya and Waw preceded by Fathah."
+  },
+  {
+    "n": 42,
+    "a": "لِلْمَدِّ أَحْكَامٌ ثَلَاثَةٌ تَدُومْ",
+    "b": "وَهْيَ الْوُجُوبُ وَالْجَوَازُ وَاللُّزُومْ",
+    "meaning": "Madd has three broad rulings: obligatory, permissible, and necessary."
+  },
+  {
+    "n": 43,
+    "a": "فَوَاجِبٌ إِنْ جَاءَ هَمْزٌ بَعْدَ مَدْ",
+    "b": "فِي كِلْمَةٍ وَذَا بِمُتَّصِلْ يُعَدْ",
+    "meaning": "It is obligatory when Hamzah follows a Madd letter in the same word: this is connected Madd."
+  },
+  {
+    "n": 44,
+    "a": "وَجَائِزٌ مَدٌّ وَقَصْرٌ إِنْ فُصِلْ",
+    "b": "كُلٌّ بِكِلْمَةٍ وَهَذَا الْمُنْفَصِلْ",
+    "meaning": "It is permissible when the Madd letter and Hamzah are separated into two words: disconnected Madd."
+  },
+  {
+    "n": 45,
+    "a": "وَمِثْلُ ذَا إِنْ عَرَضَ السُّكُونُ",
+    "b": "وَقْفًا كَتَعْلَمُونَ نَسْتَعِينُ",
+    "meaning": "A similar lengthening occurs when a temporary Sukoon arises at a stopping point."
+  },
+  {
+    "n": 46,
+    "a": "أَوْ قُدِّمَ الْهَمْزُ عَلَى الْمَدِّ وَذَا",
+    "b": "بَدَلْ كَآمَنُوا وَإِيمَانًا خُذَا",
+    "meaning": "If Hamzah comes before the Madd letter, the type is Madd Badal, as in the examples."
+  },
+  {
+    "n": 47,
+    "a": "وَلَازِمٌ إِنِ السُّكُونُ أُصِّلَا",
+    "b": "وَصْلًا وَوَقْفًا بَعْدَ مَدٍّ طُوِّلَا",
+    "meaning": "Madd Lazim occurs when a permanent Sukoon follows a Madd letter, in connection and at a stop."
+  },
+  {
+    "n": 48,
+    "a": "أَقْسَامُ لَازِمٍ لَدَيْهِمْ أَرْبَعَةْ",
+    "b": "وَتِلْكَ كِلْمِيٌّ وَحَرْفِيٌّ مَعَهْ",
+    "meaning": "Madd Lazim has four categories: word-based and letter-based, each with two forms."
+  },
+  {
+    "n": 49,
+    "a": "كِلَاهُمَا مُخَفَّفٌ مُثَقَّلُ",
+    "b": "فَهَذِهِ أَرْبَعَةٌ تُفَصَّلُ",
+    "meaning": "Each may be light (Mukhaffaf) or heavy (Muthaqqal), making four categories."
+  },
+  {
+    "n": 50,
+    "a": "فَإِنْ بِكِلْمَةٍ سُكُونٌ اجْتَمَعْ",
+    "b": "مَعْ حَرْفِ مَدٍّ فَهْوَ كِلْمِيٌّ وَقَعْ",
+    "meaning": "When a Madd letter and Sukoon meet within a word, it is word-based Madd Lazim."
+  },
+  {
+    "n": 51,
+    "a": "أَوْ فِي ثُلَاثِيِّ الْحُرُوفِ وُجِدَا",
+    "b": "وَالْمَدُّ وَسْطُهُ فَحَرْفِيٌّ بَدَا",
+    "meaning": "When they occur within a three-letter opening letter, with Madd in its middle, it is letter-based."
+  },
+  {
+    "n": 52,
+    "a": "كِلَاهُمَا مُثَقَّلٌ إِنْ أُدْغِمَا",
+    "b": "مُخَفَّفٌ كُلٌّ إِذَا لَمْ يُدْغَمَا",
+    "meaning": "Both are heavy when assimilation occurs, and light when it does not."
+  },
+  {
+    "n": 53,
+    "a": "وَاللَّازِمُ الْحَرْفِيُّ أَوَّلَ السُّوَرْ",
+    "b": "وُجُودُهُ وَفِي ثَمَانٍ انْحَصَرْ",
+    "meaning": "Letter-based Madd Lazim is found at the beginnings of Surahs, in eight letters."
+  },
+  {
+    "n": 54,
+    "a": "يَجْمَعُهَا حُرُوفُ كَمْ عَسَلْ نَقَصْ",
+    "b": "وَعَيْنُ ذُو وَجْهَيْنِ وَالطُّولُ أَخَصْ",
+    "meaning": "The letters are gathered in the phrase Kam 'Asal Naqas; 'Ayn has two permitted lengths, with the longer preferred."
+  },
+  {
+    "n": 55,
+    "a": "وَمَا سِوَى الْحَرْفِ الثُّلَاثِيِّ لَا أَلِفْ",
+    "b": "فَمَدُّهُ مَدٌّ طَبِيعِيٌّ أُلِفْ",
+    "meaning": "Letters other than the three-letter openings (excluding Alif) receive natural-length Madd."
+  },
+  {
+    "n": 56,
+    "a": "وَذَاكَ أَيْضًا فِي فَوَاتِحِ السُّوَرْ",
+    "b": "فِي لَفْظِ حَيٌّ طَاهِرٌ قَدِ انْحَصَرْ",
+    "meaning": "This natural-length rule also applies in the opening letters, gathered in the phrase Hayy Tahir."
+  },
+  {
+    "n": 57,
+    "a": "وَيَجْمَعُ الْفَوَاتِحَ الْأَرْبَعْ عَشَرْ",
+    "b": "صِلْهُ سُحَيْرًا مَنْ قَطَعْكَ ذَا اشْتَهَرْ",
+    "meaning": "The fourteen opening letters are gathered in the mnemonic phrase given in this verse."
+  },
+  {
+    "n": 58,
+    "a": "وَتَمَّ ذَا النَّظْمُ بِحَمْدِ اللَّهِ",
+    "b": "عَلَى تَمَامِهِ بِلَا تَنَاهِي",
+    "meaning": "The poem is now complete, with praise to Allah, without end."
+  },
+  {
+    "n": 59,
+    "a": "أَبْيَاتُهُ نَدٌّ بَدَا لِذِي النُّهَى",
+    "b": "تَارِيخُهَا بُشْرَى لِمَنْ يُتْقِنُهَا",
+    "meaning": "Its verses are like fragrant dew to the thoughtful; its date is a glad tiding for its memoriser."
+  },
+  {
+    "n": 60,
+    "a": "ثُمَّ الصَّلَاةُ وَالسَّلَامُ أَبَدَا",
+    "b": "عَلَى خِتَامِ الْأَنْبِيَاءِ أَحْمَدَا",
+    "meaning": "May blessings and peace always be upon Ahmad, the Seal of the Prophets."
+  },
+  {
+    "n": 61,
+    "a": "وَالْآلِ وَالصَّحْبِ وَكُلِّ تَابِعِ",
+    "b": "وَكُلِّ قَارِئٍ وَكُلِّ سَامِعِ",
+    "meaning": "And upon his family, Companions, all who follow them, every reciter, and every listener."
+  }
+];
+
 export default function EnglishTuhfatAlAtfalPage() {
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => {
@@ -183,6 +553,29 @@ export default function EnglishTuhfatAlAtfalPage() {
           ))}
           {filtered.length===0 && <p style={{textAlign:"center",padding:24,color:"#657568"}}>No matching topic found. Try another word.</p>}
         </div>
+
+
+        <section style={{marginBottom:26}}>
+          <h2 style={{fontFamily:"Georgia,serif",fontSize:25,margin:"0 0 8px"}}>The 61 verses: Arabic with English meaning</h2>
+          <p style={{color:"#657568",lineHeight:1.8,margin:"0 0 16px"}}>Read the original Arabic alongside a plain-English meaning for study. These are explanatory renderings rather than a metrical or word-for-word translation. The Arabic text is preserved from the site's Arabic poem page.</p>
+          <div style={{display:"grid",gap:12}}>
+            {bilingualVerses.map((verse)=>(
+              <article key={verse.n} style={{background:"#fff",border:"1px solid #e8e5dc",borderRadius:15,padding:"16px 18px",boxShadow:"0 2px 8px rgba(30,60,40,.035)"}}>
+                <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:10}}>
+                  <span style={{width:30,height:30,borderRadius:"50%",background:"#edf2e9",color:"#47745a",display:"grid",placeItems:"center",fontWeight:800,fontSize:12,flex:"0 0 30px"}}>{verse.n}</span>
+                  <strong style={{color:"#315b43"}}>Verse {verse.n}</strong>
+                </div>
+                <div dir="rtl" lang="ar" style={{fontFamily:"serif",fontSize:"clamp(19px,3vw,24px)",lineHeight:2.05,textAlign:"center",color:"#203b30"}}>
+                  <div>{verse.a}</div><div>{verse.b}</div>
+                </div>
+                <div style={{borderTop:"1px solid #eeeae0",marginTop:12,paddingTop:10}}>
+                  <div style={{fontSize:11,fontWeight:800,letterSpacing:".08em",color:"#98733b",marginBottom:5}}>ENGLISH MEANING</div>
+                  <p style={{margin:0,lineHeight:1.85,color:"#526458"}}>{verse.meaning}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <section style={{background:"#eef2e9",border:"1px solid #d8dfd1",borderRadius:18,padding:20,marginTop:26}}>
           <h2 style={{fontFamily:"Georgia,serif",fontSize:21,margin:"0 0 8px"}}>How to study effectively</h2>
