@@ -46,8 +46,13 @@ export default function EnglishSurahBaqarahPage() {
   const [selectedLesson, setSelectedLesson] = useState(1);
   const [playerReady, setPlayerReady] = useState(false);
   const [playerError, setPlayerError] = useState("");
+  const [mappingStatus, setMappingStatus] = useState("Reading lesson numbers from video titles…");
+  const [lessonVideoIds, setLessonVideoIds] = useState<Record<number, string>>({});
   const playerElementRef = useRef<HTMLDivElement>(null);
+  const scannerElementRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
+  const scannerRef = useRef<YouTubePlayer | null>(null);
+  const scanTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -69,6 +74,52 @@ export default function EnglishSurahBaqarahPage() {
           onReady: (event: { target: YouTubePlayer }) => {
             playerRef.current = event.target;
             setPlayerReady(true);
+            event.target.loadPlaylist({ listType: "playlist", list: PLAYLIST_ID, index: 0 });
+            const findPlaylist = (attempt: number) => {
+              if (cancelled) return;
+              const ids = event.target.getPlaylist?.() || [];
+              if (!ids.length) {
+                if (attempt < 20) setTimeout(() => findPlaylist(attempt + 1), 500);
+                else setMappingStatus("YouTube did not provide the playlist list. Please use the original playlist link.");
+                return;
+              }
+              if (!window.YT?.Player || !scannerElementRef.current || scannerRef.current) return;
+              scannerRef.current = new window.YT.Player(scannerElementRef.current, {
+                width: 1,
+                height: 1,
+                events: {
+                  onReady: (scanEvent: { target: YouTubePlayer }) => {
+                    scannerRef.current = scanEvent.target;
+                    let position = 0;
+                    const scanNext = () => {
+                      if (cancelled || !scannerRef.current) return;
+                      if (position >= ids.length) {
+                        setMappingStatus("Title scan complete. Lessons are matched by their #Lesson number.");
+                        return;
+                      }
+                      const videoId = ids[position];
+                      scannerRef.current.cueVideoById({ videoId });
+                      scanTimerRef.current = setTimeout(() => {
+                        const title = scannerRef.current?.getVideoData?.().title || "";
+                        const match = title.match(/#\s*Lesson\s*(\d+)/i);
+                        if (match) {
+                          const lessonNumber = Number(match[1]);
+                          if (lessonNumber >= 1 && lessonNumber <= 67) {
+                            setLessonVideoIds(current => ({ ...current, [lessonNumber]: videoId }));
+                          }
+                        }
+                        position += 1;
+                        setMappingStatus(`Checking video title ${position} of ${ids.length}…`);
+                        scanNext();
+                      }, 1300);
+                    };
+                    scanNext();
+                  },
+                  onError: () => setMappingStatus("Some videos could not be inspected; their lesson numbers may need checking.")
+                }
+              });
+            };
+            findPlaylist(0);
           },
           onError: (event: { data: number }) => {
             setPlayerError(`YouTube could not play this lesson (error ${event.data}). Please try another lesson or open the playlist on YouTube.`);
@@ -78,6 +129,9 @@ export default function EnglishSurahBaqarahPage() {
     });
     return () => {
       cancelled = true;
+      if (scanTimerRef.current) clearTimeout(scanTimerRef.current);
+      scannerRef.current?.destroy();
+      scannerRef.current = null;
       playerRef.current?.destroy();
       playerRef.current = null;
     };
@@ -86,11 +140,9 @@ export default function EnglishSurahBaqarahPage() {
   const chooseLesson = (number: number) => {
     setSelectedLesson(number);
     if (playerReady && playerRef.current) {
-      playerRef.current.loadPlaylist({
-        listType: "playlist",
-        list: PLAYLIST_ID,
-        index: number - 1
-      });
+      const exactVideoId = lessonVideoIds[number];
+      if (exactVideoId) playerRef.current.loadVideoById({ videoId: exactVideoId });
+      else playerRef.current.loadPlaylist({ listType: "playlist", list: PLAYLIST_ID, index: number - 1 });
     }
   };
 
@@ -135,7 +187,8 @@ export default function EnglishSurahBaqarahPage() {
                 </button>
               ))}
             </div>
-            <p style={{fontSize:12,lineHeight:1.6,color:"#788276",margin:"12px 3px 2px"}}>Lessons follow the original YouTube playlist order.</p>
+            <p style={{fontSize:12,lineHeight:1.6,color:"#788276",margin:"12px 3px 2px"}}>{mappingStatus}</p>
+            <div ref={scannerElementRef} aria-hidden="true" style={{position:"absolute",width:1,height:1,overflow:"hidden",opacity:0,pointerEvents:"none"}} />
           </aside>
         </div>
 
