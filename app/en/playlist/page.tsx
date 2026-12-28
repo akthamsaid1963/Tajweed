@@ -16,7 +16,7 @@ type YouTubePlayer = {
   loadPlaylist: (options: { listType: "playlist"; list: string; index: number }) => void;
   cuePlaylist: (options: { listType: "playlist"; list: string; index: number }) => void;
   getPlaylist: () => string[];
-  getVideoData: () => { title?: string };
+  getVideoData: () => { title?: string; video_id?: string };
   cueVideoById: (options: { videoId: string }) => void;
   loadVideoById: (options: { videoId: string }) => void;
   destroy: () => void;
@@ -126,8 +126,13 @@ export default function EnglishSurahBaqarahPage() {
                     if (scanTimerRef.current) clearTimeout(scanTimerRef.current);
                     scanTimerRef.current = setTimeout(() => {
                       if (cancelled || !scannerRef.current) return;
+                      const videoData = scannerRef.current.getVideoData?.();
                       const videoId = ids[scanPosition];
-                      const title = scannerRef.current.getVideoData?.().title || "";
+                      if (videoData?.video_id && videoData.video_id !== videoId) {
+                        scanNext();
+                        return;
+                      }
+                      const title = videoData?.title || "";
                       const match = title.match(/#\\s*Lesson\\s*(\\d+)/i);
                       if (match) {
                         const lessonNumber = Number(match[1]);
