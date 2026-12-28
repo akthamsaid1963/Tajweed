@@ -281,7 +281,29 @@ export default function TuhfatAlAtfalPage() {
     if (window.YT?.Player) mountPlayer(); else { const previous = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { previous?.(); mountPlayer(); }; const script = document.createElement("script"); script.src = "https://www.youtube.com/iframe_api"; script.async = true; document.head.appendChild(script); }
     return () => { cancelled=true; playerRef.current?.destroy?.(); playerRef.current=null; };
   }, []);
-  useEffect(() => { if (!playerReady) return; const timer=window.setInterval(()=>{const player=playerRef.current;if(!player?.getCurrentTime||!player?.getVideoData)return;const id=player.getVideoData()?.video_id;const time=player.getCurrentTime();if(!id||!Number.isFinite(time))return;setVideoId(id);setPlaybackTime(time);const videoMarks=marksRef.current[id]??[];const current=[...videoMarks].filter(mark=>mark.time<=time).sort((a,b)=>b.time-a.time)[0];if(current)setActiveVerse(v=>v===current.verse?v:current.verse);},350);return()=>window.clearInterval(timer);},[playerReady]);
+  useEffect(() => {
+    if (!playerReady) return;
+    // Polling the YouTube player also catches seeks and playlist transitions,
+    // not only the normal PLAYING state.
+    const timer = window.setInterval(() => {
+      const player = playerRef.current;
+      if (!player?.getCurrentTime || !player?.getVideoData) return;
+      const id = player.getVideoData()?.video_id;
+      const time = player.getCurrentTime();
+      if (!id || !Number.isFinite(time)) return;
+
+      setVideoId((previousId) => previousId === id ? previousId : id);
+      setPlaybackTime(time);
+
+      const videoMarks = [...(marksRef.current[id] ?? [])].sort((a, b) => a.time - b.time);
+      // Select the latest verse marker at or before the playhead. Reset to the
+      // first marked verse when the viewer seeks before the first marker.
+      const current = videoMarks.filter((mark) => mark.time <= time).at(-1);
+      const nextVerse = current?.verse ?? videoMarks[0]?.verse;
+      if (nextVerse) setActiveVerse((previousVerse) => previousVerse === nextVerse ? previousVerse : nextVerse);
+    }, 200);
+    return () => window.clearInterval(timer);
+  }, [playerReady]);
   const recordVerseMark = () => { const player=playerRef.current;const id=player?.getVideoData?.()?.video_id;const time=player?.getCurrentTime?.();if(!id||!Number.isFinite(time))return;setMarks(previous=>{const next={...previous,[id]:[...(previous[id]??[]).filter(mark=>mark.verse!==activeVerse),{time:Number(time.toFixed(2)),verse:activeVerse}].sort((a,b)=>a.time-b.time)};marksRef.current=next;try{window.localStorage.setItem(MARKS_STORAGE_KEY,JSON.stringify(next));}catch{/* Ignore storage errors. */}return next;});};
   const removeVideoMarks = () => { if(!videoId)return;setMarks(previous=>{const next={...previous};delete next[videoId];marksRef.current=next;try{window.localStorage.setItem(MARKS_STORAGE_KEY,JSON.stringify(next));}catch{/* Ignore storage errors. */}return next;});};
   useEffect(() => {
@@ -322,7 +344,7 @@ export default function TuhfatAlAtfalPage() {
           </div>
           <div style={{marginTop:16,padding:14,border:"1px solid #d5dfd1",borderRadius:12,background:"#f5f8f2"}}>
             <div style={{fontWeight:800,color:"#28533c",marginBottom:6}}>ضبط تزامن الأبيات</div>
-            <p style={{fontSize:13,lineHeight:1.9,color:"#586b5c",margin:"0 0 10px"}}>أثناء إنشاد الشيخ ياسر، اختر رقم البيت الجاري ثم اضغط «تسجيل بداية البيت» عند أول لفظ منه. تجاهل المقدمة والراوي؛ لا تسجّل أي علامة حتى يبدأ الشيخ الإنشاد. كرر ذلك مع كل بيت، ويمكنك إعادة تسجيل البيت لتصحيح توقيته.</p>
+            <p style={{fontSize:13,lineHeight:1.9,color:"#586b5c",margin:"0 0 10px"}}>لضبط التزامن مرة واحدة لكل مقطع: شغّل إنشاد الشيخ، واختر رقم البيت الجاري، ثم اضغط «تسجيل بداية البيت» مع أول لفظ منه. كرر ذلك عند بداية كل بيت. بعد حفظ العلامات، سيتحرك التظليل تلقائيًا مع التشغيل، والإيقاف، والاستئناف، والتنقل داخل المقطع. يمكنك إعادة تسجيل أي بيت لتصحيح توقيته.</p>
             <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"}}>
               <button type="button" onClick={recordVerseMark} disabled={!playerReady || !videoId} style={{padding:"10px 14px",border:0,borderRadius:9,background:"#315d45",color:"#fff",fontWeight:800,cursor:"pointer"}}>تسجيل بداية البيت {activeVerse}</button>
               <button type="button" onClick={removeVideoMarks} disabled={!videoId || !(marks[videoId]?.length)} style={{padding:"10px 14px",border:"1px solid #c9d5c6",borderRadius:9,background:"#fff",color:"#526458",fontWeight:700,cursor:"pointer"}}>مسح توقيتات هذا المقطع</button>
@@ -347,7 +369,7 @@ export default function TuhfatAlAtfalPage() {
             </div>
           </div>
           <input aria-label="اختيار رقم البيت" type="range" min="1" max={poem.length} value={activeVerse} onChange={(e)=>setActiveVerse(Number(e.target.value))} style={{width:"100%",accentColor:"#398b89"}} />
-          <p style={{fontSize:12,color:"#788477",lineHeight:1.8,margin:"8px 0 0"}}>يمكنك اختيار البيت من الشريط أو الضغط على البيت المطلوب. بعد تسجيل توقيتات هذا المقطع، ينتقل التظليل تلقائيًا أثناء التشغيل.</p>
+          <p style={{fontSize:12,color:"#788477",lineHeight:1.8,margin:"8px 0 0"}}>يمكنك اختيار البيت من الشريط أو الضغط على البيت المطلوب. عند وجود توقيتات محفوظة للمقطع، يتبع التظليل موضع التشغيل تلقائيًا ويعود إلى البيت الصحيح عند تقديم التسجيل أو إرجاعه.</p>
         </section>
 
         <label htmlFor="verse-search" style={{display:"block",fontWeight:700,marginBottom:8}}>البحث في الأبيات</label>
@@ -361,7 +383,7 @@ export default function TuhfatAlAtfalPage() {
             <div style={{display:"grid",gap:10}}>
               {verses.map(({verse,number}) => <article id={`tuhfat-verse-${number}`} key={number} onClick={()=>setActiveVerse(number)} onKeyDown={(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setActiveVerse(number);}}} role="button" tabIndex={0} aria-pressed={activeVerse===number} style={{display:"grid",gridTemplateColumns:"42px 1fr",gap:12,alignItems:"center",background:activeVerse===number?"#fff1c9":"#fff",border:activeVerse===number?"2px solid #c69b42":"1px solid #e8e5dc",borderRadius:14,padding:"14px 16px",boxShadow:activeVerse===number?"0 4px 14px rgba(150,110,35,.14)":"0 2px 8px rgba(30,60,40,.035)",cursor:"pointer",transition:"background .2s,border .2s"}}>
                 <span style={{width:34,height:34,borderRadius:"50%",background:activeVerse===number?"#c69b42":"#edf2e9",color:activeVerse===number?"#fff":"#47745a",display:"grid",placeItems:"center",fontWeight:700,fontSize:14}}>{number}</span>
-                <div style={{fontFamily:"serif",fontSize:"clamp(19px,3.2vw,25px)",lineHeight:2.05,textAlign:"center"}}>
+                <div style={{fontFamily:"serif",fontSize:"clamp(19px,3.2vw,25px)",lineHeight:2.05,textAlign:"center",textShadow:activeVerse===number?"0 0 1px rgba(139,95,20,.55), 0 2px 12px rgba(198,155,66,.42)":"none",transition:"text-shadow .2s ease"}}>
                   <div>{verse[0]}</div><div>{verse[1]}</div>
                 </div>
               </article>)}
