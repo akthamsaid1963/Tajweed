@@ -129,6 +129,7 @@ export default function EnglishSurahBaqarahPage() {
                       const videoData = scannerRef.current.getVideoData?.();
                       const videoId = ids[scanPosition];
                       if (videoData?.video_id && videoData.video_id !== videoId) {
+                        scanPosition += 1;
                         scanNext();
                         return;
                       }
@@ -138,7 +139,10 @@ export default function EnglishSurahBaqarahPage() {
                         const lessonNumber = Number(match[1]);
                         if (lessonNumber >= 1 && lessonNumber <= 67) {
                           if (found[lessonNumber] && found[lessonNumber] !== videoId) duplicates.add(lessonNumber);
-                          else found[lessonNumber] = videoId;
+                          else {
+                            found[lessonNumber] = videoId;
+                            setLessonVideoIds(current => ({ ...current, [lessonNumber]: videoId }));
+                          }
                         }
                       }
                       scanPosition += 1;
@@ -174,12 +178,14 @@ export default function EnglishSurahBaqarahPage() {
   }, []);
 
   const chooseLesson = (number: number) => {
-    setSelectedLesson(number);
-    if (playerReady && playerRef.current) {
-      const exactVideoId = lessonVideoIds[number];
-      if (exactVideoId) playerRef.current.loadVideoById({ videoId: exactVideoId });
-      else setPlayerError(`Lesson ${number} has not been matched to a video yet. Please wait for the title scan to finish.`);
+    const exactVideoId = lessonVideoIds[number];
+    if (!exactVideoId) {
+      setPlayerError(`Lesson ${number} is not mapped yet. Please wait for the playlist scan to reach it.`);
+      return;
     }
+    setSelectedLesson(number);
+    setPlayerError("");
+    if (playerReady && playerRef.current) playerRef.current.loadVideoById({ videoId: exactVideoId });
   };
 
   return (
