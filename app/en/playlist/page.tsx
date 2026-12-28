@@ -133,7 +133,7 @@ export default function EnglishSurahBaqarahPage() {
                         return;
                       }
                       const title = videoData?.title || "";
-                      const match = title.match(/#\\s*Lesson\\s*(\\d+)/i);
+                      const match = title.match(/#\s*Lesson\s*(\d+)/i);
                       if (match) {
                         const lessonNumber = Number(match[1]);
                         if (lessonNumber >= 1 && lessonNumber <= 67) {
