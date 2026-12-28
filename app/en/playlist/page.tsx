@@ -1,8 +1,7 @@
 "use client";
 
 const PLAYLIST_ID = "PLVvTcZAKPQWbKp1u8EDM_S2soqZDtzDCx";
-const FIRST_VIDEO_ID = "sNH1i-bzB10";
-const EMBED_URL = `https://www.youtube-nocookie.com/embed/${FIRST_VIDEO_ID}?list=${PLAYLIST_ID}&index=1&rel=0`;
+const EMBED_URL = `https://www.youtube-nocookie.com/embed/videoseries?list=${PLAYLIST_ID}&rel=0`;
 const PLAYLIST_URL = `https://www.youtube.com/playlist?list=${PLAYLIST_ID}`;
 
 export default function EnglishSurahBaqarahPage() {
