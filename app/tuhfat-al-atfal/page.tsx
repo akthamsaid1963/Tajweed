@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const poem: [string, string][] = [
   [
@@ -262,6 +262,11 @@ const sections = [
 
 export default function TuhfatAlAtfalPage() {
   const [query, setQuery] = useState("");
+  const [activeVerse, setActiveVerse] = useState(1);
+
+  useEffect(() => {
+    document.getElementById(`tuhfat-verse-${activeVerse}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [activeVerse]);
   const filtered = useMemo(() => {
     const q = query.trim();
     if (!q) return poem.map((verse, index) => ({ verse, number: index + 1 }));
@@ -308,6 +313,21 @@ export default function TuhfatAlAtfalPage() {
           </p>
         </section>
 
+        <section aria-label="التنقل بين الأبيات أثناء التلاوة" style={{background:"#eef4ed",border:"1px solid #cfddce",borderRadius:16,padding:16,marginBottom:22}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",marginBottom:12}}>
+            <div>
+              <div style={{fontSize:13,color:"#607765",fontWeight:700}}>متابعة الأبيات</div>
+              <div aria-live="polite" style={{fontSize:20,fontWeight:800,color:"#28533c"}}>البيت {activeVerse} من {poem.length}</div>
+            </div>
+            <div style={{display:"flex",gap:8}}>
+              <button type="button" onClick={()=>setActiveVerse(v=>Math.max(1,v-1))} disabled={activeVerse===1} style={{padding:"10px 16px",borderRadius:10,border:"1px solid #b9cbb8",background:activeVerse===1?"#e5e9e3":"#fff",color:"#28533c",fontWeight:750,cursor:activeVerse===1?"not-allowed":"pointer"}}>البيت السابق</button>
+              <button type="button" onClick={()=>setActiveVerse(v=>Math.min(poem.length,v+1))} disabled={activeVerse===poem.length} style={{padding:"10px 16px",borderRadius:10,border:0,background:activeVerse===poem.length?"#aab8aa":"#315d45",color:"#fff",fontWeight:750,cursor:activeVerse===poem.length?"not-allowed":"pointer"}}>البيت التالي</button>
+            </div>
+          </div>
+          <input aria-label="اختيار رقم البيت" type="range" min="1" max={poem.length} value={activeVerse} onChange={(e)=>setActiveVerse(Number(e.target.value))} style={{width:"100%",accentColor:"#398b89"}} />
+          <p style={{fontSize:13,color:"#607765",lineHeight:1.8,margin:"8px 0 0"}}>اختر البيت أو استخدم السابق والتالي؛ سيُظلَّل البيت المحدد ويُنتقل إليه تلقائيًا. التظليل يدوي حاليًا ولا يتزامن تلقائيًا مع توقيت صوت يوتيوب.</p>
+        </section>
+
         <label htmlFor="verse-search" style={{display:"block",fontWeight:700,marginBottom:8}}>البحث في الأبيات</label>
         <input id="verse-search" value={query} onChange={(e)=>setQuery(e.target.value)} placeholder="ابحث بكلمة أو رقم البيت..." style={{width:"100%",boxSizing:"border-box",padding:"13px 15px",border:"1px solid #d8dfd1",borderRadius:12,fontSize:16,background:"#fff",marginBottom:24}} />
 
@@ -317,8 +337,8 @@ export default function TuhfatAlAtfalPage() {
           return <section key={section.from} style={{marginBottom:28}}>
             <h2 style={{fontSize:20,color:"#315b43",borderBottom:"1px solid #d9dfd4",paddingBottom:10,marginBottom:12}}>{section.title}</h2>
             <div style={{display:"grid",gap:10}}>
-              {verses.map(({verse,number}) => <article key={number} style={{display:"grid",gridTemplateColumns:"42px 1fr",gap:12,alignItems:"center",background:"#fff",border:"1px solid #e8e5dc",borderRadius:14,padding:"14px 16px",boxShadow:"0 2px 8px rgba(30,60,40,.035)"}}>
-                <span style={{width:34,height:34,borderRadius:"50%",background:"#edf2e9",color:"#47745a",display:"grid",placeItems:"center",fontWeight:700,fontSize:14}}>{number}</span>
+              {verses.map(({verse,number}) => <article id={`tuhfat-verse-${number}`} key={number} onClick={()=>setActiveVerse(number)} onKeyDown={(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setActiveVerse(number);}}} role="button" tabIndex={0} aria-pressed={activeVerse===number} style={{display:"grid",gridTemplateColumns:"42px 1fr",gap:12,alignItems:"center",background:activeVerse===number?"#fff1c9":"#fff",border:activeVerse===number?"2px solid #c69b42":"1px solid #e8e5dc",borderRadius:14,padding:"14px 16px",boxShadow:activeVerse===number?"0 4px 14px rgba(150,110,35,.14)":"0 2px 8px rgba(30,60,40,.035)",cursor:"pointer",transition:"background .2s,border .2s"}}>
+                <span style={{width:34,height:34,borderRadius:"50%",background:activeVerse===number?"#c69b42":"#edf2e9",color:activeVerse===number?"#fff":"#47745a",display:"grid",placeItems:"center",fontWeight:700,fontSize:14}}>{number}</span>
                 <div style={{fontFamily:"serif",fontSize:"clamp(19px,3.2vw,25px)",lineHeight:2.05,textAlign:"center"}}>
                   <div>{verse[0]}</div><div>{verse[1]}</div>
                 </div>
