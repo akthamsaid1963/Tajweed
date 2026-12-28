@@ -92,7 +92,7 @@ export default function EnglishSurahBaqarahPage() {
               const found: Record<number, string> = {};
               const duplicates = new Set<number>();
               const finishCurrentVideo = (videoId: string, title: string) => {
-                const match = title.match(/#\\s*Lesson\\s*(\\d+)/i);
+                const match = title.match(/#\s*Lesson\s*(\d+)/i);
                 if (match) {
                   const lessonNumber = Number(match[1]);
                   if (lessonNumber >= 1 && lessonNumber <= 67) {
