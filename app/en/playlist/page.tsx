@@ -89,9 +89,23 @@ export default function EnglishSurahBaqarahPage() {
               }
               if (!window.YT?.Player || !scannerElementRef.current || scannerRef.current) return;
               let scanPosition = 0;
-              let waitingForCue = false;
               const found: Record<number, string> = {};
               const duplicates = new Set<number>();
+              const finishCurrentVideo = (videoId: string, title: string) => {
+                const match = title.match(/#\\s*Lesson\\s*(\\d+)/i);
+                if (match) {
+                  const lessonNumber = Number(match[1]);
+                  if (lessonNumber >= 1 && lessonNumber <= 67) {
+                    if (found[lessonNumber] && found[lessonNumber] !== videoId) duplicates.add(lessonNumber);
+                    else {
+                      found[lessonNumber] = videoId;
+                      setLessonVideoIds(current => ({ ...current, [lessonNumber]: videoId }));
+                    }
+                  }
+                }
+                scanPosition += 1;
+                scanNext();
+              };
               const scanNext = () => {
                 if (cancelled || !scannerRef.current) return;
                 if (scanPosition >= ids.length) {
@@ -102,15 +116,26 @@ export default function EnglishSurahBaqarahPage() {
                   setMappingStatus(`Scan complete: ${Object.keys(found).length} of 67 lessons matched.${duplicateText}${missingText}`);
                   return;
                 }
-                waitingForCue = true;
+                const expectedVideoId = ids[scanPosition];
                 setMappingStatus(`Reading video ${scanPosition + 1} of ${ids.length}…`);
-                scannerRef.current.cueVideoById({ videoId: ids[scanPosition] });
-                scanTimerRef.current = setTimeout(() => {
-                  if (!waitingForCue) return;
-                  waitingForCue = false;
-                  scanPosition += 1;
-                  scanNext();
-                }, 10000);
+                scannerRef.current.cueVideoById({ videoId: expectedVideoId });
+                let attempts = 0;
+                const pollForTitle = () => {
+                  if (cancelled || !scannerRef.current) return;
+                  const videoData = scannerRef.current.getVideoData?.();
+                  if (videoData?.video_id === expectedVideoId && videoData.title) {
+                    finishCurrentVideo(expectedVideoId, videoData.title);
+                    return;
+                  }
+                  attempts += 1;
+                  if (attempts >= 40) {
+                    scanPosition += 1;
+                    scanNext();
+                    return;
+                  }
+                  scanTimerRef.current = setTimeout(pollForTitle, 250);
+                };
+                scanTimerRef.current = setTimeout(pollForTitle, 250);
               };
               scannerRef.current = new window.YT.Player(scannerElementRef.current, {
                 width: 200,
@@ -120,38 +145,7 @@ export default function EnglishSurahBaqarahPage() {
                     scannerRef.current = scanEvent.target;
                     scanNext();
                   },
-                  onStateChange: (stateEvent: { data: number }) => {
-                    if (stateEvent.data !== 5 || !waitingForCue) return;
-                    waitingForCue = false;
-                    if (scanTimerRef.current) clearTimeout(scanTimerRef.current);
-                    scanTimerRef.current = setTimeout(() => {
-                      if (cancelled || !scannerRef.current) return;
-                      const videoData = scannerRef.current.getVideoData?.();
-                      const videoId = ids[scanPosition];
-                      if (videoData?.video_id && videoData.video_id !== videoId) {
-                        scanPosition += 1;
-                        scanNext();
-                        return;
-                      }
-                      const title = videoData?.title || "";
-                      const match = title.match(/#\s*Lesson\s*(\d+)/i);
-                      if (match) {
-                        const lessonNumber = Number(match[1]);
-                        if (lessonNumber >= 1 && lessonNumber <= 67) {
-                          if (found[lessonNumber] && found[lessonNumber] !== videoId) duplicates.add(lessonNumber);
-                          else {
-                            found[lessonNumber] = videoId;
-                            setLessonVideoIds(current => ({ ...current, [lessonNumber]: videoId }));
-                          }
-                        }
-                      }
-                      scanPosition += 1;
-                      scanNext();
-                    }, 350);
-                  },
                   onError: () => {
-                    if (!waitingForCue) return;
-                    waitingForCue = false;
                     if (scanTimerRef.current) clearTimeout(scanTimerRef.current);
                     scanPosition += 1;
                     scanNext();
