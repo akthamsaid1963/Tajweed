@@ -14,10 +14,10 @@ type Recognition = {
 type RecognitionWindow = Window & { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
 
 function words(value: string) {
-  return value.replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, "")
+  return value.replace(/[\u064B-\u065F\u0670\u0640]/g, "")
     .replace(/[۞۩،؛؟.!,:]/g, " ").replace(/أ|إ|آ/g, "ا")
     .replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
-    .trim().split(/\\s+/).filter(Boolean);
+    .trim().split(/\s+/).filter(Boolean);
 }
 function matchWords(expectedText: string, spokenText: string) {
   const expected = words(expectedText), spoken = words(spokenText);
