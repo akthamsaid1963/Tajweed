@@ -19,6 +19,7 @@ type YouTubePlayer = {
   getVideoData: () => { title?: string; video_id?: string };
   cueVideoById: (options: { videoId: string }) => void;
   loadVideoById: (options: { videoId: string }) => void;
+  playVideoAt: (index: number) => void;
   destroy: () => void;
 };
 
@@ -172,14 +173,17 @@ export default function EnglishSurahBaqarahPage() {
   }, []);
 
   const chooseLesson = (number: number) => {
-    const exactVideoId = lessonVideoIds[number];
-    if (!exactVideoId) {
-      setPlayerError(`Lesson ${number} is not mapped yet. Please wait for the playlist scan to reach it.`);
-      return;
-    }
     setSelectedLesson(number);
     setPlayerError("");
-    if (playerReady && playerRef.current) playerRef.current.loadVideoById({ videoId: exactVideoId });
+    if (!playerReady || !playerRef.current) return;
+    const exactVideoId = lessonVideoIds[number];
+    if (exactVideoId) {
+      playerRef.current.loadVideoById({ videoId: exactVideoId });
+    } else {
+      // Keep navigation usable even if title scanning has not mapped this lesson yet.
+      // The playlist itself is ordered by lesson number.
+      playerRef.current.playVideoAt(number - 1);
+    }
   };
 
   return (
