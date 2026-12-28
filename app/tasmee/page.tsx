@@ -52,7 +52,7 @@ export default function TasmeePage() {
 
   useEffect(() => {
     let cancelled = false;
-    const parsed = range.trim().replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).match(/^(\\d+)\\s*[-–—]\\s*(\\d+)$/) || range.trim().match(/^(\\d+)$/);
+    const parsed = range.trim().replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).match(/^(\d+)\s*[-–—]\s*(\d+)$/) || range.trim().match(/^(\d+)$/);
     if (!parsed) { setAyahError("اكتب رقم آية أو نطاقاً مثل 1–5."); setPassage(""); setLoadingAyahs(false); return; }
     const start = Number(parsed[1]);
     const end = Number(parsed[2] || parsed[1]);
