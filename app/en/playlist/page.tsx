@@ -188,7 +188,7 @@ export default function EnglishSurahBaqarahPage() {
               ))}
             </div>
             <p style={{fontSize:12,lineHeight:1.6,color:"#788276",margin:"12px 3px 2px"}}>{mappingStatus}</p>
-            <div ref={scannerElementRef} aria-hidden="true" style={{position:"absolute",width:1,height:1,overflow:"hidden",opacity:0,pointerEvents:"none"}} />
+            <div ref={scannerElementRef} aria-hidden="true" style={{position:"fixed",left:"-10000px",top:0,width:200,height:200,overflow:"hidden",opacity:0,pointerEvents:"none"}} />
           </aside>
         </div>
 
