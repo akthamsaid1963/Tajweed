@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-declare global { interface Window { YT?: any; onYouTubeIframeAPIReady?: () => void; } }
+declare global { interface Window { onYouTubeIframeAPIReady?: () => void; } }
 type VerseMark = { time: number; verse: number };
 type VerseMarks = Record<string, VerseMark[]>;
 const MARKS_STORAGE_KEY = "tuhfat-al-atfal-verse-marks-v1";
