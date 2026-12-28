@@ -88,38 +88,65 @@ export default function EnglishSurahBaqarahPage() {
                 return;
               }
               if (!window.YT?.Player || !scannerElementRef.current || scannerRef.current) return;
+              let scanPosition = 0;
+              let waitingForCue = false;
+              const found: Record<number, string> = {};
+              const duplicates = new Set<number>();
+              const scanNext = () => {
+                if (cancelled || !scannerRef.current) return;
+                if (scanPosition >= ids.length) {
+                  setLessonVideoIds(found);
+                  const missing = LESSONS.filter(number => !found[number]);
+                  const duplicateText = duplicates.size ? ` Duplicate labels: ${Array.from(duplicates).join(", ")}.` : "";
+                  const missingText = missing.length ? ` Missing labels: ${missing.join(", ")}.` : "";
+                  setMappingStatus(`Scan complete: ${Object.keys(found).length} of 67 lessons matched.${duplicateText}${missingText}`);
+                  return;
+                }
+                waitingForCue = true;
+                setMappingStatus(`Reading video ${scanPosition + 1} of ${ids.length}…`);
+                scannerRef.current.cueVideoById({ videoId: ids[scanPosition] });
+                scanTimerRef.current = setTimeout(() => {
+                  if (!waitingForCue) return;
+                  waitingForCue = false;
+                  scanPosition += 1;
+                  scanNext();
+                }, 10000);
+              };
               scannerRef.current = new window.YT.Player(scannerElementRef.current, {
-                width: 1,
-                height: 1,
+                width: 200,
+                height: 200,
                 events: {
                   onReady: (scanEvent: { target: YouTubePlayer }) => {
                     scannerRef.current = scanEvent.target;
-                    let position = 0;
-                    const scanNext = () => {
-                      if (cancelled || !scannerRef.current) return;
-                      if (position >= ids.length) {
-                        setMappingStatus("Title scan complete. Lessons are matched by their #Lesson number.");
-                        return;
-                      }
-                      const videoId = ids[position];
-                      scannerRef.current.cueVideoById({ videoId });
-                      scanTimerRef.current = setTimeout(() => {
-                        const title = scannerRef.current?.getVideoData?.().title || "";
-                        const match = title.match(/#\s*Lesson\s*(\d+)/i);
-                        if (match) {
-                          const lessonNumber = Number(match[1]);
-                          if (lessonNumber >= 1 && lessonNumber <= 67) {
-                            setLessonVideoIds(current => ({ ...current, [lessonNumber]: videoId }));
-                          }
-                        }
-                        position += 1;
-                        setMappingStatus(`Checking video title ${position} of ${ids.length}…`);
-                        scanNext();
-                      }, 1300);
-                    };
                     scanNext();
                   },
-                  onError: () => setMappingStatus("Some videos could not be inspected; their lesson numbers may need checking.")
+                  onStateChange: (stateEvent: { data: number }) => {
+                    if (stateEvent.data !== 5 || !waitingForCue) return;
+                    waitingForCue = false;
+                    if (scanTimerRef.current) clearTimeout(scanTimerRef.current);
+                    scanTimerRef.current = setTimeout(() => {
+                      if (cancelled || !scannerRef.current) return;
+                      const videoId = ids[scanPosition];
+                      const title = scannerRef.current.getVideoData?.().title || "";
+                      const match = title.match(/#\\s*Lesson\\s*(\\d+)/i);
+                      if (match) {
+                        const lessonNumber = Number(match[1]);
+                        if (lessonNumber >= 1 && lessonNumber <= 67) {
+                          if (found[lessonNumber] && found[lessonNumber] !== videoId) duplicates.add(lessonNumber);
+                          else found[lessonNumber] = videoId;
+                        }
+                      }
+                      scanPosition += 1;
+                      scanNext();
+                    }, 350);
+                  },
+                  onError: () => {
+                    if (!waitingForCue) return;
+                    waitingForCue = false;
+                    if (scanTimerRef.current) clearTimeout(scanTimerRef.current);
+                    scanPosition += 1;
+                    scanNext();
+                  }
                 }
               });
             };
@@ -146,7 +173,7 @@ export default function EnglishSurahBaqarahPage() {
     if (playerReady && playerRef.current) {
       const exactVideoId = lessonVideoIds[number];
       if (exactVideoId) playerRef.current.loadVideoById({ videoId: exactVideoId });
-      else playerRef.current.loadPlaylist({ listType: "playlist", list: PLAYLIST_ID, index: number - 1 });
+      else setPlayerError(`Lesson ${number} has not been matched to a video yet. Please wait for the title scan to finish.`);
     }
   };
 
