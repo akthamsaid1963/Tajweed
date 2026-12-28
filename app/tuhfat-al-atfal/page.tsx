@@ -277,7 +277,7 @@ export default function TuhfatAlAtfalPage() {
   useEffect(() => { marksRef.current = marks; }, [marks]);
   useEffect(() => {
     let cancelled = false;
-    const mountPlayer = () => { if (cancelled || !window.YT?.Player) return; playerRef.current = new window.YT.Player("tuhfat-youtube-player", { width:"100%", height:"100%", playerVars:{listType:"playlist",list:"PLwel5ubeaOfCAYg38nU4xH2ocF_Rroz9R",playsinline:1,rel:0}, events:{onReady:()=>{if(!cancelled)setPlayerReady(true);},onStateChange:()=>{const id=playerRef.current?.getVideoData?.()?.video_id;if(id)setVideoId(id);}} }); };
+    const mountPlayer = () => { if (cancelled || !window.YT?.Player) return; playerRef.current = new window.YT.Player(document.getElementById("tuhfat-youtube-player")!, { width:"100%", height:"100%", playerVars:{listType:"playlist",list:"PLwel5ubeaOfCAYg38nU4xH2ocF_Rroz9R",playsinline:1,rel:0}, events:{onReady:()=>{if(!cancelled)setPlayerReady(true);},onStateChange:()=>{const id=playerRef.current?.getVideoData?.()?.video_id;if(id)setVideoId(id);}} }); };
     if (window.YT?.Player) mountPlayer(); else { const previous = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { previous?.(); mountPlayer(); }; const script = document.createElement("script"); script.src = "https://www.youtube.com/iframe_api"; script.async = true; document.head.appendChild(script); }
     return () => { cancelled=true; playerRef.current?.destroy?.(); playerRef.current=null; };
   }, []);
