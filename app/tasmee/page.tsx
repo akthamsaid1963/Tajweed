@@ -1,7 +1,12 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Mic, Square, Eye, EyeOff, RotateCcw, CheckCircle2, BookOpen, Volume2 } from "lucide-react";
+
+const QURAN_DATA_BASE = "https://cdn.jsdelivr.net/gh/TheAbubakrAbu/Quran-Tajweed-Engine@edd7afc0551d4bbbb14416a661534f595c97bb67/data";
+const SURAH_NAMES: string[] = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+type MushafAyah = { id: number; textArabic: string };
+type MushafSurah = { ayahs: MushafAyah[]; numberOfAyahs: number };
 
 type RecognitionResult = { results: ArrayLike<ArrayLike<{ transcript: string }>> };
 type Recognition = {
@@ -36,6 +41,8 @@ export default function TasmeePage() {
   const [surah, setSurah] = useState("البقرة");
   const [range, setRange] = useState("1–5");
   const [passage, setPassage] = useState("");
+  const [loadingAyahs, setLoadingAyahs] = useState(true);
+  const [ayahError, setAyahError] = useState("");
   const [spoken, setSpoken] = useState("");
   const [hidden, setHidden] = useState(false);
   const [recording, setRecording] = useState(false);
@@ -43,10 +50,30 @@ export default function TasmeePage() {
   const recognition = useRef<Recognition | null>(null);
   const result = useMemo(() => matchWords(passage, spoken), [passage, spoken]);
 
+  useEffect(() => {
+    let cancelled = false;
+    const parsed = range.trim().replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).match(/^(\\d+)\\s*[-–—]\\s*(\\d+)$/) || range.trim().match(/^(\\d+)$/);
+    if (!parsed) { setAyahError("اكتب رقم آية أو نطاقاً مثل 1–5."); setPassage(""); setLoadingAyahs(false); return; }
+    const start = Number(parsed[1]);
+    const end = Number(parsed[2] || parsed[1]);
+    if (start < 1 || end < start || end > 286) { setAyahError("نطاق الآيات غير صحيح."); setPassage(""); setLoadingAyahs(false); return; }
+    setLoadingAyahs(true); setAyahError("");
+    fetch(QURAN_DATA_BASE + "/surahs/" + String(SURAH_NAMES.indexOf(surah) + 1).padStart(3, "0") + ".json")
+      .then(response => { if (!response.ok) throw new Error("تعذّر تحميل الآيات من المصحف."); return response.json() as Promise<MushafSurah>; })
+      .then(data => {
+        if (cancelled) return;
+        if (end > data.numberOfAyahs) throw new Error("هذه السورة لا تحتوي على هذا العدد من الآيات.");
+        setPassage(data.ayahs.filter(ayah => ayah.id >= start && ayah.id <= end).map(ayah => ayah.textArabic).join(" "));
+        setLoadingAyahs(false);
+      })
+      .catch(error => { if (!cancelled) { setPassage(""); setAyahError(error.message || "تعذّر تحميل الآيات."); setLoadingAyahs(false); } });
+    return () => { cancelled = true; };
+  }, [surah, range]);
+
   function start() {
     const Ctor = (window as RecognitionWindow).SpeechRecognition || (window as RecognitionWindow).webkitSpeechRecognition;
     if (!Ctor) { setError("المتصفح لا يدعم التعرّف على الصوت. يمكنك كتابة التسميع في خانة النص."); return; }
-    if (!passage.trim()) { setError("أدخل الآيات أولاً حتى تتمكن من مراجعة التسميع."); return; }
+    if (loadingAyahs || !passage.trim()) { setError("انتظر تحميل الآيات من المصحف أولاً."); return; }
     setError("");
     const rec = new Ctor(); recognition.current = rec;
     rec.lang = "ar-SA"; rec.continuous = true; rec.interimResults = true;
@@ -75,15 +102,17 @@ export default function TasmeePage() {
       <div style={{background:"#fffdf7",border:"1px solid #dcd7c6",borderRadius:22,padding:22,boxShadow:"0 18px 50px #22412f12",display:"grid",gap:18}}>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:14}}>
           <label style={{display:"grid",gap:7,fontWeight:700}}>السورة
-            <select value={surah} onChange={e=>setSurah(e.target.value)} style={field}><option>البقرة</option><option>آل عمران</option><option>النساء</option><option>المائدة</option><option>الأنعام</option><option>الأعراف</option><option>يونس</option><option>الكهف</option><option>مريم</option><option>يس</option><option>الملك</option><option>النبأ</option><option>الإخلاص</option></select>
+            <select value={surah} onChange={e=>{setSurah(e.target.value);setSpoken("");setHidden(false);}} style={field}>{SURAH_NAMES.map((name,index)=><option key={index} value={name}>{String(index+1).padStart(3,"0")} · {name}</option>)}</select>
           </label>
           <label style={{display:"grid",gap:7,fontWeight:700}}>الآيات / المقطع
             <input value={range} onChange={e=>setRange(e.target.value)} placeholder="مثال: 1–5" style={field}/>
           </label>
         </div>
         <label style={{display:"grid",gap:8,fontWeight:700}}>نص الآيات للمراجعة
-          <textarea value={passage} onChange={e=>setPassage(e.target.value)} rows={5} placeholder="الصق نص الآيات هنا من مصحف موثوق، ثم ابدأ التسميع..." style={{...field,lineHeight:2,fontSize:21}}/>
+          <textarea value={loadingAyahs ? "جارٍ جلب الآيات من المصحف الملوّن…" : passage} readOnly rows={5} placeholder="سيظهر نص الآيات المختارة تلقائياً من المصحف." style={{...field,lineHeight:2,fontSize:21,background:"#f8f6ef"}}/>
         </label>
+        {ayahError && <p role="alert" style={{color:"#9a3e32",margin:0}}>{ayahError}</p>}
+        <p style={{fontSize:13,color:"#637469",margin:0}}>يُجلب نص الآيات تلقائياً من بيانات المصحف الملوّن؛ غيّر السورة ورقم الآيات لاختيار المقطع.</p>
         <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
           <button onClick={()=>setHidden(!hidden)} style={primary}>{hidden?<Eye size={18}/>:<EyeOff size={18}/>} {hidden?"إظهار الآيات":"إخفاء الآيات وابدأ التسميع"}</button>
           <button onClick={()=>{setSpoken("");setError("");}} style={secondary}><RotateCcw size={17}/> إعادة المحاولة</button>
