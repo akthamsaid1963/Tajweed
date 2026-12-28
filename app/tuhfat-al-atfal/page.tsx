@@ -1,7 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+declare global { interface Window { YT?: any; onYouTubeIframeAPIReady?: () => void; } }
+type VerseMark = { time: number; verse: number };
+type VerseMarks = Record<string, VerseMark[]>;
+const MARKS_STORAGE_KEY = "tuhfat-al-atfal-verse-marks-v1";
 
 const poem: [string, string][] = [
   [
@@ -263,6 +267,23 @@ const sections = [
 export default function TuhfatAlAtfalPage() {
   const [query, setQuery] = useState("");
   const [activeVerse, setActiveVerse] = useState(1);
+  const [marks, setMarks] = useState<VerseMarks>({});
+  const [videoId, setVideoId] = useState("");
+  const [playerReady, setPlayerReady] = useState(false);
+  const [playbackTime, setPlaybackTime] = useState(0);
+  const playerRef = useRef<any>(null);
+  const marksRef = useRef<VerseMarks>({});
+  useEffect(() => { try { const saved = window.localStorage.getItem(MARKS_STORAGE_KEY); if (saved) setMarks(JSON.parse(saved) as VerseMarks); } catch { /* Ignore malformed local data. */ } }, []);
+  useEffect(() => { marksRef.current = marks; }, [marks]);
+  useEffect(() => {
+    let cancelled = false;
+    const mountPlayer = () => { if (cancelled || !window.YT?.Player) return; playerRef.current = new window.YT.Player("tuhfat-youtube-player", { width:"100%", height:"100%", playerVars:{listType:"playlist",list:"PLwel5ubeaOfCAYg38nU4xH2ocF_Rroz9R",playsinline:1,rel:0}, events:{onReady:()=>{if(!cancelled)setPlayerReady(true);},onStateChange:()=>{const id=playerRef.current?.getVideoData?.()?.video_id;if(id)setVideoId(id);}} }); };
+    if (window.YT?.Player) mountPlayer(); else { const previous = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { previous?.(); mountPlayer(); }; const script = document.createElement("script"); script.src = "https://www.youtube.com/iframe_api"; script.async = true; document.head.appendChild(script); }
+    return () => { cancelled=true; playerRef.current?.destroy?.(); playerRef.current=null; };
+  }, []);
+  useEffect(() => { if (!playerReady) return; const timer=window.setInterval(()=>{const player=playerRef.current;if(!player?.getCurrentTime||!player?.getVideoData)return;const id=player.getVideoData()?.video_id;const time=player.getCurrentTime();if(!id||!Number.isFinite(time))return;setVideoId(id);setPlaybackTime(time);const videoMarks=marksRef.current[id]??[];const current=[...videoMarks].filter(mark=>mark.time<=time).sort((a,b)=>b.time-a.time)[0];if(current)setActiveVerse(v=>v===current.verse?v:current.verse);},350);return()=>window.clearInterval(timer);},[playerReady]);
+  const recordVerseMark = () => { const player=playerRef.current;const id=player?.getVideoData?.()?.video_id;const time=player?.getCurrentTime?.();if(!id||!Number.isFinite(time))return;setMarks(previous=>{const next={...previous,[id]:[...(previous[id]??[]).filter(mark=>mark.verse!==activeVerse),{time:Number(time.toFixed(2)),verse:activeVerse}].sort((a,b)=>a.time-b.time)};marksRef.current=next;try{window.localStorage.setItem(MARKS_STORAGE_KEY,JSON.stringify(next));}catch{/* Ignore storage errors. */}return next;});};
+  const removeVideoMarks = () => { if(!videoId)return;setMarks(previous=>{const next={...previous};delete next[videoId];marksRef.current=next;try{window.localStorage.setItem(MARKS_STORAGE_KEY,JSON.stringify(next));}catch{/* Ignore storage errors. */}return next;});};
   useEffect(() => {
     document.getElementById(`tuhfat-verse-${activeVerse}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [activeVerse]);
@@ -297,15 +318,17 @@ export default function TuhfatAlAtfalPage() {
           <h2 id="tuhfat-audio-title" style={{color:"#286c70",fontFamily:"serif",fontSize:25,margin:"8px 0"}}>تلاوة وشرح الشيخ ياسر القرشي</h2>
           <p style={{color:"#53675a",lineHeight:1.9,margin:"0 0 16px"}}>استمع إلى قائمة التشغيل، ثم راجع أبيات المنظومة وتدرّب على أحكام التجويد مع معلّم متقن. قد لا يقابل كل مقطع بيتًا أو قسمًا بعينه.</p>
           <div style={{position:"relative",width:"100%",aspectRatio:"16 / 9",background:"#172d27",overflow:"hidden",borderRadius:12}}>
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/videoseries?list=PLwel5ubeaOfCAYg38nU4xH2ocF_Rroz9R"
-              title="قائمة تشغيل تحفة الأطفال للشيخ ياسر القرشي"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              style={{position:"absolute",inset:0,width:"100%",height:"100%",border:0}}
-            />
+            <div id="tuhfat-youtube-player" style={{position:"absolute",inset:0,width:"100%",height:"100%"}} />
+          </div>
+          <div style={{marginTop:16,padding:14,border:"1px solid #d5dfd1",borderRadius:12,background:"#f5f8f2"}}>
+            <div style={{fontWeight:800,color:"#28533c",marginBottom:6}}>ضبط تزامن الأبيات</div>
+            <p style={{fontSize:13,lineHeight:1.9,color:"#586b5c",margin:"0 0 10px"}}>أثناء إنشاد الشيخ ياسر، اختر رقم البيت الجاري ثم اضغط «تسجيل بداية البيت» عند أول لفظ منه. تجاهل المقدمة والراوي؛ لا تسجّل أي علامة حتى يبدأ الشيخ الإنشاد. كرر ذلك مع كل بيت، ويمكنك إعادة تسجيل البيت لتصحيح توقيته.</p>
+            <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"}}>
+              <button type="button" onClick={recordVerseMark} disabled={!playerReady || !videoId} style={{padding:"10px 14px",border:0,borderRadius:9,background:"#315d45",color:"#fff",fontWeight:800,cursor:"pointer"}}>تسجيل بداية البيت {activeVerse}</button>
+              <button type="button" onClick={removeVideoMarks} disabled={!videoId || !(marks[videoId]?.length)} style={{padding:"10px 14px",border:"1px solid #c9d5c6",borderRadius:9,background:"#fff",color:"#526458",fontWeight:700,cursor:"pointer"}}>مسح توقيتات هذا المقطع</button>
+            </div>
+            <div style={{fontSize:12,color:"#6c7c6d",marginTop:9}}>{playerReady ? (videoId ? "المقطع الحالي: " + videoId + " · توقيت التشغيل " + playbackTime.toFixed(1) + " ثانية · العلامات المسجلة: " + (marks[videoId]?.length ?? 0) : "شغّل القائمة لتحديد المقطع الحالي.") : "جارٍ تجهيز مشغّل يوتيوب…"}</div>
+            <p style={{fontSize:12,lineHeight:1.8,color:"#788477",margin:"8px 0 0"}}>تُحفظ العلامات في هذا المتصفح فقط في هذه المرحلة؛ لن تظهر تلقائيًا على أجهزة الزوار الآخرين حتى تُراجع التوقيتات وتُضاف إلى بيانات الموقع.</p>
           </div>
           <p style={{margin:"14px 0 0",fontSize:14}}>
             <a href="https://www.youtube.com/playlist?list=PLwel5ubeaOfCAYg38nU4xH2ocF_Rroz9R" target="_blank" rel="noreferrer" style={{color:"#315d45",fontWeight:750}}>فتح قائمة التشغيل على يوتيوب</a>
@@ -324,7 +347,7 @@ export default function TuhfatAlAtfalPage() {
             </div>
           </div>
           <input aria-label="اختيار رقم البيت" type="range" min="1" max={poem.length} value={activeVerse} onChange={(e)=>setActiveVerse(Number(e.target.value))} style={{width:"100%",accentColor:"#398b89"}} />
-          <p style={{fontSize:12,color:"#788477",lineHeight:1.8,margin:"8px 0 0"}}>يمكنك اختيار البيت من الشريط أو الضغط على البيت المطلوب. التظليل هنا يدوي، ولم تُضف مزامنة تلقائية قبل توفر توقيتات موثوقة للتسجيل.</p>
+          <p style={{fontSize:12,color:"#788477",lineHeight:1.8,margin:"8px 0 0"}}>يمكنك اختيار البيت من الشريط أو الضغط على البيت المطلوب. بعد تسجيل توقيتات هذا المقطع، ينتقل التظليل تلقائيًا أثناء التشغيل.</p>
         </section>
 
         <label htmlFor="verse-search" style={{display:"block",fontWeight:700,marginBottom:8}}>البحث في الأبيات</label>
