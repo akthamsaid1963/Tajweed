@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const poem: [string, string][] = [
   [
@@ -263,6 +263,87 @@ const sections = [
 export default function TuhfatAlAtfalPage() {
   const [query, setQuery] = useState("");
   const [activeVerse, setActiveVerse] = useState(1);
+  const [listening, setListening] = useState(false);
+  const [syncMessage, setSyncMessage] = useState("اضغط بدء المزامنة واسمح باستخدام الميكروفون، ثم شغّل التلاوة بصوت مسموع.");
+  const recognitionRef = useRef<any>(null);
+
+  const startAudioSync = () => {
+    if (recognitionRef.current) {
+      recognitionRef.current.stop();
+      recognitionRef.current = null;
+      setListening(false);
+      setSyncMessage("توقفت المزامنة الصوتية.");
+      return;
+    }
+    const SpeechRecognitionCtor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRecognitionCtor) {
+      setSyncMessage("المتصفح لا يدعم التعرّف على الكلام. جرّب Chrome أو Edge على جهاز يدعم Web Speech API.");
+      return;
+    }
+    const recognition = new SpeechRecognitionCtor();
+    recognition.lang = "ar-SA";
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.onresult = (event: any) => {
+      let heard = "";
+      for (let i = Math.max(0, event.resultIndex); i < event.results.length; i++) {
+        heard += event.results[i][0]?.transcript || "";
+        heard += " ";
+      }
+      const normalizeArabic = (value: string) => value
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ي")
+        .replace(/[،؛؟!.,]/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter((word) => word.length > 2);
+      const heardWords = normalizeArabic(heard).slice(-45);
+      if (heardWords.length < 3) return;
+      let bestNumber = 0;
+      let bestScore = 0;
+      poem.forEach((verse, index) => {
+        const verseWords = normalizeArabic(verse.join(" "));
+        const score = verseWords.filter((word) => heardWords.includes(word)).length;
+        if (score > bestScore) {
+          bestScore = score;
+          bestNumber = index + 1;
+        }
+      });
+      if (bestNumber && bestScore >= 3) {
+        setActiveVerse(bestNumber);
+        setSyncMessage(`تم التعرف على ألفاظ من البيت رقم ${bestNumber}؛ التظليل يتبع الكلام المسموع عبر الميكروفون.`);
+      }
+    };
+    recognition.onerror = (event: any) => {
+      setSyncMessage(event.error === "not-allowed"
+        ? "لم يُسمح باستخدام الميكروفون. فعّل الإذن من إعدادات المتصفح ثم أعد المحاولة."
+        : "تعذّر التقاط التلاوة بوضوح. ارفع صوت الجهاز وتأكد من أن الميكروفون يسمع التسجيل.");
+      setListening(false);
+      recognitionRef.current = null;
+    };
+    recognition.onend = () => {
+      setListening(false);
+      recognitionRef.current = null;
+    };
+    recognitionRef.current = recognition;
+    try {
+      recognition.start();
+      setListening(true);
+      setSyncMessage("أستمع الآن… شغّل التلاوة من السماعات واترك الميكروفون يلتقط الصوت.");
+    } catch {
+      recognitionRef.current = null;
+      setListening(false);
+      setSyncMessage("لم أتمكن من بدء الاستماع. أعد المحاولة.");
+    }
+  };
+
+  useEffect(() => () => {
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+  }, []);
 
   useEffect(() => {
     document.getElementById(`tuhfat-verse-${activeVerse}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -319,13 +400,15 @@ export default function TuhfatAlAtfalPage() {
               <div style={{fontSize:13,color:"#607765",fontWeight:700}}>متابعة الأبيات</div>
               <div aria-live="polite" style={{fontSize:20,fontWeight:800,color:"#28533c"}}>البيت {activeVerse} من {poem.length}</div>
             </div>
-            <div style={{display:"flex",gap:8}}>
-              <button type="button" onClick={()=>setActiveVerse(v=>Math.max(1,v-1))} disabled={activeVerse===1} style={{padding:"10px 16px",borderRadius:10,border:"1px solid #b9cbb8",background:activeVerse===1?"#e5e9e3":"#fff",color:"#28533c",fontWeight:750,cursor:activeVerse===1?"not-allowed":"pointer"}}>البيت السابق</button>
-              <button type="button" onClick={()=>setActiveVerse(v=>Math.min(poem.length,v+1))} disabled={activeVerse===poem.length} style={{padding:"10px 16px",borderRadius:10,border:0,background:activeVerse===poem.length?"#aab8aa":"#315d45",color:"#fff",fontWeight:750,cursor:activeVerse===poem.length?"not-allowed":"pointer"}}>البيت التالي</button>
+            <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+              <button type="button" onClick={startAudioSync} style={{padding:"10px 16px",borderRadius:10,border:0,background:listening?"#8b3d35":"#286c70",color:"#fff",fontWeight:800,cursor:"pointer"}}>{listening?"إيقاف المزامنة":"بدء المزامنة الصوتية"}</button>
+              <button type="button" onClick={()=>setActiveVerse(v=>Math.max(1,v-1))} disabled={activeVerse===1} style={{padding:"10px 16px",borderRadius:10,border:"1px solid #b9cbb8",background:activeVerse===1?"#e5e9e3":"#fff",color:"#28533c",fontWeight:750,cursor:activeVerse===1?"not-allowed":"pointer"}}>السابق</button>
+              <button type="button" onClick={()=>setActiveVerse(v=>Math.min(poem.length,v+1))} disabled={activeVerse===poem.length} style={{padding:"10px 16px",borderRadius:10,border:0,background:activeVerse===poem.length?"#aab8aa":"#315d45",color:"#fff",fontWeight:750,cursor:activeVerse===poem.length?"not-allowed":"pointer"}}>التالي</button>
             </div>
           </div>
+          <p aria-live="polite" style={{fontSize:13,color:listening?"#286c70":"#607765",lineHeight:1.8,margin:"4px 0 10px"}}>{syncMessage}</p>
           <input aria-label="اختيار رقم البيت" type="range" min="1" max={poem.length} value={activeVerse} onChange={(e)=>setActiveVerse(Number(e.target.value))} style={{width:"100%",accentColor:"#398b89"}} />
-          <p style={{fontSize:13,color:"#607765",lineHeight:1.8,margin:"8px 0 0"}}>اختر البيت أو استخدم السابق والتالي؛ سيُظلَّل البيت المحدد ويُنتقل إليه تلقائيًا. التظليل يدوي حاليًا ولا يتزامن تلقائيًا مع توقيت صوت يوتيوب.</p>
+          <p style={{fontSize:12,color:"#788477",lineHeight:1.8,margin:"8px 0 0"}}>تعتمد المزامنة على التعرّف على الكلمات المسموعة عبر ميكروفون جهازك؛ شغّل التلاوة من السماعات واسمح بإذن الميكروفون. قد تختلف الدقة بحسب وضوح الصوت ودعم المتصفح للتعرّف على العربية.</p>
         </section>
 
         <label htmlFor="verse-search" style={{display:"block",fontWeight:700,marginBottom:8}}>البحث في الأبيات</label>
