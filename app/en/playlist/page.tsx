@@ -19,6 +19,7 @@ type YouTubePlayer = {
 };
 
 const PLAYLIST_ID = "PLVvTcZAKPQWbKp1u8EDM_S2soqZDtzDCx";
+const FIRST_VIDEO_ID = "sNH1i-bzB10";
 const PLAYLIST_URL = `https://www.youtube.com/playlist?list=${PLAYLIST_ID}`;
 const LESSONS = Array.from({ length: 67 }, (_, index) => index + 1);
 
@@ -44,6 +45,7 @@ function loadYouTubeApi(): Promise<void> {
 export default function EnglishSurahBaqarahPage() {
   const [selectedLesson, setSelectedLesson] = useState(1);
   const [playerReady, setPlayerReady] = useState(false);
+  const [playerError, setPlayerError] = useState("");
   const playerElementRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
   const selectedLessonRef = useRef(1);
@@ -63,10 +65,18 @@ export default function EnglishSurahBaqarahPage() {
     let cancelled = false;
     loadYouTubeApi().then(() => {
       if (cancelled || !playerElementRef.current || !window.YT?.Player) return;
+      const playerWidth = Math.max(320, playerElementRef.current.clientWidth);
+      const playerHeight = Math.max(200, Math.round(playerWidth * 9 / 16));
       playerRef.current = new window.YT.Player(playerElementRef.current, {
-        width: "100%",
-        height: "100%",
-        playerVars: { listType: "playlist", list: PLAYLIST_ID, rel: 0 },
+        width: playerWidth,
+        height: playerHeight,
+        videoId: FIRST_VIDEO_ID,
+        playerVars: {
+          list: PLAYLIST_ID,
+          rel: 0,
+          origin: window.location.origin,
+          playsinline: 1
+        },
         events: {
           onReady: (event: { target: YouTubePlayer }) => {
             playerRef.current = event.target;
@@ -76,6 +86,9 @@ export default function EnglishSurahBaqarahPage() {
               index: selectedLessonRef.current - 1
             });
             setPlayerReady(true);
+          },
+          onError: (event: { data: number }) => {
+            setPlayerError(`YouTube could not play this lesson (error ${event.data}). Please try another lesson or open the playlist on YouTube.`);
           }
         }
       });
@@ -116,7 +129,7 @@ export default function EnglishSurahBaqarahPage() {
           <div style={{background:"#fffdf7",border:"1px solid #dcd7c6",borderRadius:20,padding:12,boxShadow:"0 18px 50px rgba(34,65,47,.10)"}}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",padding:"7px 8px 14px"}}>
               <strong style={{fontSize:17,color:"#244d3b"}}>Surah al-Baqarah · Lesson {selectedLesson} of 67</strong>
-              <span style={{fontSize:13,color:"#718071"}}>{playerReady ? "Player ready" : "Loading video player…"}</span>
+              <span style={{fontSize:13,color:"#718071"}}>{playerError || (playerReady ? "Player ready" : "Loading video player…")}</span>
             </div>
             <div style={{position:"relative",width:"100%",aspectRatio:"16 / 9",minHeight:240,overflow:"hidden",borderRadius:13,background:"#17271f"}}>
               <div ref={playerElementRef} style={{position:"absolute",inset:0,width:"100%",height:"100%"}} />
