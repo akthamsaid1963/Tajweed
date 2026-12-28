@@ -15,6 +15,10 @@ declare global {
 type YouTubePlayer = {
   loadPlaylist: (options: { listType: "playlist"; list: string; index: number }) => void;
   cuePlaylist: (options: { listType: "playlist"; list: string; index: number }) => void;
+  getPlaylist: () => string[];
+  getVideoData: () => { title?: string };
+  cueVideoById: (options: { videoId: string }) => void;
+  loadVideoById: (options: { videoId: string }) => void;
   destroy: () => void;
 };
 
