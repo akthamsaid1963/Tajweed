@@ -48,18 +48,6 @@ export default function EnglishSurahBaqarahPage() {
   const [playerError, setPlayerError] = useState("");
   const playerElementRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
-  const selectedLessonRef = useRef(1);
-
-  useEffect(() => {
-    selectedLessonRef.current = selectedLesson;
-    if (playerReady && playerRef.current) {
-      playerRef.current.loadPlaylist({
-        listType: "playlist",
-        list: PLAYLIST_ID,
-        index: selectedLesson - 1
-      });
-    }
-  }, [selectedLesson, playerReady]);
 
   useEffect(() => {
     let cancelled = false;
@@ -80,11 +68,6 @@ export default function EnglishSurahBaqarahPage() {
         events: {
           onReady: (event: { target: YouTubePlayer }) => {
             playerRef.current = event.target;
-            event.target.loadPlaylist({
-              listType: "playlist",
-              list: PLAYLIST_ID,
-              index: selectedLessonRef.current - 1
-            });
             setPlayerReady(true);
           },
           onError: (event: { data: number }) => {
