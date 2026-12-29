@@ -6,6 +6,11 @@ declare global { interface Window { onYouTubeIframeAPIReady?: () => void; } }
 type VerseMark = { time: number; verse: number };
 type VerseMarks = Record<string, VerseMark[]>;
 const MARKS_STORAGE_KEY = "tuhfat-al-atfal-verse-marks-v1";
+// Verified from the supplied transcript for the first introduction recording.
+// Additional verse starts should only be added after listening and checking them.
+const DEFAULT_MARKS: VerseMarks = {
+  RvsoVBig1i8: [{ time: 52.74, verse: 1 }],
+};
 
 const poem: [string, string][] = [
   [
@@ -273,7 +278,23 @@ export default function TuhfatAlAtfalPage() {
   const [playbackTime, setPlaybackTime] = useState(0);
   const playerRef = useRef<any>(null);
   const marksRef = useRef<VerseMarks>({});
-  useEffect(() => { try { const saved = window.localStorage.getItem(MARKS_STORAGE_KEY); if (saved) setMarks(JSON.parse(saved) as VerseMarks); } catch { /* Ignore malformed local data. */ } }, []);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(MARKS_STORAGE_KEY);
+      if (!saved) return;
+      const parsed = JSON.parse(saved) as VerseMarks;
+      // Keep shared defaults for all visitors, while allowing local calibration
+      // marks for the same verse to override them in this browser.
+      const merged: VerseMarks = { ...DEFAULT_MARKS, ...parsed };
+      for (const [id, defaults] of Object.entries(DEFAULT_MARKS)) {
+        const local = parsed[id] ?? [];
+        const localVerses = new Set(local.map((mark) => mark.verse));
+        merged[id] = [...defaults.filter((mark) => !localVerses.has(mark.verse)), ...local]
+          .sort((a, b) => a.time - b.time);
+      }
+      setMarks(merged);
+    } catch { /* Ignore malformed local data. */ }
+  }, []);
   useEffect(() => { marksRef.current = marks; }, [marks]);
   useEffect(() => {
     let cancelled = false;
