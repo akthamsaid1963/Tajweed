@@ -272,7 +272,7 @@ const sections = [
 export default function TuhfatAlAtfalPage() {
   const [query, setQuery] = useState("");
   const [activeVerse, setActiveVerse] = useState(1);
-  const [marks, setMarks] = useState<VerseMarks>({});
+  const [marks, setMarks] = useState<VerseMarks>(DEFAULT_MARKS);
   const [videoId, setVideoId] = useState("");
   const [playerReady, setPlayerReady] = useState(false);
   const [playbackTime, setPlaybackTime] = useState(0);
