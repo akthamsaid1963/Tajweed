@@ -36,3 +36,7 @@ Tajweed examples are introductory and should be practised with a qualified Quran
 - TypeScript
 - CSS and Lucide icons
 - Browser MediaRecorder API
+
+## Deployment
+
+The production site is published from the `main` branch through GitHub Pages.
